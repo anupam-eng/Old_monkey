@@ -1,8 +1,12 @@
 [project]
 name = "docreader"
 version = "0.1.0"
-description = "Add your description here"
+description = "WeKnora Document Reader - PDF, Word, and text parsing service"
 readme = "README.md"
+authors = [
+    {name = "Tencent (Original)", email = ""},
+    {name = "hashteelab", email = "hashteelab@example.com"}
+]
 requires-python = ">=3.10.18"
 dependencies = [
     "antiword>=0.1.0",

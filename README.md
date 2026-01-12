@@ -1,248 +1,494 @@
-<p align="center"><p align="center">
+<p align="center"><p align="center"><p align="center">
 
-  <img src="./docs/images/logo.png" alt="WeKnora Logo" height="120"/>  <picture>
+  <img src="./docs/images/logo.png" alt="WeKnora Logo" height="120"/>
 
-</p>    <img src="./docs/images/logo.png" alt="WeKnora Logo" height="120"/>
+</p>  <img src="./docs/images/logo.png" alt="WeKnora Logo" height="120"/>  <picture>
 
-  </picture>
 
-<p align="center"></p>
+
+<p align="center"></p>    <img src="./docs/images/logo.png" alt="WeKnora Logo" height="120"/>
 
   <a href="./LICENSE">
 
+    <img src="https://img.shields.io/badge/License-MIT-blue" alt="License">  </picture>
+
+  </a>
+
+  <a href="./CHANGELOG.md"><p align="center"></p>
+
+    <img alt="Version" src="https://img.shields.io/badge/version-0.2.6-green">
+
+  </a>  <a href="./LICENSE">
+
+</p>
+
     <img src="https://img.shields.io/badge/License-MIT-blue" alt="License"><p align="center">
+
+# WeKnora - Your Private AI Document Assistant
 
   </a>  <picture>
 
+> **Based on [Tencent/WeKnora](https://github.com/Tencent/WeKnora)** - See [CREDITS.md](CREDITS.md) for attribution.
+
   <a href="./CHANGELOG.md">    <a href="https://trendshift.io/repositories/15289" target="_blank">
+
+**WeKnora** is a self-hosted RAG (Retrieval-Augmented Generation) framework that turns your documents into an intelligent Q&A system. Upload PDFs, Word docs, or text files, and ask questions — get answers grounded in YOUR knowledge, not random internet data.
 
     <img alt="Version" src="https://img.shields.io/badge/version-0.2.6-green">      <img src="https://trendshift.io/api/badge/repositories/15289" alt="Tencent%2FWeKnora | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
 
+---
+
   </a>    </a>
+
+## What Can You Do With It?
 
 </p>  </picture>
 
-</p>
+- **Ask questions about your documents** → Get answers with citations
 
-# WeKnora - Your Private AI Document Assistant<p align="center">
+- **Build a personal knowledge base** → Study notes, manuals, policies, research papers</p>
+
+- **Run an AI assistant privately** → No data leaves your machine
+
+- **Use Agent mode** → The AI can search across multiple knowledge bases and use tools# WeKnora - Your Private AI Document Assistant<p align="center">
+
+- **Connect external tools via MCP** → Extend capabilities with external services
 
     <a href="https://weknora.weixin.qq.com" target="_blank">
 
+---
+
 **WeKnora** is a self-hosted RAG (Retrieval-Augmented Generation) framework that turns your documents into an intelligent Q&A system. Upload PDFs, Word docs, or text files, and ask questions — get answers grounded in YOUR knowledge, not random internet data.        <img alt="官方网站" src="https://img.shields.io/badge/官方网站-WeKnora-4e6b99">
+
+## Quick Start (5 Minutes)
 
     </a>
 
+### Prerequisites
+
 ---    <a href="https://chatbot.weixin.qq.com" target="_blank">
 
-        <img alt="微信对话开放平台" src="https://img.shields.io/badge/微信对话开放平台-5ac725">
+Make sure you have installed:
+
+- [Docker](https://www.docker.com/products/docker-desktop/) (includes Docker Compose)        <img alt="微信对话开放平台" src="https://img.shields.io/badge/微信对话开放平台-5ac725">
+
+- [Ollama](https://ollama.ai/) (for local LLM inference) - *optional but recommended*
 
 ## What Can You Do With It?    </a>
 
+### Step 1: Setup Environment
+
     <a href="https://github.com/Tencent/WeKnora/blob/main/LICENSE">
-
-- **Ask questions about your documents** → Get answers with citations        <img src="https://img.shields.io/badge/License-MIT-ffffff?labelColor=d4eaf7&color=2e6cc4" alt="License">
-
-- **Build a personal knowledge base** → Study notes, manuals, policies, research papers    </a>
-
-- **Run an AI assistant privately** → No data leaves your machine    <a href="./CHANGELOG.md">
-
-- **Use Agent mode** → The AI can search across multiple knowledge bases and use tools        <img alt="Version" src="https://img.shields.io/badge/version-0.2.6-2e6cc4?labelColor=d4eaf7">
-
-- **Connect external tools via MCP** → Extend capabilities with external services    </a>
-
-</p>
-
----
-
-<p align="center">
-
-## Quick Start (5 Minutes)| <b>English</b> | <a href="./README_CN.md"><b>简体中文</b></a> | <a href="./README_JA.md"><b>日本語</b></a> |
-
-</p>
-
-### Prerequisites
-
-<p align="center">
-
-Make sure you have installed:  <h4 align="center">
-
-- [Docker](https://www.docker.com/products/docker-desktop/) (includes Docker Compose)
-
-- [Ollama](https://ollama.ai/) (for local LLM inference) - *optional but recommended*  [Overview](#-overview) • [Architecture](#-architecture) • [Key Features](#-key-features) • [Getting Started](#-getting-started) • [API Reference](#-api-reference) • [Developer Guide](#-developer-guide)
-
-  
-
-### Step 1: Setup Environment  </h4>
-
-</p>
 
 ```bash
 
-# Navigate to the project folder# 💡 WeKnora - LLM-Powered Document Understanding & Retrieval Framework
+# Navigate to the project folder- **Ask questions about your documents** → Get answers with citations        <img src="https://img.shields.io/badge/License-MIT-ffffff?labelColor=d4eaf7&color=2e6cc4" alt="License">
 
 cd WeKnora
 
-## 📌 Overview
+- **Build a personal knowledge base** → Study notes, manuals, policies, research papers    </a>
 
 # Copy the example environment file
 
-cp .env.example .env[**WeKnora**](https://weknora.weixin.qq.com) is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents. 
+cp .env.example .env- **Run an AI assistant privately** → No data leaves your machine    <a href="./CHANGELOG.md">
 
 ```
 
-It adopts a modular architecture that combines multimodal preprocessing, semantic vector indexing, intelligent retrieval, and large language model inference. At its core, WeKnora follows the **RAG (Retrieval-Augmented Generation)** paradigm, enabling high-quality, context-aware answers by combining relevant document chunks with model reasoning.
+- **Use Agent mode** → The AI can search across multiple knowledge bases and use tools        <img alt="Version" src="https://img.shields.io/badge/version-0.2.6-2e6cc4?labelColor=d4eaf7">
 
 ### Step 2: Start Ollama (for local AI models)
 
-**Website:** https://weknora.weixin.qq.com
+- **Connect external tools via MCP** → Extend capabilities with external services    </a>
 
 If you want to use local models (recommended for privacy):
 
-## ✨ Latest Updates
+</p>
 
 ```bash
 
-# Install Ollama from https://ollama.ai/ then:**v0.2.0 Highlights:**
+# Install Ollama from https://ollama.ai/ then:---
 
 ollama serve &
 
-- 🤖 **Agent Mode**: New ReACT Agent mode that can call built-in tools, MCP tools, and web search, providing comprehensive summary reports through multiple iterations and reflection
+<p align="center">
 
-# Pull a small chat model- 📚 **Multi-Type Knowledge Bases**: Support for FAQ and document knowledge base types, with new features including folder import, URL import, tag management, and online entry
+# Pull a small chat model
 
-ollama pull qwen3:0.6b- ⚙️ **Conversation Strategy**: Support for configuring Agent models, normal mode models, retrieval thresholds, and Prompts, with precise control over multi-turn conversation behavior
-
-- 🌐 **Web Search**: Support for extensible web search engines with built-in DuckDuckGo search engine
-
-# Pull an embedding model- 🔌 **MCP Tool Integration**: Support for extending Agent capabilities through MCP, with built-in uvx and npx launchers, supporting multiple transport methods
-
-ollama pull nomic-embed-text:latest- 🎨 **New UI**: Optimized conversation interface with Agent mode/normal mode switching, tool call process display, and comprehensive knowledge base management interface upgrade
-
-```- ⚡ **Infrastructure Upgrade**: Introduced MQ async task management, support for automatic database migration, and fast development mode
+ollama pull qwen3:0.6b## Quick Start (5 Minutes)| <b>English</b> | <a href="./README_CN.md"><b>简体中文</b></a> | <a href="./README_JA.md"><b>日本語</b></a> |
 
 
 
-### Step 3: Start WeKnora## 🔒 Security Notice
+# Pull an embedding model</p>
+
+ollama pull nomic-embed-text:latest
+
+```### Prerequisites
 
 
 
-```bash**Important:** Starting from v0.1.3, WeKnora includes login authentication functionality to enhance system security. For production deployments, we strongly recommend:
+### Step 3: Start WeKnora<p align="center">
+
+
+
+```bashMake sure you have installed:  <h4 align="center">
 
 # Start all services
 
-./scripts/start_all.sh- Deploy WeKnora services in internal/private network environments rather than public internet
+./scripts/start_all.sh- [Docker](https://www.docker.com/products/docker-desktop/) (includes Docker Compose)
 
-- Avoid exposing the service directly to public networks to prevent potential information leakage
 
-# OR use make- Configure proper firewall rules and access controls for your deployment environment
 
-make start-all- Regularly update to the latest version for security patches and improvements
+# OR use make- [Ollama](https://ollama.ai/) (for local LLM inference) - *optional but recommended*  [Overview](#-overview) • [Architecture](#-architecture) • [Key Features](#-key-features) • [Getting Started](#-getting-started) • [API Reference](#-api-reference) • [Developer Guide](#-developer-guide)
+
+make start-all
+
+```  
+
+
+
+### Step 4: Open the Web UI### Step 1: Setup Environment  </h4>
+
+
+
+Open your browser and go to: **http://localhost**</p>
+
+
+
+1. **Register** a new account (first user becomes admin)```bash
+
+2. **Create a Knowledge Base** (Document type)
+
+3. **Upload your files** (PDF, Word, TXT, Markdown)# Navigate to the project folder# 💡 WeKnora - LLM-Powered Document Understanding & Retrieval Framework
+
+4. **Start chatting** and ask questions about your documents!
+
+cd WeKnora
+
+---
+
+## 📌 Overview
+
+## Service URLs
+
+# Copy the example environment file
+
+| Service | URL | Description |
+
+|---------|-----|-------------|cp .env.example .env[**WeKnora**](https://weknora.weixin.qq.com) is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents. 
+
+| Web UI | http://localhost | Main user interface |
+
+| Backend API | http://localhost:8080 | REST API endpoints |```
+
+| API Docs (Swagger) | http://localhost:8080/swagger/index.html | API documentation (debug mode only) |
+
+It adopts a modular architecture that combines multimodal preprocessing, semantic vector indexing, intelligent retrieval, and large language model inference. At its core, WeKnora follows the **RAG (Retrieval-Augmented Generation)** paradigm, enabling high-quality, context-aware answers by combining relevant document chunks with model reasoning.
+
+---
+
+### Step 2: Start Ollama (for local AI models)
+
+## Common Commands
+
+**Website:** https://weknora.weixin.qq.com
+
+```bash
+
+# Start all servicesIf you want to use local models (recommended for privacy):
+
+./scripts/start_all.sh
+
+# OR## ✨ Latest Updates
+
+make start-all
+
+```bash
+
+# Stop all services
+
+./scripts/start_all.sh --stop# Install Ollama from https://ollama.ai/ then:**v0.2.0 Highlights:**
+
+# OR
+
+make stop-allollama serve &
+
+
+
+# View running containers- 🤖 **Agent Mode**: New ReACT Agent mode that can call built-in tools, MCP tools, and web search, providing comprehensive summary reports through multiple iterations and reflection
+
+docker compose ps
+
+# Pull a small chat model- 📚 **Multi-Type Knowledge Bases**: Support for FAQ and document knowledge base types, with new features including folder import, URL import, tag management, and online entry
+
+# View logs
+
+docker compose logs -follama pull qwen3:0.6b- ⚙️ **Conversation Strategy**: Support for configuring Agent models, normal mode models, retrieval thresholds, and Prompts, with precise control over multi-turn conversation behavior
+
+
+
+# Clean database (removes all data!)- 🌐 **Web Search**: Support for extensible web search engines with built-in DuckDuckGo search engine
+
+make clean-db
+
+```# Pull an embedding model- 🔌 **MCP Tool Integration**: Support for extending Agent capabilities through MCP, with built-in uvx and npx launchers, supporting multiple transport methods
+
+
+
+---ollama pull nomic-embed-text:latest- 🎨 **New UI**: Optimized conversation interface with Agent mode/normal mode switching, tool call process display, and comprehensive knowledge base management interface upgrade
+
+
+
+## Development Mode (For Code Changes)```- ⚡ **Infrastructure Upgrade**: Introduced MQ async task management, support for automatic database migration, and fast development mode
+
+
+
+If you want to modify the code and see changes without rebuilding Docker images:
+
+
+
+```bash### Step 3: Start WeKnora## 🔒 Security Notice
+
+# Terminal 1: Start infrastructure (database, redis, etc.)
+
+make dev-start
+
+
+
+# Terminal 2: Start backend (auto-reloads on code changes)```bash**Important:** Starting from v0.1.3, WeKnora includes login authentication functionality to enhance system security. For production deployments, we strongly recommend:
+
+make dev-app
+
+# Start all services
+
+# Terminal 3: Start frontend (hot-reload enabled)
+
+make dev-frontend./scripts/start_all.sh- Deploy WeKnora services in internal/private network environments rather than public internet
 
 ```
 
-## 🏗️ Architecture
+- Avoid exposing the service directly to public networks to prevent potential information leakage
 
-### Step 4: Open the Web UI
+Or use the interactive script:
 
-![weknora-architecture.png](./docs/images/architecture.png)
+```bash# OR use make- Configure proper firewall rules and access controls for your deployment environment
 
-Open your browser and go to: **http://localhost**
+./scripts/quick-dev.sh
 
-WeKnora employs a modern modular design to build a complete document understanding and retrieval pipeline. The system primarily includes document parsing, vector processing, retrieval engine, and large model inference as core modules, with each component being flexibly configurable and extendable.
+```make start-all- Regularly update to the latest version for security patches and improvements
 
-1. **Register** a new account (first user becomes admin)
 
-2. **Create a Knowledge Base** (Document type)## 🎯 Key Features
 
-3. **Upload your files** (PDF, Word, TXT, Markdown)
+---```
 
-4. **Start chatting** and ask questions about your documents!- **🤖 Agent Mode**: Support for ReACT Agent mode that can use built-in tools to retrieve knowledge bases, MCP tools, and web search tools to access external services, providing comprehensive summary reports through multiple iterations and reflection
 
-- **🔍 Precise Understanding**: Structured content extraction from PDFs, Word documents, images and more into unified semantic views
 
----- **🧠 Intelligent Reasoning**: Leverages LLMs to understand document context and user intent for accurate Q&A and multi-turn conversations
+## Configuration Options## 🏗️ Architecture
 
-- **📚 Multi-Type Knowledge Bases**: Support for FAQ and document knowledge base types, with folder import, URL import, tag management, and online entry capabilities
 
-## Service URLs- **🔧 Flexible Extension**: All components from parsing and embedding to retrieval and generation are decoupled for easy customization
+
+All settings are in `.env`. Key options:### Step 4: Open the Web UI
+
+
+
+| Variable | Default | Description |![weknora-architecture.png](./docs/images/architecture.png)
+
+|----------|---------|-------------|
+
+| `OLLAMA_BASE_URL` | `http://host.docker.internal:11434` | Ollama server URL |Open your browser and go to: **http://localhost**
+
+| `DB_DRIVER` | `postgres` | Database type (postgres/mysql) |
+
+| `STORAGE_TYPE` | `local` | File storage (local/minio/cos) |WeKnora employs a modern modular design to build a complete document understanding and retrieval pipeline. The system primarily includes document parsing, vector processing, retrieval engine, and large model inference as core modules, with each component being flexibly configurable and extendable.
+
+| `GIN_MODE` | `release` | App mode (release/debug) |
+
+| `ENABLE_GRAPH_RAG` | `false` | Enable knowledge graph features |1. **Register** a new account (first user becomes admin)
+
+
+
+See `.env.example` for all options with descriptions.2. **Create a Knowledge Base** (Document type)## 🎯 Key Features
+
+
+
+---3. **Upload your files** (PDF, Word, TXT, Markdown)
+
+
+
+## Optional Features4. **Start chatting** and ask questions about your documents!- **🤖 Agent Mode**: Support for ReACT Agent mode that can use built-in tools to retrieve knowledge bases, MCP tools, and web search tools to access external services, providing comprehensive summary reports through multiple iterations and reflection
+
+
+
+### Enable Different Profiles- **🔍 Precise Understanding**: Structured content extraction from PDFs, Word documents, images and more into unified semantic views
+
+
+
+```bash---- **🧠 Intelligent Reasoning**: Leverages LLMs to understand document context and user intent for accurate Q&A and multi-turn conversations
+
+# Minimum core services only
+
+docker compose up -d- **📚 Multi-Type Knowledge Bases**: Support for FAQ and document knowledge base types, with folder import, URL import, tag management, and online entry capabilities
+
+
+
+# With tracing (Jaeger)## Service URLs- **🔧 Flexible Extension**: All components from parsing and embedding to retrieval and generation are decoupled for easy customization
+
+docker compose --profile jaeger up -d
 
 - **⚡ Efficient Retrieval**: Hybrid retrieval strategies combining keywords, vectors, and knowledge graphs, with cross-knowledge base retrieval support
 
-| Service | URL | Description |- **🌐 Web Search**: Support for extensible web search engines with built-in DuckDuckGo search engine
+# With knowledge graph (Neo4j)
 
-|---------|-----|-------------|- **🔌 MCP Tool Integration**: Support for extending Agent capabilities through MCP, with built-in uvx and npx launchers, supporting multiple transport methods
+docker compose --profile neo4j up -d| Service | URL | Description |- **🌐 Web Search**: Support for extensible web search engines with built-in DuckDuckGo search engine
+
+
+
+# With MinIO file storage|---------|-----|-------------|- **🔌 MCP Tool Integration**: Support for extending Agent capabilities through MCP, with built-in uvx and npx launchers, supporting multiple transport methods
+
+docker compose --profile minio up -d
 
 | Web UI | http://localhost | Main user interface |- **⚙️ Conversation Strategy**: Support for configuring Agent models, normal mode models, retrieval thresholds, and Prompts, with precise control over multi-turn conversation behavior
 
-| Backend API | http://localhost:8080 | REST API endpoints |- **🎯 User-Friendly**: Intuitive web interface and standardized APIs for zero technical barriers
+# Multiple options
 
-| API Docs (Swagger) | http://localhost:8080/swagger/index.html | API documentation (debug mode only) |- **🔒 Secure & Controlled**: Support for local deployment and private cloud, ensuring complete data sovereignty
-
-
-
----## 📊 Application Scenarios
+docker compose --profile neo4j --profile minio up -d| Backend API | http://localhost:8080 | REST API endpoints |- **🎯 User-Friendly**: Intuitive web interface and standardized APIs for zero technical barriers
 
 
 
-## Common Commands| Scenario | Applications | Core Value |
+# Everything enabled| API Docs (Swagger) | http://localhost:8080/swagger/index.html | API documentation (debug mode only) |- **🔒 Secure & Controlled**: Support for local deployment and private cloud, ensuring complete data sovereignty
 
-|---------|----------|----------|
+docker compose --profile full up -d
 
-```bash| **Enterprise Knowledge Management** | Internal document retrieval, policy Q&A, operation manual search | Improve knowledge discovery efficiency, reduce training costs |
-
-# Start all services| **Academic Research Analysis** | Paper retrieval, research report analysis, scholarly material organization | Accelerate literature review, assist research decisions |
-
-./scripts/start_all.sh| **Product Technical Support** | Product manual Q&A, technical documentation search, troubleshooting | Enhance customer service quality, reduce support burden |
-
-# OR| **Legal & Compliance Review** | Contract clause retrieval, regulatory policy search, case analysis | Improve compliance efficiency, reduce legal risks |
-
-make start-all| **Medical Knowledge Assistance** | Medical literature retrieval, treatment guideline search, case analysis | Support clinical decisions, improve diagnosis quality |
+```
 
 
 
-# Stop all services## 🧩 Feature Matrix
+### Jaeger Tracing---## 📊 Application Scenarios
 
-./scripts/start_all.sh --stop
 
-# OR| Module | Support | Description |
 
-make stop-all|---------|---------|------|
+If enabled, access at: http://localhost:16686
 
-| Agent Mode | ✅ ReACT Agent Mode | Support for using built-in tools to retrieve knowledge bases, MCP tools, and web search, with cross-knowledge base retrieval and multiple iterations |
+
+
+---## Common Commands| Scenario | Applications | Core Value |
+
+
+
+## Project Structure|---------|----------|----------|
+
+
+
+``````bash| **Enterprise Knowledge Management** | Internal document retrieval, policy Q&A, operation manual search | Improve knowledge discovery efficiency, reduce training costs |
+
+WeKnora/
+
+├── cmd/           # Application entry points# Start all services| **Academic Research Analysis** | Paper retrieval, research report analysis, scholarly material organization | Accelerate literature review, assist research decisions |
+
+├── config/        # Configuration files & prompt templates
+
+├── docker/        # Docker build files./scripts/start_all.sh| **Product Technical Support** | Product manual Q&A, technical documentation search, troubleshooting | Enhance customer service quality, reduce support burden |
+
+├── docreader/     # Document parsing service (Python)
+
+├── docs/          # Documentation & images# OR| **Legal & Compliance Review** | Contract clause retrieval, regulatory policy search, case analysis | Improve compliance efficiency, reduce legal risks |
+
+├── frontend/      # Vue.js web UI
+
+├── internal/      # Go backend core logicmake start-all| **Medical Knowledge Assistance** | Medical literature retrieval, treatment guideline search, case analysis | Support clinical decisions, improve diagnosis quality |
+
+├── mcp-server/    # MCP server for external tool integration
+
+├── migrations/    # Database migration scripts
+
+└── scripts/       # Helper shell scripts
+
+```# Stop all services## 🧩 Feature Matrix
+
+
+
+---./scripts/start_all.sh --stop
+
+
+
+## Troubleshooting# OR| Module | Support | Description |
+
+
+
+### "Cannot connect to Ollama"make stop-all|---------|---------|------|
+
+- Make sure Ollama is running: `ollama serve`
+
+- Check `OLLAMA_BASE_URL` in `.env`| Agent Mode | ✅ ReACT Agent Mode | Support for using built-in tools to retrieve knowledge bases, MCP tools, and web search, with cross-knowledge base retrieval and multiple iterations |
+
+- On Docker Desktop, use `http://host.docker.internal:11434`
 
 # View running containers| Knowledge Base Types | ✅ FAQ / Document | Support for creating FAQ and document knowledge base types, with folder import, URL import, tag management, and online entry |
 
-docker compose ps| Document Formats | ✅ PDF / Word / Txt / Markdown / Images (with OCR / Caption) | Support for structured and unstructured documents with text extraction from images |
+### "Database connection failed"
+
+- Wait a few seconds after starting — database needs time to initializedocker compose ps| Document Formats | ✅ PDF / Word / Txt / Markdown / Images (with OCR / Caption) | Support for structured and unstructured documents with text extraction from images |
+
+- Check `docker compose logs db` for errors
 
 | Model Management | ✅ Centralized configuration, built-in model sharing | Centralized model configuration with model selection in knowledge base settings, support for multi-tenant shared built-in models |
 
-# View logs| Embedding Models | ✅ Local models, BGE / GTE APIs, etc. | Customizable embedding models, compatible with local deployment and cloud vector generation APIs |
+### "Port already in use"
+
+- Change `APP_PORT` or `FRONTEND_PORT` in `.env`# View logs| Embedding Models | ✅ Local models, BGE / GTE APIs, etc. | Customizable embedding models, compatible with local deployment and cloud vector generation APIs |
+
+- Or stop the conflicting service
 
 docker compose logs -f| Vector DB Integration | ✅ PostgreSQL (pgvector), Elasticsearch | Support for mainstream vector index backends, flexible switching for different retrieval scenarios |
 
-| Retrieval Strategies | ✅ BM25 / Dense Retrieval / GraphRAG | Support for sparse/dense recall and knowledge graph-enhanced retrieval with customizable retrieve-rerank-generate pipelines |
+### "Models not found"
+
+- Pull models with Ollama: `ollama pull qwen3:0.6b`| Retrieval Strategies | ✅ BM25 / Dense Retrieval / GraphRAG | Support for sparse/dense recall and knowledge graph-enhanced retrieval with customizable retrieve-rerank-generate pipelines |
+
+- Or configure external API models in the UI
 
 # Clean database (removes all data!)| LLM Integration | ✅ Support for Qwen, DeepSeek, etc., with thinking/non-thinking mode switching | Compatible with local models (e.g., via Ollama) or external API services with flexible inference configuration |
 
+---
+
 make clean-db| Conversation Strategy | ✅ Agent models, normal mode models, retrieval thresholds, Prompt configuration | Support for configuring Agent models, normal mode models, retrieval thresholds, online Prompt configuration, precise control over multi-turn conversation behavior |
+
+## Documentation
 
 ```| Web Search | ✅ Extensible search engines, DuckDuckGo | Support for extensible web search engines with built-in DuckDuckGo search engine |
 
-| MCP Tools | ✅ uvx, npx launchers, Stdio/HTTP Streamable/SSE | Support for extending Agent capabilities through MCP, with built-in uvx and npx launchers, supporting three transport methods |
+- [FAQ / Troubleshooting](./docs/QA.md)
 
----| QA Capabilities | ✅ Context-aware, multi-turn dialogue, prompt templates | Support for complex semantic modeling, instruction control and chain-of-thought Q&A with configurable prompts and context windows |
+- [Architecture Overview](./docs/WeKnora.md)| MCP Tools | ✅ uvx, npx launchers, Stdio/HTTP Streamable/SSE | Support for extending Agent capabilities through MCP, with built-in uvx and npx launchers, supporting three transport methods |
 
-| E2E Testing | ✅ Retrieval+generation process visualization and metric evaluation | End-to-end testing tools for evaluating recall hit rates, answer coverage, BLEU/ROUGE and other metrics |
+- [Knowledge Graph Setup](./docs/KnowledgeGraph.md)
 
-## Development Mode (For Code Changes)| Deployment Modes | ✅ Support for local deployment / Docker images | Meets private, offline deployment and flexible operation requirements, with fast development mode support |
+- [API Documentation](./docs/api/README.md)---| QA Capabilities | ✅ Context-aware, multi-turn dialogue, prompt templates | Support for complex semantic modeling, instruction control and chain-of-thought Q&A with configurable prompts and context windows |
 
-| User Interfaces | ✅ Web UI + RESTful API | Interactive interface and standard API endpoints, with Agent mode/normal mode switching and tool call process display |
+
+
+---| E2E Testing | ✅ Retrieval+generation process visualization and metric evaluation | End-to-end testing tools for evaluating recall hit rates, answer coverage, BLEU/ROUGE and other metrics |
+
+
+
+## Attribution## Development Mode (For Code Changes)| Deployment Modes | ✅ Support for local deployment / Docker images | Meets private, offline deployment and flexible operation requirements, with fast development mode support |
+
+
+
+This project is based on [WeKnora by Tencent](https://github.com/Tencent/WeKnora), licensed under MIT.| User Interfaces | ✅ Web UI + RESTful API | Interactive interface and standard API endpoints, with Agent mode/normal mode switching and tool call process display |
+
+See [CREDITS.md](CREDITS.md) for full attribution and [LICENSE](LICENSE) for license terms.
 
 If you want to modify the code and see changes without rebuilding Docker images:| Task Management | ✅ MQ async tasks, automatic database migration | MQ-based async task state maintenance, support for automatic database schema and data migration during version upgrades |
 
+---
 
+
+
+## License
 
 ```bash## 🚀 Getting Started
+
+This project is licensed under the [MIT License](./LICENSE).
 
 # Terminal 1: Start infrastructure (database, redis, etc.)
 

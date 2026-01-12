@@ -9,10 +9,10 @@ description = "WeKnora MCP Server - Model Context Protocol server for WeKnora AP
 readme = "README.md"
 license = {text = "MIT"}
 authors = [
-    {name = "WeKnora Team", email = "support@weknora.com"}
+    {name = "Tencent WeKnora Team (Original)", email = "support@weknora.com"}
 ]
 maintainers = [
-    {name = "WeKnora Team", email = "support@weknora.com"}
+    {name = "hashteelab", email = "hashteelab@example.com"}
 ]
 keywords = ["mcp", "model-context-protocol", "weknora", "knowledge-management", "api-server"]
 classifiers = [

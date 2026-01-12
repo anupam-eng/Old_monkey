@@ -2,98 +2,90 @@
 
 ## Overview
 
-Built-in models are system-level model configurations that are visible to all tenants but with sensitive information hidden. They cannot be edited or deleted by regular users. Built-in models provide default model configurations to ensure all tenants can use unified model services.
+Built-in models are system-level model configurations that are visible to all tenants. They provide default model settings that all users can access without individual configuration.
 
 ## Built-in Model Features
 
-- **Visible to All Tenants**: Built-in models are visible to all tenants without separate configuration
-- **Security Protection**: Sensitive information (API Key, Base URL) is hidden from view
-- **Read-Only Protection**: Built-in models cannot be edited or deleted, only set as default
-- **Unified Management**: Maintained by system administrators for consistent and secure configuration
+- **Visible to all tenants**: Built-in models are available to all tenants without additional setup
+- **Security protection**: Sensitive information (API Key, Base URL) is hidden from users
+- **Read-only protection**: Built-in models cannot be edited or deleted by users
+- **Unified management**: Managed by system administrators for consistent configuration
 
 ## How to Add Built-in Models
 
-Built-in models need to be inserted directly into the database. Follow these steps:
+Built-in models are added directly to the database. Follow these steps:
 
 ### 1. Prepare Model Data
 
-First, gather the model configuration information:
-- Model name
-- Model type (LLM, Embedding, Rerank)
-- API endpoint (if external)
-- API key (if required)
-- Model-specific settings
+Gather the following information for your model:
+- Model name (display name)
+- Model ID (from the provider)
+- Provider type (ollama, openai, etc.)
+- API Base URL
+- API Key (if required)
+- Model capabilities (chat, embedding, rerank)
 
-### 2. Database Insertion
-
-Connect to your database and insert the model:
+### 2. Insert via Database
 
 **PostgreSQL:**
 ```sql
 INSERT INTO models (
     name,
-    type,
+    model_id,
     provider,
     base_url,
     api_key,
     is_builtin,
+    capabilities,
     created_at,
     updated_at
 ) VALUES (
+    'GPT-4',
     'gpt-4',
-    'llm',
     'openai',
     'https://api.openai.com/v1',
-    'your-api-key-here',
+    'sk-your-api-key',
     true,
+    '["chat"]',
     NOW(),
     NOW()
 );
 ```
 
-### 3. Verify the Model
+### 3. Verify Configuration
 
-After insertion, the model should appear in the Web UI model selection dropdown for all tenants.
+After adding, verify the model appears in the Web UI under model selection dropdowns.
 
-## Model Types
+## Model Provider Types
 
-| Type | Description | Use Case |
-|------|-------------|----------|
-| `llm` | Large Language Model | Chat/generation |
-| `embedding` | Embedding Model | Vector conversion |
-| `rerank` | Reranking Model | Result reordering |
+| Provider | Description | Base URL Example |
+|----------|-------------|------------------|
+| `ollama` | Local Ollama models | `http://localhost:11434` |
+| `openai` | OpenAI API | `https://api.openai.com/v1` |
+| `azure` | Azure OpenAI | `https://your-resource.openai.azure.com` |
+| `custom` | Custom OpenAI-compatible API | Your API endpoint |
 
-## Local vs API Models
+## Model Capabilities
 
-### Local Models (via Ollama)
-- No API key needed
-- Set `base_url` to Ollama endpoint
-- Model name should match Ollama model name
-
-### External API Models
-- Requires valid API key
-- Set appropriate `base_url` for provider
-- Ensure network connectivity
+- `chat` - Text generation / conversation
+- `embedding` - Vector embeddings for semantic search
+- `rerank` - Reranking retrieved passages
 
 ## Security Considerations
 
-1. **API Keys**: Store securely, use environment variables when possible
-2. **Access Control**: Only admins should manage built-in models
-3. **Audit**: Log model usage for compliance
+- Store API keys securely
+- Use environment variables for sensitive values
+- Rotate API keys regularly
+- Use minimal required permissions
 
 ## Troubleshooting
 
 ### Model not appearing?
-- Check `is_builtin = true` in database
-- Restart backend service
-- Clear browser cache
+1. Check `is_builtin` is set to `true`
+2. Verify database connection
+3. Restart the backend service
 
-### Model connection errors?
-- Verify `base_url` is correct
-- Check API key validity
-- Test network connectivity to provider
-
-### Rate limiting?
-- Reduce `CONCURRENCY_POOL_SIZE` in `.env`
-- Consider using multiple API keys
-- Implement request queuing
+### API errors?
+1. Verify API key is valid
+2. Check base URL is correct
+3. Confirm model ID matches provider's naming
