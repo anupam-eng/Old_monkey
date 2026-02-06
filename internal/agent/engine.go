@@ -7,13 +7,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/agent/tools"
-	"github.com/Tencent/WeKnora/internal/common"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/agent/tools"
+	"github.com/Tencent/OLD-MONKEY/internal/common"
+	"github.com/Tencent/OLD-MONKEY/internal/event"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/models/chat"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 	"github.com/google/uuid"
 )
 
@@ -463,7 +463,7 @@ func (e *AgentEngine) executeLoop(
 			common.PipelineError(ctx, "Agent", "final_answer_failed", map[string]interface{}{
 				"error": err.Error(),
 			})
-			state.FinalAnswer = "抱歉，我无法生成完整的答案。"
+			state.FinalAnswer = "，。"
 		}
 		state.IsComplete = true
 	}
@@ -637,13 +637,13 @@ func (e *AgentEngine) streamReflectionToEventBus(
 	sessionID string,
 ) (string, error) {
 	// Simplified reflection without BuildReflectionPrompt
-	reflectionPrompt := fmt.Sprintf(`请评估刚才调用工具 %s 的结果，并决定下一步行动。
+	reflectionPrompt := fmt.Sprintf(` %s ，。
 
-工具返回: %s
+: %s
 
-思考:
-1. 结果是否满足需求？
-2. 下一步应该做什么？`, toolName, result)
+:
+1. ？
+2. ？`, toolName, result)
 
 	messages := []chat.Message{
 		{Role: "user", Content: reflectionPrompt},
@@ -797,7 +797,7 @@ func (e *AgentEngine) streamFinalAnswerToEventBus(
 			toolResultCount++
 			messages = append(messages, chat.Message{
 				Role:    "user",
-				Content: fmt.Sprintf("工具 %s 返回: %s", toolCall.Name, toolCall.Result.Output),
+				Content: fmt.Sprintf(" %s : %s", toolCall.Name, toolCall.Result.Output),
 			})
 			logger.Debugf(ctx, "[Agent][FinalAnswer] Added tool result [Step-%d][Tool-%d]: %s (output: %d chars)",
 				stepIdx+1, toolIdx+1, toolCall.Name, len(toolCall.Result.Output))
@@ -808,17 +808,17 @@ func (e *AgentEngine) streamFinalAnswerToEventBus(
 		len(messages), toolResultCount)
 
 	// Add final answer prompt
-	finalPrompt := fmt.Sprintf(`基于上述工具调用结果，请为用户问题生成完整答案。
+	finalPrompt := fmt.Sprintf(`，。
 
-用户问题: %s
+: %s
 
-要求:
-1. 基于实际检索到的内容回答
-2. 清晰标注信息来源 (chunk_id, 文档名)
-3. 结构化组织答案
-4. 如信息不足，诚实说明
+:
+1. 
+2.  (chunk_id, )
+3. 
+4. ，
 
-现在请生成最终答案:`, query)
+:`, query)
 
 	messages = append(messages, chat.Message{
 		Role:    "user",

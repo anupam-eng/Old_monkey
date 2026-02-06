@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/application/repository"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 	"github.com/google/uuid"
 )
 
@@ -368,7 +368,7 @@ func (s *customAgentService) CopyAgent(ctx context.Context, id string) (*types.C
 	// Create a new agent with copied data
 	newAgent := &types.CustomAgent{
 		ID:          uuid.New().String(),
-		Name:        sourceAgent.Name + " (副本)",
+		Name:        sourceAgent.Name + " ()",
 		Description: sourceAgent.Description,
 		Avatar:      sourceAgent.Avatar,
 		IsBuiltin:   false, // Copied agents are never built-in

@@ -70,11 +70,11 @@ type SearchResult struct {
 	// Metadata
 	Metadata map[string]string `                              json:"metadata"`
 
-	// Chunk 类型
+	// Chunk 
 	ChunkType string `json:"chunk_type"`
-	// 父 Chunk ID
+	//  Chunk ID
 	ParentChunkID string `json:"parent_chunk_id"`
-	// 图片信息 (JSON 格式)
+	//  (JSON )
 	ImageInfo string `json:"image_info"`
 
 	// Knowledge file name

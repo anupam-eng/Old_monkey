@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 )
 
 // PluginMerge handles merging of search result chunks
@@ -106,7 +106,7 @@ func (p *PluginMerge) OnEvent(ctx context.Context,
 					lastChunk.EndAt = chunks[i].EndAt
 					lastChunk.SubChunkID = append(lastChunk.SubChunkID, chunks[i].ID)
 
-					// 合并 ImageInfo
+					//  ImageInfo
 					if err := mergeImageInfo(ctx, lastChunk, chunks[i]); err != nil {
 						pipelineWarn(ctx, "Merge", "image_merge", map[string]interface{}{
 							"knowledge_id": knowledgeID,
@@ -144,9 +144,9 @@ func (p *PluginMerge) OnEvent(ctx context.Context,
 	return next()
 }
 
-// mergeImageInfo 合并两个chunk的ImageInfo
+// mergeImageInfo chunkImageInfo
 func mergeImageInfo(ctx context.Context, target *types.SearchResult, source *types.SearchResult) error {
-	// 如果source没有ImageInfo，不需要合并
+	// sourceImageInfo，
 	if source.ImageInfo == "" {
 		return nil
 	}
@@ -159,40 +159,40 @@ func mergeImageInfo(ctx context.Context, target *types.SearchResult, source *typ
 		return err
 	}
 
-	// 如果source的ImageInfo为空，不需要合并
+	// sourceImageInfo，
 	if len(sourceImageInfos) == 0 {
 		return nil
 	}
 
-	// 处理target的ImageInfo
+	// targetImageInfo
 	var targetImageInfos []types.ImageInfo
 	if target.ImageInfo != "" {
 		if err := json.Unmarshal([]byte(target.ImageInfo), &targetImageInfos); err != nil {
 			pipelineWarn(ctx, "Merge", "image_unmarshal_target", map[string]interface{}{
 				"error": err.Error(),
 			})
-			// 如果目标解析失败，直接使用源数据
+			// ，
 			target.ImageInfo = source.ImageInfo
 			return nil
 		}
 	}
 
-	// 合并ImageInfo
+	// ImageInfo
 	targetImageInfos = append(targetImageInfos, sourceImageInfos...)
 
-	// 去重
+	// 
 	uniqueMap := make(map[string]bool)
 	uniqueImageInfos := make([]types.ImageInfo, 0, len(targetImageInfos))
 
 	for _, imgInfo := range targetImageInfos {
-		// 使用URL作为唯一标识
+		// URL
 		if imgInfo.URL != "" && !uniqueMap[imgInfo.URL] {
 			uniqueMap[imgInfo.URL] = true
 			uniqueImageInfos = append(uniqueImageInfos, imgInfo)
 		}
 	}
 
-	// 序列化合并后的ImageInfo
+	// ImageInfo
 	mergedImageInfoJSON, err := json.Marshal(uniqueImageInfos)
 	if err != nil {
 		pipelineWarn(ctx, "Merge", "image_marshal", map[string]interface{}{
@@ -201,7 +201,7 @@ func mergeImageInfo(ctx context.Context, target *types.SearchResult, source *typ
 		return err
 	}
 
-	// 更新目标chunk的ImageInfo
+	// chunkImageInfo
 	target.ImageInfo = string(mergedImageInfoJSON)
 	pipelineInfo(ctx, "Merge", "image_merged", map[string]interface{}{
 		"image_refs": len(uniqueImageInfos),

@@ -8,11 +8,11 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/event"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	secutils "github.com/Tencent/OLD-MONKEY/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -160,14 +160,14 @@ func (h *Handler) setupSSEStream(reqCtx *qaRequestContext, generateTitle bool) *
 }
 
 // SearchKnowledge godoc
-// @Summary      知识搜索
-// @Description  在知识库中搜索（不使用LLM总结）
-// @Tags         问答
+// @Summary      
+// @Description  （LLM）
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      SearchKnowledgeRequest  true  "搜索请求"
-// @Success      200      {object}  map[string]interface{}  "搜索结果"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        request  body      SearchKnowledgeRequest  true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions/search [post]
@@ -236,15 +236,15 @@ func (h *Handler) SearchKnowledge(c *gin.Context) {
 }
 
 // KnowledgeQA godoc
-// @Summary      知识问答
-// @Description  基于知识库的问答（使用LLM总结），支持SSE流式响应
-// @Tags         问答
+// @Summary      
+// @Description  （LLM），SSE
+// @Tags         
 // @Accept       json
 // @Produce      text/event-stream
-// @Param        session_id  path      string                   true  "会话ID"
-// @Param        request     body      CreateKnowledgeQARequest true  "问答请求"
-// @Success      200         {object}  map[string]interface{}   "问答结果（SSE流）"
-// @Failure      400         {object}  errors.AppError          "请求参数错误"
+// @Param        session_id  path      string                   true  "ID"
+// @Param        request     body      CreateKnowledgeQARequest true  ""
+// @Success      200         {object}  map[string]interface{}   "（SSE）"
+// @Failure      400         {object}  errors.AppError          ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions/{session_id}/knowledge-qa [post]
@@ -261,15 +261,15 @@ func (h *Handler) KnowledgeQA(c *gin.Context) {
 }
 
 // AgentQA godoc
-// @Summary      Agent问答
-// @Description  基于Agent的智能问答，支持多轮对话和SSE流式响应
-// @Tags         问答
+// @Summary      Agent
+// @Description  Agent，SSE
+// @Tags         
 // @Accept       json
 // @Produce      text/event-stream
-// @Param        session_id  path      string                   true  "会话ID"
-// @Param        request     body      CreateKnowledgeQARequest true  "问答请求"
-// @Success      200         {object}  map[string]interface{}   "问答结果（SSE流）"
-// @Failure      400         {object}  errors.AppError          "请求参数错误"
+// @Param        session_id  path      string                   true  "ID"
+// @Param        request     body      CreateKnowledgeQARequest true  ""
+// @Success      200         {object}  map[string]interface{}   "（SSE）"
+// @Failure      400         {object}  errors.AppError          ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions/{session_id}/agent-qa [post]

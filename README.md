@@ -1,12 +1,12 @@
 <p align="center"><p align="center"><p align="center">
 
-  <img src="./docs/images/logo.png" alt="WeKnora Logo" height="120"/>
+  <img src="./docs/images/logo.png" alt="OLD-MONK Logo" height="120"/>
 
-</p>  <img src="./docs/images/logo.png" alt="WeKnora Logo" height="120"/>  <picture>
+</p>  <img src="./docs/images/logo.png" alt="OLD-MONK Logo" height="120"/>  <picture>
 
 
 
-<p align="center"></p>    <img src="./docs/images/logo.png" alt="WeKnora Logo" height="120"/>
+<p align="center"></p>    <img src="./docs/images/logo.png" alt="OLD-MONK Logo" height="120"/>
 
   <a href="./LICENSE">
 
@@ -24,17 +24,59 @@
 
     <img src="https://img.shields.io/badge/License-MIT-blue" alt="License"><p align="center">
 
-# WeKnora - Your Private AI Document Assistant
+# OLD-MONKEY (formerly OLD-MONK)
+
+OLD-MONKEY is a self-hosted RAG (Retrieval-Augmented Generation) framework designed for document understanding and Q&A.
+
+## 🚀 Development Setup (Run Everything)
+
+Follow these steps to run the backend and frontend locally with Docker infrastructure.
+
+### Prerequisites
+- Docker Desktop (must be running)
+- Go 1.22+
+- Node.js & npm
+- **Important:** Ensure port `5432` is free. If you have a local PostgreSQL service running, stop it:
+  ```bash
+  # macOS
+  brew services stop postgresql
+  # Linux
+  sudo service postgresql stop
+  ```
+
+### 1. Start Infrastructure
+Start all required services (Postgres, Redis, DocReader, etc.) in Docker:
+```bash
+make dev-start
+```
+
+### 2. Start Backend
+Open a new terminal and run:
+```bash
+make dev-app
+```
+*The backend API will run at http://localhost:8080*
+
+### 3. Start Frontend
+Open a new terminal and run:
+```bash
+make dev-frontend
+```
+*The frontend UI will run at http://localhost:5173*
+
+---
+
+## Quick Start (Production/Docker Only)
 
   </a>  <picture>
 
-> **Based on [Tencent/WeKnora](https://github.com/Tencent/WeKnora)** - See [CREDITS.md](CREDITS.md) for attribution.
+> **Based on [Tencent/OLD-MONK](https://github.com/Tencent/OLD-MONK)** - See [CREDITS.md](CREDITS.md) for attribution.
 
   <a href="./CHANGELOG.md">    <a href="https://trendshift.io/repositories/15289" target="_blank">
 
-**WeKnora** is a self-hosted RAG (Retrieval-Augmented Generation) framework that turns your documents into an intelligent Q&A system. Upload PDFs, Word docs, or text files, and ask questions — get answers grounded in YOUR knowledge, not random internet data.
+**OLD-MONK** is a self-hosted RAG (Retrieval-Augmented Generation) framework that turns your documents into an intelligent Q&A system. Upload PDFs, Word docs, or text files, and ask questions — get answers grounded in YOUR knowledge, not random internet data.
 
-    <img alt="Version" src="https://img.shields.io/badge/version-0.2.6-green">      <img src="https://trendshift.io/api/badge/repositories/15289" alt="Tencent%2FWeKnora | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
+    <img alt="Version" src="https://img.shields.io/badge/version-0.2.6-green">      <img src="https://trendshift.io/api/badge/repositories/15289" alt="Tencent%2FOLD-MONK | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
 
 ---
 
@@ -50,15 +92,15 @@
 
 - **Run an AI assistant privately** → No data leaves your machine
 
-- **Use Agent mode** → The AI can search across multiple knowledge bases and use tools# WeKnora - Your Private AI Document Assistant<p align="center">
+- **Use Agent mode** → The AI can search across multiple knowledge bases and use tools# OLD-MONK - Your Private AI Document Assistant<p align="center">
 
 - **Connect external tools via MCP** → Extend capabilities with external services
 
-    <a href="https://weknora.weixin.qq.com" target="_blank">
+    <a href="https://old-monk.weixin.qq.com" target="_blank">
 
 ---
 
-**WeKnora** is a self-hosted RAG (Retrieval-Augmented Generation) framework that turns your documents into an intelligent Q&A system. Upload PDFs, Word docs, or text files, and ask questions — get answers grounded in YOUR knowledge, not random internet data.        <img alt="官方网站" src="https://img.shields.io/badge/官方网站-WeKnora-4e6b99">
+**OLD-MONK** is a self-hosted RAG (Retrieval-Augmented Generation) framework that turns your documents into an intelligent Q&A system. Upload PDFs, Word docs, or text files, and ask questions — get answers grounded in YOUR knowledge, not random internet data.        <img alt="" src="https://img.shields.io/badge/-OLD-MONK-4e6b99">
 
 ## Quick Start (5 Minutes)
 
@@ -70,7 +112,7 @@
 
 Make sure you have installed:
 
-- [Docker](https://www.docker.com/products/docker-desktop/) (includes Docker Compose)        <img alt="微信对话开放平台" src="https://img.shields.io/badge/微信对话开放平台-5ac725">
+- [Docker](https://www.docker.com/products/docker-desktop/) (includes Docker Compose)        <img alt="" src="https://img.shields.io/badge/-5ac725">
 
 - [Ollama](https://ollama.ai/) (for local LLM inference) - *optional but recommended*
 
@@ -78,13 +120,13 @@ Make sure you have installed:
 
 ### Step 1: Setup Environment
 
-    <a href="https://github.com/Tencent/WeKnora/blob/main/LICENSE">
+    <a href="https://github.com/Tencent/OLD-MONK/blob/main/LICENSE">
 
 ```bash
 
 # Navigate to the project folder- **Ask questions about your documents** → Get answers with citations        <img src="https://img.shields.io/badge/License-MIT-ffffff?labelColor=d4eaf7&color=2e6cc4" alt="License">
 
-cd WeKnora
+cd OLD-MONK
 
 - **Build a personal knowledge base** → Study notes, manuals, policies, research papers    </a>
 
@@ -114,7 +156,7 @@ ollama serve &
 
 # Pull a small chat model
 
-ollama pull qwen3:0.6b## Quick Start (5 Minutes)| <b>English</b> | <a href="./README_CN.md"><b>简体中文</b></a> | <a href="./README_JA.md"><b>日本語</b></a> |
+ollama pull qwen3:0.6b## Quick Start (5 Minutes)| <b>English</b> | <a href="./README_CN.md"><b></b></a> | <a href="./README_JA.md"><b></b></a> |
 
 
 
@@ -126,7 +168,7 @@ ollama pull nomic-embed-text:latest
 
 
 
-### Step 3: Start WeKnora<p align="center">
+### Step 3: Start OLD-MONK<p align="center">
 
 
 
@@ -158,11 +200,11 @@ Open your browser and go to: **http://localhost**</p>
 
 2. **Create a Knowledge Base** (Document type)
 
-3. **Upload your files** (PDF, Word, TXT, Markdown)# Navigate to the project folder# 💡 WeKnora - LLM-Powered Document Understanding & Retrieval Framework
+3. **Upload your files** (PDF, Word, TXT, Markdown)# Navigate to the project folder# 💡 OLD-MONK - LLM-Powered Document Understanding & Retrieval Framework
 
 4. **Start chatting** and ask questions about your documents!
 
-cd WeKnora
+cd OLD-MONK
 
 ---
 
@@ -174,7 +216,7 @@ cd WeKnora
 
 | Service | URL | Description |
 
-|---------|-----|-------------|cp .env.example .env[**WeKnora**](https://weknora.weixin.qq.com) is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents. 
+|---------|-----|-------------|cp .env.example .env[**OLD-MONK**](https://old-monk.weixin.qq.com) is an LLM-powered framework designed for deep document understanding and semantic retrieval, especially for handling complex, heterogeneous documents. 
 
 | Web UI | http://localhost | Main user interface |
 
@@ -182,7 +224,7 @@ cd WeKnora
 
 | API Docs (Swagger) | http://localhost:8080/swagger/index.html | API documentation (debug mode only) |
 
-It adopts a modular architecture that combines multimodal preprocessing, semantic vector indexing, intelligent retrieval, and large language model inference. At its core, WeKnora follows the **RAG (Retrieval-Augmented Generation)** paradigm, enabling high-quality, context-aware answers by combining relevant document chunks with model reasoning.
+It adopts a modular architecture that combines multimodal preprocessing, semantic vector indexing, intelligent retrieval, and large language model inference. At its core, OLD-MONK follows the **RAG (Retrieval-Augmented Generation)** paradigm, enabling high-quality, context-aware answers by combining relevant document chunks with model reasoning.
 
 ---
 
@@ -190,7 +232,7 @@ It adopts a modular architecture that combines multimodal preprocessing, semanti
 
 ## Common Commands
 
-**Website:** https://weknora.weixin.qq.com
+**Website:** https://old-monk.weixin.qq.com
 
 ```bash
 
@@ -233,7 +275,6 @@ make clean-db
 ```# Pull an embedding model- 🔌 **MCP Tool Integration**: Support for extending Agent capabilities through MCP, with built-in uvx and npx launchers, supporting multiple transport methods
 
 
-
 ---ollama pull nomic-embed-text:latest- 🎨 **New UI**: Optimized conversation interface with Agent mode/normal mode switching, tool call process display, and comprehensive knowledge base management interface upgrade
 
 
@@ -246,7 +287,7 @@ If you want to modify the code and see changes without rebuilding Docker images:
 
 
 
-```bash### Step 3: Start WeKnora## 🔒 Security Notice
+```bash### Step 3: Start OLD-MONK## 🔒 Security Notice
 
 # Terminal 1: Start infrastructure (database, redis, etc.)
 
@@ -254,7 +295,7 @@ make dev-start
 
 
 
-# Terminal 2: Start backend (auto-reloads on code changes)```bash**Important:** Starting from v0.1.3, WeKnora includes login authentication functionality to enhance system security. For production deployments, we strongly recommend:
+# Terminal 2: Start backend (auto-reloads on code changes)```bash**Important:** Starting from v0.1.3, OLD-MONK includes login authentication functionality to enhance system security. For production deployments, we strongly recommend:
 
 make dev-app
 
@@ -262,7 +303,7 @@ make dev-app
 
 # Terminal 3: Start frontend (hot-reload enabled)
 
-make dev-frontend./scripts/start_all.sh- Deploy WeKnora services in internal/private network environments rather than public internet
+make dev-frontend./scripts/start_all.sh- Deploy OLD-MONK services in internal/private network environments rather than public internet
 
 ```
 
@@ -290,7 +331,7 @@ All settings are in `.env`. Key options:### Step 4: Open the Web UI
 
 
 
-| Variable | Default | Description |![weknora-architecture.png](./docs/images/architecture.png)
+| Variable | Default | Description |![old-monk-architecture.png](./docs/images/architecture.png)
 
 |----------|---------|-------------|
 
@@ -298,7 +339,7 @@ All settings are in `.env`. Key options:### Step 4: Open the Web UI
 
 | `DB_DRIVER` | `postgres` | Database type (postgres/mysql) |
 
-| `STORAGE_TYPE` | `local` | File storage (local/minio/cos) |WeKnora employs a modern modular design to build a complete document understanding and retrieval pipeline. The system primarily includes document parsing, vector processing, retrieval engine, and large model inference as core modules, with each component being flexibly configurable and extendable.
+| `STORAGE_TYPE` | `local` | File storage (local/minio/cos) |OLD-MONK employs a modern modular design to build a complete document understanding and retrieval pipeline. The system primarily includes document parsing, vector processing, retrieval engine, and large model inference as core modules, with each component being flexibly configurable and extendable.
 
 | `GIN_MODE` | `release` | App mode (release/debug) |
 
@@ -380,7 +421,7 @@ If enabled, access at: http://localhost:16686
 
 ``````bash| **Enterprise Knowledge Management** | Internal document retrieval, policy Q&A, operation manual search | Improve knowledge discovery efficiency, reduce training costs |
 
-WeKnora/
+OLD-MONK/
 
 ├── cmd/           # Application entry points# Start all services| **Academic Research Analysis** | Paper retrieval, research report analysis, scholarly material organization | Accelerate literature review, assist research decisions |
 
@@ -458,7 +499,7 @@ make clean-db| Conversation Strategy | ✅ Agent models, normal mode models, ret
 
 - [FAQ / Troubleshooting](./docs/QA.md)
 
-- [Architecture Overview](./docs/WeKnora.md)| MCP Tools | ✅ uvx, npx launchers, Stdio/HTTP Streamable/SSE | Support for extending Agent capabilities through MCP, with built-in uvx and npx launchers, supporting three transport methods |
+- [Architecture Overview](./docs/OLD-MONK.md)| MCP Tools | ✅ uvx, npx launchers, Stdio/HTTP Streamable/SSE | Support for extending Agent capabilities through MCP, with built-in uvx and npx launchers, supporting three transport methods |
 
 - [Knowledge Graph Setup](./docs/KnowledgeGraph.md)
 
@@ -474,7 +515,7 @@ make clean-db| Conversation Strategy | ✅ Agent models, normal mode models, ret
 
 
 
-This project is based on [WeKnora by Tencent](https://github.com/Tencent/WeKnora), licensed under MIT.| User Interfaces | ✅ Web UI + RESTful API | Interactive interface and standard API endpoints, with Agent mode/normal mode switching and tool call process display |
+This project is based on [OLD-MONK by Tencent](https://github.com/Tencent/OLD-MONK), licensed under MIT.| User Interfaces | ✅ Web UI + RESTful API | Interactive interface and standard API endpoints, with Agent mode/normal mode switching and tool call process display |
 
 See [CREDITS.md](CREDITS.md) for full attribution and [LICENSE](LICENSE) for license terms.
 
@@ -520,9 +561,9 @@ Or use the interactive script:
 
 # Clone the main repository
 
----git clone https://github.com/Tencent/WeKnora.git
+---git clone https://github.com/Tencent/OLD-MONK.git
 
-cd WeKnora
+cd OLD-MONK
 
 ## Configuration Options```
 
@@ -622,7 +663,7 @@ If enabled, access at: http://localhost:16686```
 
 ```
 
-WeKnora/- Neo4j knowledge graph required
+OLD-MONK/- Neo4j knowledge graph required
 
 ├── cmd/           # Application entry points```bash
 
@@ -688,7 +729,7 @@ Once started, services will be available at:
 
 - Or configure external API models in the UI
 
-WeKnora serves as the core technology framework for the [WeChat Dialog Open Platform](https://chatbot.weixin.qq.com), providing a more convenient usage approach:
+OLD-MONK serves as the core technology framework for the [WeChat Dialog Open Platform](https://chatbot.weixin.qq.com), providing a more convenient usage approach:
 
 ---
 
@@ -696,11 +737,11 @@ WeKnora serves as the core technology framework for the [WeChat Dialog Open Plat
 
 ## API Documentation- **Efficient Question Management**: Support for categorized management of high-frequency questions, with rich data tools to ensure accurate, reliable, and easily maintainable answers
 
-- **WeChat Ecosystem Integration**: Through the WeChat Dialog Open Platform, WeKnora's intelligent Q&A capabilities can be seamlessly integrated into WeChat Official Accounts, Mini Programs, and other WeChat scenarios, enhancing user interaction experiences
+- **WeChat Ecosystem Integration**: Through the WeChat Dialog Open Platform, OLD-MONK's intelligent Q&A capabilities can be seamlessly integrated into WeChat Official Accounts, Mini Programs, and other WeChat scenarios, enhancing user interaction experiences
 
 - Swagger UI: http://localhost:8080/swagger/index.html (when `GIN_MODE=debug`)
 
-- See [docs/api/README.md](./docs/api/README.md) for detailed API reference### 🔗 Access WeKnora via MCP Server
+- See [docs/api/README.md](./docs/api/README.md) for detailed API reference### 🔗 Access OLD-MONK via MCP Server
 
 
 
@@ -708,7 +749,7 @@ WeKnora serves as the core technology framework for the [WeChat Dialog Open Plat
 
 ```
 
-## Licensegit clone https://github.com/Tencent/WeKnora
+## Licensegit clone https://github.com/Tencent/OLD-MONK
 
 ```
 
@@ -721,14 +762,14 @@ Configure the MCP client to connect to the server:
 ```json
 {
   "mcpServers": {
-    "weknora": {
+    "old-monk": {
       "args": [
-        "path/to/WeKnora/mcp-server/run_server.py"
+        "path/to/OLD-MONK/mcp-server/run_server.py"
       ],
       "command": "python",
       "env":{
-        "WEKNORA_API_KEY":"Enter your WeKnora instance, open developer tools, check the request header x-api-key starting with sk",
-        "WEKNORA_BASE_URL":"http(s)://your-weknora-address/api/v1"
+        "OLD_MONKEY_API_KEY":"Enter your OLD-MONK instance, open developer tools, check the request header x-api-key starting with sk",
+        "OLD_MONKEY_BASE_URL":"http(s)://your-old-monk-address/api/v1"
       }
     }
   }
@@ -737,8 +778,8 @@ Configure the MCP client to connect to the server:
 
 Run directly using stdio command:
 ```
-pip install weknora-mcp-server
-python -m weknora-mcp-server
+pip install old-monk-mcp-server
+python -m old-monk-mcp-server
 ```
 
 ## 🔧 Initialization Configuration Guide
@@ -792,7 +833,7 @@ On your first visit, you will be automatically redirected to the registration/lo
 
 ### Document Knowledge Graph
 
-WeKnora supports transforming documents into knowledge graphs, displaying the relationships between different sections of the documents. Once the knowledge graph feature is enabled, the system analyzes and constructs an internal semantic association network that not only helps users understand document content but also provides structured support for indexing and retrieval, enhancing the relevance and breadth of search results.
+OLD-MONK supports transforming documents into knowledge graphs, displaying the relationships between different sections of the documents. Once the knowledge graph feature is enabled, the system analyzes and constructs an internal semantic association network that not only helps users understand document content but also provides structured support for indexing and retrieval, enhancing the relevance and breadth of search results.
 
 For detailed configuration, please refer to the [Knowledge Graph Configuration Guide](./docs/KnowledgeGraph.md).
 
@@ -833,12 +874,12 @@ make dev-frontend   # Start frontend (new terminal)
 - ✅ No need to rebuild Docker images
 - ✅ Support IDE breakpoint debugging
 
-**Detailed Documentation:** [Development Environment Quick Start](./docs/开发指南.md)
+**Detailed Documentation:** [Development Environment Quick Start](./docs/.md)
 
 ### 📁 Directory Structure
 
 ```
-WeKnora/
+OLD-MONK/
 ├── client/      # go client
 ├── cmd/         # Main entry point
 ├── config/      # Configuration files
@@ -854,7 +895,7 @@ WeKnora/
 
 ## 🤝 Contributing
 
-We welcome community contributions! For suggestions, bugs, or feature requests, please submit an [Issue](https://github.com/Tencent/WeKnora/issues) or directly create a Pull Request.
+We welcome community contributions! For suggestions, bugs, or feature requests, please submit an [Issue](https://github.com/Tencent/OLD-MONK/issues) or directly create a Pull Request.
 
 ### 🎯 How to Contribute
 
@@ -895,7 +936,7 @@ refactor: Restructure document parsing module
 
 Thanks to these excellent contributors:
 
-[![Contributors](https://contrib.rocks/image?repo=Tencent/WeKnora)](https://github.com/Tencent/WeKnora/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=Tencent/OLD-MONK)](https://github.com/Tencent/OLD-MONK/graphs/contributors)
 
 ## 📄 License
 
@@ -904,10 +945,10 @@ You are free to use, modify, and distribute the code with proper attribution.
 
 ## 📈 Project Statistics
 
-<a href="https://www.star-history.com/#Tencent/WeKnora&type=date&legend=top-left">
+<a href="https://www.star-history.com/#Tencent/OLD-MONK&type=date&legend=top-left">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Tencent/WeKnora&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Tencent/WeKnora&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Tencent/WeKnora&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Tencent/OLD-MONK&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Tencent/OLD-MONK&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Tencent/OLD-MONK&type=date&legend=top-left" />
  </picture>
 </a>

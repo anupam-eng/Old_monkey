@@ -12,7 +12,7 @@
     </div>
 
     <div v-else class="empty-state">
-      未找到匹配的内容
+      
     </div>
   </div>
 </template>

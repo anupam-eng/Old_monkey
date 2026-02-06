@@ -7,9 +7,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/utils"
 	pg_query "github.com/pganalyze/pg_query_go/v6"
 	"gorm.io/gorm"
 )
@@ -801,20 +801,20 @@ func (t *DatabaseQueryTool) formatQueryResults(
 	results []map[string]interface{},
 	query string,
 ) string {
-	output := "=== 查询结果 ===\n\n"
-	output += fmt.Sprintf("执行的SQL: %s\n\n", query)
-	output += fmt.Sprintf("返回 %d 行数据\n\n", len(results))
+	output := "===  ===\n\n"
+	output += fmt.Sprintf("SQL: %s\n\n", query)
+	output += fmt.Sprintf(" %d \n\n", len(results))
 
 	if len(results) == 0 {
-		output += "未找到匹配的记录。\n"
+		output += "。\n"
 		return output
 	}
 
-	output += "=== 数据详情 ===\n\n"
+	output += "===  ===\n\n"
 
 	// Format each row
 	for i, row := range results {
-		output += fmt.Sprintf("--- 记录 #%d ---\n", i+1)
+		output += fmt.Sprintf("---  #%d ---\n", i+1)
 		for _, col := range columns {
 			value := row[col]
 			// Format the value
@@ -842,7 +842,7 @@ func (t *DatabaseQueryTool) formatQueryResults(
 
 	// Add summary statistics if applicable
 	if len(results) > 10 {
-		output += fmt.Sprintf("注意: 显示了前 %d 条记录，共 %d 条。建议使用 LIMIT 子句限制结果数量。\n", len(results), len(results))
+		output += fmt.Sprintf(":  %d ， %d 。 LIMIT 。\n", len(results), len(results))
 	}
 
 	return output

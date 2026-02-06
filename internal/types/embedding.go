@@ -17,12 +17,12 @@ const (
 	MatchTypeKeywords
 	MatchTypeNearByChunk
 	MatchTypeHistory
-	MatchTypeParentChunk   // 父Chunk匹配类型
-	MatchTypeRelationChunk // 关系Chunk匹配类型
+	MatchTypeParentChunk   // Chunk
+	MatchTypeRelationChunk // Chunk
 	MatchTypeGraph
-	MatchTypeWebSearch    // 网络搜索匹配类型
-	MatchTypeDirectLoad   // 直接加载匹配类型
-	MatchTypeDataAnalysis // 数据分析匹配类型
+	MatchTypeWebSearch    // 
+	MatchTypeDirectLoad   // 
+	MatchTypeDataAnalysis // 
 )
 
 // IndexInfo contains information about indexed content

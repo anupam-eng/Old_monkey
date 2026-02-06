@@ -6,7 +6,7 @@
     </div>
 
     <div class="settings-group">
-      <!-- Ollama 服务状态 -->
+      <!-- Ollama  -->
       <div class="setting-row">
         <div class="setting-info">
           <label>{{ $t('ollamaSettings.status.label') }}</label>
@@ -59,7 +59,7 @@
         </div>
       </div>
 
-      <!-- Ollama 服务地址 -->
+      <!-- Ollama  -->
       <div class="setting-row">
         <div class="setting-info">
           <label>{{ $t('ollamaSettings.address.label') }}</label>
@@ -85,7 +85,7 @@
 
     </div>
 
-    <!-- 下载新模型 -->
+    <!--  -->
     <div v-if="connectionStatus === true" class="model-category-section">
       <div class="category-header">
         <div class="header-info">
@@ -128,7 +128,7 @@
       </div>
     </div>
 
-    <!-- 已下载的模型 -->
+    <!--  -->
     <div v-if="connectionStatus === true" class="model-category-section">
       <div class="category-header">
         <div class="header-info">
@@ -187,19 +187,19 @@ const downloading = ref(false)
 const downloadModelName = ref('')
 const downloadProgress = ref(0)
 
-// 测试连接
+// 
 const testConnection = async () => {
   testing.value = true
   connectionStatus.value = null
   
   try {
-    // 保存配置
+    // 
     settingsStore.updateOllamaConfig({ baseUrl: localBaseUrl.value })
     
-    // 调用真实 Ollama API 测试连接
+    //  Ollama API 
     const result = await checkOllamaStatus()
     
-    // 如果接口返回了 baseUrl 且与当前输入框的值不同，更新为接口返回的值
+    //  baseUrl ，
     if (result.baseUrl && result.baseUrl !== localBaseUrl.value) {
       localBaseUrl.value = result.baseUrl
       settingsStore.updateOllamaConfig({ baseUrl: result.baseUrl })
@@ -221,23 +221,23 @@ const testConnection = async () => {
   }
 }
 
-// 刷新模型列表
+// 
 const refreshModels = async () => {
   loadingModels.value = true
   
   try {
-    // 调用真实 Ollama API 获取模型列表（现在返回完整的模型信息）
+    //  Ollama API （）
     const models = await listOllamaModels()
     downloadedModels.value = models
   } catch (error: any) {
-    console.error('获取模型列表失败:', error)
+    console.error(':', error)
     MessagePlugin.error(error.message || t('ollamaSettings.toasts.listFailed'))
   } finally {
     loadingModels.value = false
   }
 }
 
-// 格式化文件大小
+// 
 const formatSize = (bytes: number): string => {
   if (!bytes || bytes === 0 || isNaN(bytes)) return '0 B'
   if (bytes < 1024) return bytes + ' B'
@@ -246,26 +246,26 @@ const formatSize = (bytes: number): string => {
   return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB'
 }
 
-// 格式化日期
+// 
 const formatDate = (dateStr: string): string => {
-  if (!dateStr) return '未知'
+  if (!dateStr) return ''
   
   const date = new Date(dateStr)
-  // 检查日期是否有效
-  if (isNaN(date.getTime())) return '未知'
+  // 
+  if (isNaN(date.getTime())) return ''
   
   const now = new Date()
   const diff = now.getTime() - date.getTime()
   const days = Math.floor(diff / (1000 * 60 * 60 * 24))
   
-  if (days === 0) return '今天'
-  if (days === 1) return '昨天'
-  if (days < 7) return `${days} 天前`
+  if (days === 0) return ''
+  if (days === 1) return ''
+  if (days < 7) return `${days} `
   if (days < 0) return date.toLocaleDateString('zh-CN')
   return date.toLocaleDateString('zh-CN')
 }
 
-// 下载模型
+// 
 const downloadModel = async () => {
   if (!downloadModelName.value.trim()) return
   
@@ -273,7 +273,7 @@ const downloadModel = async () => {
   downloadProgress.value = 0
   
   try {
-    // 调用真实 Ollama API 下载模型
+    //  Ollama API 
     const result = await downloadOllamaModel(downloadModelName.value)
     
     if (result.status === 'failed') {
@@ -285,7 +285,7 @@ const downloadModel = async () => {
     
     MessagePlugin.success(t('ollamaSettings.toasts.downloadStarted', { name: downloadModelName.value }))
     
-    // 查询下载进度
+    // 
     const taskId = result.taskId
     const progressInterval = setInterval(async () => {
       try {
@@ -313,30 +313,30 @@ const downloadModel = async () => {
       }
     }, 1000)
   } catch (error: any) {
-    console.error('下载失败:', error)
+    console.error(':', error)
     MessagePlugin.error(error.message || t('ollamaSettings.toasts.downloadFailed'))
     downloading.value = false
     downloadProgress.value = 0
   }
 }
 
-// 初始化 Ollama 服务地址
+//  Ollama 
 const initOllamaBaseUrl = async () => {
   try {
     const result = await checkOllamaStatus()
-    // 如果接口返回了 baseUrl，优先使用接口返回的值
+    //  baseUrl，
     if (result.baseUrl) {
       localBaseUrl.value = result.baseUrl
-      // 如果 store 中没有保存过，也保存到 store 中
+      //  store ， store 
       if (!settingsStore.settings.ollamaConfig?.baseUrl) {
         settingsStore.updateOllamaConfig({ baseUrl: result.baseUrl })
       }
     } else if (!localBaseUrl.value) {
-      // 如果接口没返回且 store 中也没有，使用默认值
+      //  store ，
       localBaseUrl.value = 'http://localhost:11434'
     }
     
-    // 直接使用初始化时获取的状态，避免重复调用
+    // ，
       connectionStatus.value = result.available
       if (result.available) {
         refreshModels()
@@ -344,8 +344,8 @@ const initOllamaBaseUrl = async () => {
     
     return result
   } catch (error) {
-    console.error('初始化 Ollama 地址失败:', error)
-    // 如果获取失败，使用默认值或 store 中的值
+    console.error(' Ollama :', error)
+    // ， store 
     if (!localBaseUrl.value) {
       localBaseUrl.value = 'http://localhost:11434'
     }
@@ -353,9 +353,9 @@ const initOllamaBaseUrl = async () => {
   }
 }
 
-// 组件挂载时自动检查连接
+// 
 onMounted(async () => {
-  // 初始化服务地址，如果启用则直接使用返回的状态，避免重复调用
+  // ，，
   await initOllamaBaseUrl()
 })
 </script>
@@ -487,7 +487,7 @@ onMounted(async () => {
     }
 
     .model-link {
-      color: #07C05F;
+      color: #6366f1;
       text-decoration: none;
       font-weight: 500;
       display: inline-flex;
@@ -496,7 +496,7 @@ onMounted(async () => {
       transition: all 0.2s ease;
 
       &:hover {
-        color: #05a04f;
+        color: #4338ca;
         text-decoration: underline;
       }
 
@@ -538,7 +538,7 @@ onMounted(async () => {
   transition: all 0.2s;
 
   &:hover {
-    border-color: #07C05F;
+    border-color: #6366f1;
     background: #ffffff;
   }
 }

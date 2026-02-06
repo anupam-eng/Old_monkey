@@ -7,10 +7,10 @@ import (
 	"math"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/rerank"
-	"github.com/Tencent/WeKnora/internal/searchutil"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/models/rerank"
+	"github.com/Tencent/OLD-MONKEY/internal/searchutil"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 )
 
 // PluginRerank implements reranking functionality for chat pipeline
@@ -79,7 +79,7 @@ func (p *PluginRerank) OnEvent(ctx context.Context,
 			})
 			continue
 		}
-		// 合并Content和ImageInfo的文本内容
+		// ContentImageInfo
 		passage := getEnrichedPassage(ctx, result)
 		passages = append(passages, passage)
 		candidatesToRerank = append(candidatesToRerank, result)
@@ -383,12 +383,12 @@ func applyMMR(
 	return selected
 }
 
-// getEnrichedPassage 合并Content、ImageInfo和GeneratedQuestions的文本内容
+// getEnrichedPassage Content、ImageInfoGeneratedQuestions
 func getEnrichedPassage(ctx context.Context, result *types.SearchResult) string {
 	combinedText := result.Content
 	var enrichments []string
 
-	// 解析ImageInfo
+	// ImageInfo
 	if result.ImageInfo != "" {
 		var imageInfos []types.ImageInfo
 		err := json.Unmarshal([]byte(result.ImageInfo), &imageInfos)
@@ -397,19 +397,19 @@ func getEnrichedPassage(ctx context.Context, result *types.SearchResult) string 
 				"error": err.Error(),
 			})
 		} else {
-			// 提取所有图片的描述和OCR文本
+			// OCR
 			for _, img := range imageInfos {
 				if img.Caption != "" {
-					enrichments = append(enrichments, fmt.Sprintf("图片描述: %s", img.Caption))
+					enrichments = append(enrichments, fmt.Sprintf(": %s", img.Caption))
 				}
 				if img.OCRText != "" {
-					enrichments = append(enrichments, fmt.Sprintf("图片文本: %s", img.OCRText))
+					enrichments = append(enrichments, fmt.Sprintf(": %s", img.OCRText))
 				}
 			}
 		}
 	}
 
-	// 解析ChunkMetadata中的GeneratedQuestions
+	// ChunkMetadataGeneratedQuestions
 	if len(result.ChunkMetadata) > 0 {
 		var docMeta types.DocumentChunkMetadata
 		err := json.Unmarshal(result.ChunkMetadata, &docMeta)
@@ -418,7 +418,7 @@ func getEnrichedPassage(ctx context.Context, result *types.SearchResult) string 
 				"error": err.Error(),
 			})
 		} else if questionStrings := docMeta.GetQuestionStrings(); len(questionStrings) > 0 {
-			enrichments = append(enrichments, fmt.Sprintf("相关问题: %s", strings.Join(questionStrings, "; ")))
+			enrichments = append(enrichments, fmt.Sprintf(": %s", strings.Join(questionStrings, "; ")))
 		}
 	}
 
@@ -426,7 +426,7 @@ func getEnrichedPassage(ctx context.Context, result *types.SearchResult) string 
 		return combinedText
 	}
 
-	// 组合内容和增强信息
+	// 
 	if combinedText != "" {
 		combinedText += "\n\n"
 	}

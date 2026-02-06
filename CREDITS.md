@@ -1,11 +1,11 @@
 # Credits & Attribution
 
-This project is a fork/derivative of [WeKnora](https://github.com/Tencent/WeKnora) originally created by Tencent.
+This project is a fork/derivative of [OLD-MONK](https://github.com/Tencent/OLD-MONK) originally created by Tencent.
 
 ## Original Authors
 
 - **Tencent** - Original creator and copyright holder
-- Original contributors: See [original repository](https://github.com/Tencent/WeKnora)
+- Original contributors: See [original repository](https://github.com/Tencent/OLD-MONK)
 
 ## License
 

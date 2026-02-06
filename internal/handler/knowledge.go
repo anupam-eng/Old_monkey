@@ -8,11 +8,11 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
+	secutils "github.com/Tencent/OLD-MONKEY/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -84,19 +84,19 @@ func (h *KnowledgeHandler) handleDuplicateKnowledgeError(c *gin.Context,
 }
 
 // CreateKnowledgeFromFile godoc
-// @Summary      从文件创建知识
-// @Description  上传文件并创建知识条目
-// @Tags         知识管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       multipart/form-data
 // @Produce      json
-// @Param        id                path      string  true   "知识库ID"
-// @Param        file              formData  file    true   "上传的文件"
-// @Param        fileName          formData  string  false  "自定义文件名"
-// @Param        metadata          formData  string  false  "元数据JSON"
-// @Param        enable_multimodel formData  bool    false  "启用多模态处理"
-// @Success      200               {object}  map[string]interface{}  "创建的知识"
-// @Failure      400               {object}  errors.AppError         "请求参数错误"
-// @Failure      409               {object}  map[string]interface{}  "文件重复"
+// @Param        id                path      string  true   "ID"
+// @Param        file              formData  file    true   ""
+// @Param        fileName          formData  string  false  ""
+// @Param        metadata          formData  string  false  "JSON"
+// @Param        enable_multimodel formData  bool    false  ""
+// @Success      200               {object}  map[string]interface{}  ""
+// @Failure      400               {object}  errors.AppError         ""
+// @Failure      409               {object}  map[string]interface{}  ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/knowledge/file [post]
@@ -123,7 +123,7 @@ func (h *KnowledgeHandler) CreateKnowledgeFromFile(c *gin.Context) {
 	maxSize := secutils.GetMaxFileSize()
 	if file.Size > maxSize {
 		logger.Error(ctx, "File size too large")
-		c.Error(errors.NewBadRequestError(fmt.Sprintf("文件大小不能超过%dMB", secutils.GetMaxFileSizeMB())))
+		c.Error(errors.NewBadRequestError(fmt.Sprintf("%dMB", secutils.GetMaxFileSizeMB())))
 		return
 	}
 
@@ -193,16 +193,16 @@ func (h *KnowledgeHandler) CreateKnowledgeFromFile(c *gin.Context) {
 }
 
 // CreateKnowledgeFromURL godoc
-// @Summary      从URL创建知识
-// @Description  从指定URL抓取内容并创建知识条目
-// @Tags         知识管理
+// @Summary      URL
+// @Description  URL
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string  true  "知识库ID"
-// @Param        request  body      object{url=string,enable_multimodel=bool,title=string}  true  "URL请求"
-// @Success      201      {object}  map[string]interface{}  "创建的知识"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
-// @Failure      409      {object}  map[string]interface{}  "URL重复"
+// @Param        id       path      string  true  "ID"
+// @Param        request  body      object{url=string,enable_multimodel=bool,title=string}  true  "URL"
+// @Success      201      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
+// @Failure      409      {object}  map[string]interface{}  "URL"
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/knowledge/url [post]
@@ -262,15 +262,15 @@ func (h *KnowledgeHandler) CreateKnowledgeFromURL(c *gin.Context) {
 }
 
 // CreateManualKnowledge godoc
-// @Summary      手工创建知识
-// @Description  手工录入Markdown格式的知识内容
-// @Tags         知识管理
+// @Summary      
+// @Description  Markdown
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string                       true  "知识库ID"
-// @Param        request  body      types.ManualKnowledgePayload true  "手工知识内容"
-// @Success      200      {object}  map[string]interface{}       "创建的知识"
-// @Failure      400      {object}  errors.AppError              "请求参数错误"
+// @Param        id       path      string                       true  "ID"
+// @Param        request  body      types.ManualKnowledgePayload true  ""
+// @Success      200      {object}  map[string]interface{}       ""
+// @Failure      400      {object}  errors.AppError              ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/knowledge/manual [post]
@@ -313,15 +313,15 @@ func (h *KnowledgeHandler) CreateManualKnowledge(c *gin.Context) {
 }
 
 // GetKnowledge godoc
-// @Summary      获取知识详情
-// @Description  根据ID获取知识条目详情
-// @Tags         知识管理
+// @Summary      
+// @Description  ID
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id   path      string  true  "知识ID"
-// @Success      200  {object}  map[string]interface{}  "知识详情"
-// @Failure      400  {object}  errors.AppError         "请求参数错误"
-// @Failure      404  {object}  errors.AppError         "知识不存在"
+// @Param        id   path      string  true  "ID"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      400  {object}  errors.AppError         ""
+// @Failure      404  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge/{id} [get]
@@ -359,19 +359,19 @@ func (h *KnowledgeHandler) GetKnowledge(c *gin.Context) {
 }
 
 // ListKnowledge godoc
-// @Summary      获取知识列表
-// @Description  获取知识库下的知识列表，支持分页和筛选
-// @Tags         知识管理
+// @Summary      
+// @Description  ，
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id         path      string  true   "知识库ID"
-// @Param        page       query     int     false  "页码"
-// @Param        page_size  query     int     false  "每页数量"
-// @Param        tag_id     query     string  false  "标签ID筛选"
-// @Param        keyword    query     string  false  "关键词搜索"
-// @Param        file_type  query     string  false  "文件类型筛选"
-// @Success      200        {object}  map[string]interface{}  "知识列表"
-// @Failure      400        {object}  errors.AppError         "请求参数错误"
+// @Param        id         path      string  true   "ID"
+// @Param        page       query     int     false  ""
+// @Param        page_size  query     int     false  ""
+// @Param        tag_id     query     string  false  "ID"
+// @Param        keyword    query     string  false  ""
+// @Param        file_type  query     string  false  ""
+// @Success      200        {object}  map[string]interface{}  ""
+// @Failure      400        {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/knowledge [get]
@@ -435,14 +435,14 @@ func (h *KnowledgeHandler) ListKnowledge(c *gin.Context) {
 }
 
 // DeleteKnowledge godoc
-// @Summary      删除知识
-// @Description  根据ID删除知识条目
-// @Tags         知识管理
+// @Summary      
+// @Description  ID
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id   path      string  true  "知识ID"
-// @Success      200  {object}  map[string]interface{}  "删除成功"
-// @Failure      400  {object}  errors.AppError         "请求参数错误"
+// @Param        id   path      string  true  "ID"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      400  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge/{id} [delete]
@@ -475,14 +475,14 @@ func (h *KnowledgeHandler) DeleteKnowledge(c *gin.Context) {
 }
 
 // DownloadKnowledgeFile godoc
-// @Summary      下载知识文件
-// @Description  下载知识条目关联的原始文件
-// @Tags         知识管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      application/octet-stream
-// @Param        id   path      string  true  "知识ID"
-// @Success      200  {file}    file    "文件内容"
-// @Failure      400  {object}  errors.AppError  "请求参数错误"
+// @Param        id   path      string  true  "ID"
+// @Success      200  {file}    file    ""
+// @Failure      400  {object}  errors.AppError  ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge/{id}/download [get]
@@ -543,14 +543,14 @@ type GetKnowledgeBatchRequest struct {
 }
 
 // GetKnowledgeBatch godoc
-// @Summary      批量获取知识
-// @Description  根据ID列表批量获取知识条目
-// @Tags         知识管理
+// @Summary      
+// @Description  ID
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        ids  query     []string  true  "知识ID列表"
-// @Success      200  {object}  map[string]interface{}  "知识列表"
-// @Failure      400  {object}  errors.AppError         "请求参数错误"
+// @Param        ids  query     []string  true  "ID"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      400  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge/batch [get]
@@ -601,15 +601,15 @@ func (h *KnowledgeHandler) GetKnowledgeBatch(c *gin.Context) {
 }
 
 // UpdateKnowledge godoc
-// @Summary      更新知识
-// @Description  更新知识条目信息
-// @Tags         知识管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string          true  "知识ID"
-// @Param        request  body      types.Knowledge true  "知识信息"
-// @Success      200      {object}  map[string]interface{}  "更新成功"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        id       path      string          true  "ID"
+// @Param        request  body      types.Knowledge true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge/{id} [put]
@@ -644,15 +644,15 @@ func (h *KnowledgeHandler) UpdateKnowledge(c *gin.Context) {
 }
 
 // UpdateManualKnowledge godoc
-// @Summary      更新手工知识
-// @Description  更新手工录入的Markdown知识内容
-// @Tags         知识管理
+// @Summary      
+// @Description  Markdown
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string                       true  "知识ID"
-// @Param        request  body      types.ManualKnowledgePayload true  "手工知识内容"
-// @Success      200      {object}  map[string]interface{}       "更新后的知识"
-// @Failure      400      {object}  errors.AppError              "请求参数错误"
+// @Param        id       path      string                       true  "ID"
+// @Param        request  body      types.ManualKnowledgePayload true  ""
+// @Success      200      {object}  map[string]interface{}       ""
+// @Failure      400      {object}  errors.AppError              ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge/manual/{id} [put]
@@ -699,14 +699,14 @@ type knowledgeTagBatchRequest struct {
 }
 
 // UpdateKnowledgeTagBatch godoc
-// @Summary      批量更新知识标签
-// @Description  批量更新知识条目的标签
-// @Tags         知识管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      object  true  "标签更新请求"
-// @Success      200      {object}  map[string]interface{}  "更新成功"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        request  body      object  true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge/tags [put]
@@ -715,7 +715,7 @@ func (h *KnowledgeHandler) UpdateKnowledgeTagBatch(c *gin.Context) {
 	var req knowledgeTagBatchRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		logger.Error(ctx, "Failed to parse knowledge tag batch request", err)
-		c.Error(errors.NewBadRequestError("请求参数不合法").WithDetails(err.Error()))
+		c.Error(errors.NewBadRequestError("").WithDetails(err.Error()))
 		return
 	}
 	if err := h.kgService.UpdateKnowledgeTagBatch(ctx, req.Updates); err != nil {
@@ -729,16 +729,16 @@ func (h *KnowledgeHandler) UpdateKnowledgeTagBatch(c *gin.Context) {
 }
 
 // UpdateImageInfo godoc
-// @Summary      更新图像信息
-// @Description  更新知识分块的图像信息
-// @Tags         知识管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id        path      string  true  "知识ID"
-// @Param        chunk_id  path      string  true  "分块ID"
-// @Param        request   body      object{image_info=string}  true  "图像信息"
-// @Success      200       {object}  map[string]interface{}     "更新成功"
-// @Failure      400       {object}  errors.AppError            "请求参数错误"
+// @Param        id        path      string  true  "ID"
+// @Param        chunk_id  path      string  true  "ID"
+// @Param        request   body      object{image_info=string}  true  ""
+// @Success      200       {object}  map[string]interface{}     ""
+// @Failure      400       {object}  errors.AppError            ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge/image/{id}/{chunk_id} [put]

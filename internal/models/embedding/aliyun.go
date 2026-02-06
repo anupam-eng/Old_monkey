@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
 )
 
 const (
-	// AliyunMultimodalEmbeddingEndpoint 阿里云 DashScope 多模态 Embedding API 端点
+	// AliyunMultimodalEmbeddingEndpoint  DashScope  Embedding API 
 	AliyunMultimodalEmbeddingEndpoint = "/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding"
 )
 

@@ -6,54 +6,54 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
-// ProviderName 模型服务商名称
+// ProviderName 
 type ProviderName string
 
 const (
 	// OpenAI
 	ProviderOpenAI ProviderName = "openai"
-	// 阿里云 DashScope
+	//  DashScope
 	ProviderAliyun ProviderName = "aliyun"
-	// 智谱AI (GLM 系列)
+	// AI (GLM )
 	ProviderZhipu ProviderName = "zhipu"
 	// OpenRouter
 	ProviderOpenRouter ProviderName = "openrouter"
-	// 硅基流动
+	// 
 	ProviderSiliconFlow ProviderName = "siliconflow"
 	// Jina AI (Embedding and Rerank)
 	ProviderJina ProviderName = "jina"
-	// Generic 兼容OpenAI (自定义部署)
+	// Generic OpenAI ()
 	ProviderGeneric ProviderName = "generic"
 	// DeepSeek
 	ProviderDeepSeek ProviderName = "deepseek"
 	// Google Gemini
 	ProviderGemini ProviderName = "gemini"
-	// 火山引擎 Ark
+	//  Ark
 	ProviderVolcengine ProviderName = "volcengine"
-	// 腾讯混元
+	// 
 	ProviderHunyuan ProviderName = "hunyuan"
 	// MiniMax
 	ProviderMiniMax ProviderName = "minimax"
-	// 小米 Mimo
+	//  Mimo
 	ProviderMimo ProviderName = "mimo"
-	// GPUStack (私有化部署)
+	// GPUStack ()
 	ProviderGPUStack ProviderName = "gpustack"
-	// 月之暗面 Moonshot (Kimi)
+	//  Moonshot (Kimi)
 	ProviderMoonshot ProviderName = "moonshot"
-	// 魔搭 ModelScope
+	//  ModelScope
 	ProviderModelScope ProviderName = "modelscope"
-	// 百度千帆
+	// 
 	ProviderQianfan ProviderName = "qianfan"
-	// 七牛云
+	// 
 	ProviderQiniu ProviderName = "qiniu"
-	// 美团 LongCat AI
+	//  LongCat AI
 	ProviderLongCat ProviderName = "longcat"
 )
 
-// AllProviders 返回所有注册的提供者名称
+// AllProviders 
 func AllProviders() []ProviderName {
 	return []ProviderName{
 		ProviderGeneric,
@@ -78,30 +78,30 @@ func AllProviders() []ProviderName {
 	}
 }
 
-// ProviderInfo 包含提供者的元数据
+// ProviderInfo 
 type ProviderInfo struct {
-	Name         ProviderName               // 提供者标识
-	DisplayName  string                     // 可读名称
-	Description  string                     // 提供者描述
-	DefaultURLs  map[types.ModelType]string // 按模型类型区分的默认 BaseURL
-	ModelTypes   []types.ModelType          // 支持的模型类型
-	RequiresAuth bool                       // 是否需要 API key
-	ExtraFields  []ExtraFieldConfig         // 额外配置字段
+	Name         ProviderName               // 
+	DisplayName  string                     // 
+	Description  string                     // 
+	DefaultURLs  map[types.ModelType]string //  BaseURL
+	ModelTypes   []types.ModelType          // 
+	RequiresAuth bool                       //  API key
+	ExtraFields  []ExtraFieldConfig         // 
 }
 
-// GetDefaultURL 获取指定模型类型的默认 URL
+// GetDefaultURL  URL
 func (p ProviderInfo) GetDefaultURL(modelType types.ModelType) string {
 	if url, ok := p.DefaultURLs[modelType]; ok {
 		return url
 	}
-	// 回退到 Chat URL
+	//  Chat URL
 	if url, ok := p.DefaultURLs[types.ModelTypeKnowledgeQA]; ok {
 		return url
 	}
 	return ""
 }
 
-// ExtraFieldConfig 定义提供者的额外配置字段
+// ExtraFieldConfig 
 type ExtraFieldConfig struct {
 	Key         string `json:"key"`
 	Label       string `json:"label"`
@@ -115,7 +115,7 @@ type ExtraFieldConfig struct {
 	} `json:"options,omitempty"`
 }
 
-// Config 表示模型提供者的配置
+// Config 
 type Config struct {
 	Provider  ProviderName   `json:"provider"`
 	BaseURL   string         `json:"base_url"`
@@ -126,27 +126,27 @@ type Config struct {
 }
 
 type Provider interface {
-	// Info 返回服务商的元数据
+	// Info 
 	Info() ProviderInfo
 
-	// ValidateConfig 验证服务商的配置
+	// ValidateConfig 
 	ValidateConfig(config *Config) error
 }
 
-// registry 存储所有注册的提供者
+// registry 
 var (
 	registryMu sync.RWMutex
 	registry   = make(map[ProviderName]Provider)
 )
 
-// Register 添加一个提供者到全局注册表
+// Register 
 func Register(p Provider) {
 	registryMu.Lock()
 	defer registryMu.Unlock()
 	registry[p.Info().Name] = p
 }
 
-// Get 通过名称从注册表中获取提供者
+// Get 
 func Get(name ProviderName) (Provider, bool) {
 	registryMu.RLock()
 	defer registryMu.RUnlock()
@@ -154,18 +154,18 @@ func Get(name ProviderName) (Provider, bool) {
 	return p, ok
 }
 
-// GetOrDefault 通过名称从注册表中获取提供者，如果未找到则返回默认提供者
+// GetOrDefault ，
 func GetOrDefault(name ProviderName) Provider {
 	p, ok := Get(name)
 	if ok {
 		return p
 	}
-	// 如果未找到则返回默认提供者
+	// 
 	p, _ = Get(ProviderGeneric)
 	return p
 }
 
-// List 返回所有注册的提供者（按 AllProviders 定义的顺序）
+// List （ AllProviders ）
 func List() []ProviderInfo {
 	registryMu.RLock()
 	defer registryMu.RUnlock()
@@ -179,7 +179,7 @@ func List() []ProviderInfo {
 	return result
 }
 
-// ListByModelType 返回所有支持指定模型类型的提供者（按 AllProviders 定义的顺序）
+// ListByModelType （ AllProviders ）
 func ListByModelType(modelType types.ModelType) []ProviderInfo {
 	registryMu.RLock()
 	defer registryMu.RUnlock()
@@ -199,7 +199,7 @@ func ListByModelType(modelType types.ModelType) []ProviderInfo {
 	return result
 }
 
-// DetectProvider 通过 BaseURL 检测服务商
+// DetectProvider  BaseURL 
 func DetectProvider(baseURL string) ProviderName {
 	switch {
 	case containsAny(baseURL, "dashscope.aliyuncs.com"):

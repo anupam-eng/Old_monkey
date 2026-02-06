@@ -1,6 +1,6 @@
 <template>
   <div class="user-menu" ref="menuRef">
-    <!-- 用户按钮 -->
+    <!--  -->
     <div class="user-button" @click="toggleMenu">
       <div class="user-avatar">
         <img v-if="userAvatar" :src="userAvatar" :alt="$t('common.avatar')" />
@@ -13,7 +13,7 @@
       <t-icon :name="menuVisible ? 'chevron-up' : 'chevron-down'" class="dropdown-icon" />
     </div>
 
-    <!-- 下拉菜单 -->
+    <!--  -->
     <Transition name="dropdown">
       <div v-if="menuVisible" class="user-dropdown" @click.stop>
         <div class="menu-item" @click="handleQuickNav('models')">
@@ -115,9 +115,9 @@ const authStore = useAuthStore()
 const menuRef = ref<HTMLElement>()
 const menuVisible = ref(false)
 
-// 用户信息
+// 
 const userInfo = ref({
-  username: '用户',
+  username: '',
   email: 'user@example.com',
   avatar: ''
 })
@@ -126,77 +126,77 @@ const userName = computed(() => userInfo.value.username)
 const userEmail = computed(() => userInfo.value.email)
 const userAvatar = computed(() => userInfo.value.avatar)
 
-// 用户名首字母（用于无头像时显示）
+// （）
 const userInitial = computed(() => {
   return userName.value.charAt(0).toUpperCase()
 })
 
-// 切换菜单显示
+// 
 const toggleMenu = () => {
   menuVisible.value = !menuVisible.value
 }
 
-// 快捷导航到设置的特定部分
+// 
 const handleQuickNav = (section: string) => {
   menuVisible.value = false
   uiStore.openSettings()
   router.push('/platform/settings')
   
-  // 延迟一下，确保设置页面已经渲染
+  // ，
   setTimeout(() => {
-    // 触发设置页面切换到对应section
+    // section
     const event = new CustomEvent('settings-nav', { detail: { section } })
     window.dispatchEvent(event)
   }, 100)
 }
 
-// 打开设置
+// 
 const handleSettings = () => {
   menuVisible.value = false
   uiStore.openSettings()
   router.push('/platform/settings')
 }
 
-// 打开 API 文档
+//  API 
 const openApiDoc = () => {
   menuVisible.value = false
-  window.open('https://github.com/Tencent/WeKnora/blob/main/docs/API.md', '_blank')
+  window.open('https://github.com/Tencent/OLD-MONKEY/blob/main/docs/API.md', '_blank')
 }
 
-// 打开官网
+// 
 const openWebsite = () => {
   menuVisible.value = false
-  window.open('https://weknora.weixin.qq.com/', '_blank')
+  window.open('https://old-monk.weixin.qq.com/', '_blank')
 }
 
-// 打开 GitHub
+//  GitHub
 const openGithub = () => {
   menuVisible.value = false
-  window.open('https://github.com/Tencent/WeKnora', '_blank')
+  window.open('https://github.com/Tencent/OLD-MONKEY', '_blank')
 }
 
-// 注销
+// 
 const handleLogout = async () => {
   menuVisible.value = false
   
   try {
-    // 调用后端API注销
+    // API
     await logoutApi()
   } catch (error) {
-    // 即使API调用失败，也继续执行本地清理
-    console.error('注销API调用失败:', error)
+    // API，
+    console.error('Logout API call failed:', error)
   }
   
-  // 清理所有状态和本地存储
+  // 
   authStore.logout()
   
   MessagePlugin.success(t('auth.logout'))
   
-  // 跳转到登录页
+  // 
   router.push('/login')
 }
 
-// 加载用户信息
+// 
 const loadUserInfo = async () => {
   try {
     const response = await getCurrentUser()
@@ -207,7 +207,7 @@ const loadUserInfo = async () => {
         email: user.email || 'user@example.com',
         avatar: user.avatar || ''
       }
-      // 同时更新 authStore 中的用户信息，确保包含 can_access_all_tenants 字段
+      //  authStore ， can_access_all_tenants 
       authStore.setUser({
         id: user.id,
         username: user.username,
@@ -218,7 +218,7 @@ const loadUserInfo = async () => {
         created_at: user.created_at,
         updated_at: user.updated_at
       })
-      // 如果返回了租户信息，也更新租户信息
+      // ，
       if (response.data.tenant) {
         authStore.setTenant({
           id: String(response.data.tenant.id),
@@ -235,7 +235,7 @@ const loadUserInfo = async () => {
   }
 }
 
-// 点击外部关闭菜单
+// 
 const handleClickOutside = (e: MouseEvent) => {
   if (menuRef.value && !menuRef.value.contains(e.target as Node)) {
     menuVisible.value = false
@@ -283,7 +283,7 @@ onUnmounted(() => {
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #07C05F 0%, #05A34E 100%);
+  background: linear-gradient(135deg, #6366f1 0%, #05A34E 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -407,7 +407,7 @@ onUnmounted(() => {
   }
 
   &:hover .menu-external-icon {
-    color: #07c05f;
+    color: #6366f1;
   }
 }
 
@@ -417,7 +417,7 @@ onUnmounted(() => {
   margin: 4px 0;
 }
 
-// 下拉动画
+// 
 .dropdown-enter-active,
 .dropdown-leave-active {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);

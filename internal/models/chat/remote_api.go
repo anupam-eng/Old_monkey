@@ -7,13 +7,13 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/provider"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/models/provider"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 	"github.com/sashabaranov/go-openai"
 )
 
-// RemoteAPIChat 实现了基于的聊天
+// RemoteAPIChat 
 type RemoteAPIChat struct {
 	modelName string
 	client    *openai.Client
@@ -23,13 +23,13 @@ type RemoteAPIChat struct {
 	provider  provider.ProviderName // Provider identifier for routing
 }
 
-// QwenChatCompletionRequest 用于 qwen 模型的自定义请求结构体
+// QwenChatCompletionRequest  qwen 
 type QwenChatCompletionRequest struct {
 	openai.ChatCompletionRequest
-	EnableThinking *bool `json:"enable_thinking,omitempty"` // qwen 模型专用字段
+	EnableThinking *bool `json:"enable_thinking,omitempty"` // qwen 
 }
 
-// NewRemoteAPIChat 调用远程API 聊天实例
+// NewRemoteAPIChat API 
 func NewRemoteAPIChat(chatConfig *ChatConfig) (*RemoteAPIChat, error) {
 	apiKey := chatConfig.APIKey
 	config := openai.DefaultConfig(apiKey)
@@ -53,7 +53,7 @@ func NewRemoteAPIChat(chatConfig *ChatConfig) (*RemoteAPIChat, error) {
 	}, nil
 }
 
-// convertMessages 转换消息格式为OpenAI格式
+// convertMessages OpenAI
 func (c *RemoteAPIChat) convertMessages(messages []Message) []openai.ChatCompletionMessage {
 	openaiMessages := make([]openai.ChatCompletionMessage, 0, len(messages))
 	for _, msg := range messages {
@@ -61,12 +61,12 @@ func (c *RemoteAPIChat) convertMessages(messages []Message) []openai.ChatComplet
 			Role: msg.Role,
 		}
 
-		// 处理内容：对于 assistant 角色，内容可能为空（当有 tool_calls 时）
+		// ： assistant ，（ tool_calls ）
 		if msg.Content != "" {
 			openaiMsg.Content = msg.Content
 		}
 
-		// 处理 tool calls（assistant 角色）
+		//  tool calls（assistant ）
 		if len(msg.ToolCalls) > 0 {
 			openaiMsg.ToolCalls = make([]openai.ToolCall, 0, len(msg.ToolCalls))
 			for _, tc := range msg.ToolCalls {
@@ -82,7 +82,7 @@ func (c *RemoteAPIChat) convertMessages(messages []Message) []openai.ChatComplet
 			}
 		}
 
-		// 处理 tool 角色消息（工具返回结果）
+		//  tool （）
 		if msg.Role == "tool" {
 			openaiMsg.ToolCallID = msg.ToolCallID
 			openaiMsg.Name = msg.Name
@@ -93,17 +93,17 @@ func (c *RemoteAPIChat) convertMessages(messages []Message) []openai.ChatComplet
 	return openaiMessages
 }
 
-// isQwenModel 检查是否为 qwen 模型
+// isQwenModel  qwen 
 func (c *RemoteAPIChat) isAliyunQwen3Model() bool {
 	return c.provider == provider.ProviderAliyun && provider.IsQwen3Model(c.modelName)
 }
 
-// isDeepSeekModel 检查是否为 DeepSeek 模型
+// isDeepSeekModel  DeepSeek 
 func (c *RemoteAPIChat) isDeepSeekModel() bool {
 	return provider.IsDeepSeekModel(c.modelName)
 }
 
-// buildQwenChatCompletionRequest 构建 qwen 模型的聊天请求参数
+// buildQwenChatCompletionRequest  qwen 
 func (c *RemoteAPIChat) buildQwenChatCompletionRequest(messages []Message,
 	opts *ChatOptions, isStream bool,
 ) QwenChatCompletionRequest {
@@ -111,7 +111,7 @@ func (c *RemoteAPIChat) buildQwenChatCompletionRequest(messages []Message,
 		ChatCompletionRequest: c.buildChatCompletionRequest(messages, opts, isStream),
 	}
 
-	// 对于 qwen 模型，在非流式调用中强制设置 enable_thinking: false
+	//  qwen ， enable_thinking: false
 	if !isStream {
 		enableThinking := false
 		req.EnableThinking = &enableThinking
@@ -119,7 +119,7 @@ func (c *RemoteAPIChat) buildQwenChatCompletionRequest(messages []Message,
 	return req
 }
 
-// buildChatCompletionRequest 构建聊天请求参数
+// buildChatCompletionRequest 
 func (c *RemoteAPIChat) buildChatCompletionRequest(messages []Message,
 	opts *ChatOptions, isStream bool,
 ) openai.ChatCompletionRequest {
@@ -130,7 +130,7 @@ func (c *RemoteAPIChat) buildChatCompletionRequest(messages []Message,
 	}
 	thinking := false
 
-	// 添加可选参数
+	// 
 	if opts != nil {
 		if opts.Temperature > 0 {
 			req.Temperature = float32(opts.Temperature)
@@ -154,7 +154,7 @@ func (c *RemoteAPIChat) buildChatCompletionRequest(messages []Message,
 			thinking = *opts.Thinking
 		}
 
-		// 处理 Tools（函数定义）
+		//  Tools（）
 		if len(opts.Tools) > 0 {
 			req.Tools = make([]openai.Tool, 0, len(opts.Tools))
 			for _, tool := range opts.Tools {
@@ -166,33 +166,33 @@ func (c *RemoteAPIChat) buildChatCompletionRequest(messages []Message,
 						Description: tool.Function.Description,
 					},
 				}
-				// 转换 Parameters (map[string]interface{} -> JSON Schema)
+				//  Parameters (map[string]interface{} -> JSON Schema)
 				if tool.Function.Parameters != nil {
-					// Parameters 已经是 JSON Schema 格式的 map，直接使用
+					// Parameters  JSON Schema  map，
 					openaiTool.Function.Parameters = tool.Function.Parameters
 				}
 				req.Tools = append(req.Tools, openaiTool)
 			}
 		}
 
-		// 处理 ToolChoice
-		// ToolChoice 可以是字符串或 ToolChoice 对象
-		// 对于 "auto", "none", "required" 直接使用字符串
-		// 对于特定工具名称，使用 ToolChoice 对象
-		// 注意：某些模型（如 DeepSeek）不支持 tool_choice，需要跳过设置
+		//  ToolChoice
+		// ToolChoice  ToolChoice 
+		//  "auto", "none", "required" 
+		// ， ToolChoice 
+		// ：（ DeepSeek） tool_choice，
 		if opts.ToolChoice != "" {
-			// DeepSeek 模型不支持 tool_choice，跳过设置（默认行为会自动使用工具）
+			// DeepSeek  tool_choice，（）
 			if c.isDeepSeekModel() {
-				// 对于 DeepSeek，不设置 tool_choice，让 API 使用默认行为
-				// 如果有 tools，DeepSeek 会自动使用
+				//  DeepSeek， tool_choice， API 
+				//  tools，DeepSeek 
 				logger.Infof(context.Background(), "deepseek model, skip tool_choice")
 			} else {
 				switch opts.ToolChoice {
 				case "none", "required", "auto":
-					// 直接使用字符串
+					// 
 					req.ToolChoice = opts.ToolChoice
 				default:
-					// 特定工具名称，使用 ToolChoice 对象
+					// ， ToolChoice 
 					req.ToolChoice = openai.ToolChoice{
 						Type: "function",
 						Function: openai.ToolFunction{
@@ -237,17 +237,17 @@ func (c *RemoteAPIChat) buildChatCompletionRequest(messages []Message,
 	return req
 }
 
-// Chat 进行非流式聊天
+// Chat 
 func (c *RemoteAPIChat) Chat(ctx context.Context, messages []Message, opts *ChatOptions) (*types.ChatResponse, error) {
-	// 如果是 qwen 模型，使用自定义请求
+	//  qwen ，
 	if c.isAliyunQwen3Model() {
 		return c.chatWithQwen(ctx, messages, opts)
 	}
 
-	// 构建请求参数
+	// 
 	req := c.buildChatCompletionRequest(messages, opts, false)
 
-	// 发送请求
+	// 
 	resp, err := c.client.CreateChatCompletion(ctx, req)
 	if err != nil {
 		return nil, fmt.Errorf("create chat completion: %w", err)
@@ -272,7 +272,7 @@ func (c *RemoteAPIChat) Chat(ctx context.Context, messages []Message, opts *Chat
 		},
 	}
 
-	// 转换 Tool Calls
+	//  Tool Calls
 	if len(choice.Message.ToolCalls) > 0 {
 		response.ToolCalls = make([]types.LLMToolCall, 0, len(choice.Message.ToolCalls))
 		for _, tc := range choice.Message.ToolCalls {
@@ -290,35 +290,35 @@ func (c *RemoteAPIChat) Chat(ctx context.Context, messages []Message, opts *Chat
 	return response, nil
 }
 
-// chatWithQwen 使用自定义请求处理 qwen 模型
+// chatWithQwen  qwen 
 func (c *RemoteAPIChat) chatWithQwen(
 	ctx context.Context,
 	messages []Message,
 	opts *ChatOptions,
 ) (*types.ChatResponse, error) {
-	// 构建 qwen 请求参数
+	//  qwen 
 	req := c.buildQwenChatCompletionRequest(messages, opts, false)
 
-	// 序列化请求
+	// 
 	jsonData, err := json.Marshal(req)
 	if err != nil {
 		return nil, fmt.Errorf("marshal request: %w", err)
 	}
 
-	// 构建 URL
+	//  URL
 	endpoint := c.baseURL + "/chat/completions"
 
-	// 创建 HTTP 请求
+	//  HTTP 
 	httpReq, err := http.NewRequestWithContext(ctx, "POST", endpoint, bytes.NewBuffer(jsonData))
 	if err != nil {
 		return nil, fmt.Errorf("create request: %w", err)
 	}
 
-	// 设置请求头
+	// 
 	httpReq.Header.Set("Content-Type", "application/json")
 	httpReq.Header.Set("Authorization", "Bearer "+c.apiKey)
 
-	// 发送请求
+	// 
 	client := &http.Client{}
 	resp, err := client.Do(httpReq)
 	if err != nil {
@@ -326,12 +326,12 @@ func (c *RemoteAPIChat) chatWithQwen(
 	}
 	defer resp.Body.Close()
 
-	// 检查响应状态
+	// 
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("API request failed with status: %d", resp.StatusCode)
 	}
 
-	// 解析响应
+	// 
 	var chatResp openai.ChatCompletionResponse
 	if err := json.NewDecoder(resp.Body).Decode(&chatResp); err != nil {
 		return nil, fmt.Errorf("decode response: %w", err)
@@ -356,7 +356,7 @@ func (c *RemoteAPIChat) chatWithQwen(
 		},
 	}
 
-	// 转换 Tool Calls
+	//  Tool Calls
 	if len(choice.Message.ToolCalls) > 0 {
 		response.ToolCalls = make([]types.LLMToolCall, 0, len(choice.Message.ToolCalls))
 		for _, tc := range choice.Message.ToolCalls {
@@ -374,24 +374,24 @@ func (c *RemoteAPIChat) chatWithQwen(
 	return response, nil
 }
 
-// ChatStream 进行流式聊天
+// ChatStream 
 func (c *RemoteAPIChat) ChatStream(ctx context.Context,
 	messages []Message, opts *ChatOptions,
 ) (<-chan types.StreamResponse, error) {
-	// 构建请求参数
+	// 
 	req := c.buildChatCompletionRequest(messages, opts, true)
 
-	// 创建流式响应通道
+	// 
 	streamChan := make(chan types.StreamResponse)
 
-	// 启动流式请求
+	// 
 	stream, err := c.client.CreateChatCompletionStream(ctx, req)
 	if err != nil {
 		close(streamChan)
 		return nil, fmt.Errorf("create chat completion stream: %w", err)
 	}
 
-	// 在后台处理流式响应
+	// 
 	go func() {
 		defer close(streamChan)
 		defer stream.Close()
@@ -443,10 +443,10 @@ func (c *RemoteAPIChat) ChatStream(ctx context.Context,
 				delta := response.Choices[0].Delta
 				isDone := string(response.Choices[0].FinishReason) != ""
 
-				// 收集 tool calls（流式响应中 tool calls 可能分多次返回）
+				//  tool calls（ tool calls ）
 				if len(delta.ToolCalls) > 0 {
 					for _, tc := range delta.ToolCalls {
-						// 检查是否已经存在该 tool call（通过 index）
+						//  tool call（ index）
 						var toolCallIndex int
 						if tc.Index != nil {
 							toolCallIndex = *tc.Index
@@ -463,7 +463,7 @@ func (c *RemoteAPIChat) ChatStream(ctx context.Context,
 							toolCallMap[toolCallIndex] = toolCallEntry
 						}
 
-						// 更新 ID、类型
+						//  ID、
 						if tc.ID != "" {
 							toolCallEntry.ID = tc.ID
 						}
@@ -471,12 +471,12 @@ func (c *RemoteAPIChat) ChatStream(ctx context.Context,
 							toolCallEntry.Type = string(tc.Type)
 						}
 
-						// 累积函数名称（可能分多次返回）
+						// （）
 						if tc.Function.Name != "" {
 							toolCallEntry.Function.Name += tc.Function.Name
 						}
 
-						// 累积参数（可能为部分 JSON）
+						// （ JSON）
 						argsUpdated := false
 						if tc.Function.Arguments != "" {
 							toolCallEntry.Function.Arguments += tc.Function.Arguments
@@ -505,7 +505,7 @@ func (c *RemoteAPIChat) ChatStream(ctx context.Context,
 					}
 				}
 
-				// 发送内容块
+				// 
 				if delta.Content != "" {
 					streamChan <- types.StreamResponse{
 						ResponseType: types.ResponseTypeAnswer,
@@ -515,7 +515,7 @@ func (c *RemoteAPIChat) ChatStream(ctx context.Context,
 					}
 				}
 
-				// 如果是最后一次响应，确保发送包含所有 tool calls 的响应
+				// ， tool calls 
 				if isDone && len(toolCallMap) > 0 {
 					streamChan <- types.StreamResponse{
 						ResponseType: types.ResponseTypeAnswer,
@@ -531,12 +531,12 @@ func (c *RemoteAPIChat) ChatStream(ctx context.Context,
 	return streamChan, nil
 }
 
-// GetModelName 获取模型名称
+// GetModelName 
 func (c *RemoteAPIChat) GetModelName() string {
 	return c.modelName
 }
 
-// GetModelID 获取模型ID
+// GetModelID ID
 func (c *RemoteAPIChat) GetModelID() string {
 	return c.modelID
 }

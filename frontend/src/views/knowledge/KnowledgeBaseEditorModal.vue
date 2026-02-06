@@ -3,7 +3,7 @@
     <Transition name="modal">
       <div v-if="visible" class="settings-overlay" @click.self="handleClose">
         <div class="settings-modal">
-          <!-- 关闭按钮 -->
+          <!--  -->
           <button class="close-btn" @click="handleClose" :aria-label="$t('general.close')">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
               <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -11,7 +11,7 @@
           </button>
 
           <div class="settings-container">
-            <!-- 左侧导航 -->
+            <!--  -->
             <div class="settings-sidebar">
               <div class="sidebar-header">
                 <h2 class="sidebar-title">{{ mode === 'create' ? $t('knowledgeEditor.titleCreate') : $t('knowledgeEditor.titleEdit') }}</h2>
@@ -29,10 +29,10 @@
               </div>
             </div>
 
-            <!-- 右侧内容区域 -->
+            <!--  -->
             <div class="settings-content">
               <div class="content-wrapper">
-                <!-- 基本信息 -->
+                <!--  -->
                 <div v-show="currentSection === 'basic'" class="section">
                   <div v-if="formData" class="section-content">
                     <div class="section-header">
@@ -72,7 +72,7 @@
                   </div>
                 </div>
 
-                <!-- 模型配置 -->
+                <!--  -->
                 <div v-show="currentSection === 'models'" class="section">
                   <KBModelConfig
                     ref="modelConfigRef"
@@ -84,7 +84,7 @@
                   />
                 </div>
 
-                <!-- FAQ 配置 -->
+                <!-- FAQ  -->
                 <div v-if="isFAQ && formData" v-show="currentSection === 'faq'" class="section">
                   <div class="section-content">
                     <div class="section-header">
@@ -119,7 +119,7 @@
                   </div>
                 </div>
 
-                <!-- 分块设置 -->
+                <!--  -->
                 <div v-if="!isFAQ" v-show="currentSection === 'chunking'" class="section">
                   <KBChunkingSettings
                     v-if="formData"
@@ -128,7 +128,7 @@
                   />
                 </div>
 
-                <!-- 图谱设置 -->
+                <!--  -->
                 <div v-if="!isFAQ" v-show="currentSection === 'graph'" class="section">
                   <GraphSettings
                     v-if="formData"
@@ -138,7 +138,7 @@
                   />
                 </div>
 
-                <!-- 高级设置 -->
+                <!--  -->
                 <div v-if="!isFAQ" v-show="currentSection === 'advanced'" class="section">
                   <KBAdvancedSettings
                     ref="advancedSettingsRef"
@@ -150,9 +150,71 @@
                     @update:question-generation="handleQuestionGenerationUpdate"
                   />
                 </div>
+
+                <!-- Access Control -->
+                <div v-show="currentSection === 'access'" class="section">
+                  <div v-if="formData" class="section-content">
+                    <div class="section-header">
+                      <h3 class="section-title">{{ $t('knowledgeEditor.access.title') }}</h3>
+                      <p class="section-desc">{{ $t('knowledgeEditor.access.description') }}</p>
+                    </div>
+                    <div class="section-body">
+                      <!-- Add User Access -->
+                      <div class="form-item">
+                        <label class="form-label">{{ $t('knowledgeEditor.access.addUser') }}</label>
+                        <div class="access-add-row">
+                          <t-input
+                            v-model="newAccessEmail"
+                            :placeholder="$t('knowledgeEditor.access.emailPlaceholder')"
+                            style="flex: 1; margin-right: 8px;"
+                          />
+                          <t-select
+                            v-model="newAccessLevel"
+                            style="width: 120px; margin-right: 8px;"
+                          >
+                            <t-option value="viewer">{{ $t('knowledgeEditor.access.levels.viewer') }}</t-option>
+                            <t-option value="editor">{{ $t('knowledgeEditor.access.levels.editor') }}</t-option>
+                            <t-option value="owner">{{ $t('knowledgeEditor.access.levels.owner') }}</t-option>
+                          </t-select>
+                          <t-button theme="primary" @click="addUserAccess">
+                            {{ $t('knowledgeEditor.access.addButton') }}
+                          </t-button>
+                        </div>
+                        <p class="form-tip">{{ $t('knowledgeEditor.access.addTip') }}</p>
+                      </div>
+
+                      <!-- Access List -->
+                      <div class="form-item" v-if="formData.accessList && formData.accessList.length > 0">
+                        <label class="form-label">{{ $t('knowledgeEditor.access.currentUsers') }}</label>
+                        <div class="access-list">
+                          <div v-for="(access, index) in formData.accessList" :key="index" class="access-item">
+                            <span class="access-email">{{ access.user_email }}</span>
+                            <t-select
+                              v-model="access.access_level"
+                              size="small"
+                              style="width: 100px; margin-right: 8px;"
+                            >
+                              <t-option value="viewer">{{ $t('knowledgeEditor.access.levels.viewer') }}</t-option>
+                              <t-option value="editor">{{ $t('knowledgeEditor.access.levels.editor') }}</t-option>
+                              <t-option value="owner">{{ $t('knowledgeEditor.access.levels.owner') }}</t-option>
+                            </t-select>
+                            <t-button theme="danger" variant="text" size="small" @click="removeUserAccess(index)">
+                              {{ $t('knowledgeEditor.access.removeButton') }}
+                            </t-button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Empty State -->
+                      <div v-else class="access-empty">
+                        <p>{{ $t('knowledgeEditor.access.emptyState') }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <!-- 保存按钮 -->
+              <!--  -->
               <div class="settings-footer">
                 <t-button theme="default" variant="outline" @click="handleClose">
                   {{ $t('common.cancel') }}
@@ -219,14 +281,65 @@ const navItems = computed(() => {
       { key: 'advanced', icon: 'setting', label: t('knowledgeEditor.sidebar.advanced') }
     )
   }
+  // Always add Access Control section
+  items.push({ key: 'access', icon: 'user-circle', label: t('knowledgeEditor.sidebar.access') })
   return items
 })
 
-// 模型配置引用
+// Access control state
+const newAccessEmail = ref('')
+const newAccessLevel = ref<'owner' | 'editor' | 'viewer'>('viewer')
+
+// Add user access
+const addUserAccess = () => {
+  if (!formData.value) return
+  
+  const email = newAccessEmail.value.trim()
+  if (!email) {
+    MessagePlugin.warning(t('knowledgeEditor.access.emailRequired'))
+    return
+  }
+  
+  // Validate email format
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!emailRegex.test(email)) {
+    MessagePlugin.warning(t('knowledgeEditor.access.invalidEmail'))
+    return
+  }
+  
+  // Check if already exists
+  if (!formData.value.accessList) {
+    formData.value.accessList = []
+  }
+  
+  const exists = formData.value.accessList.some((a: any) => a.user_email === email)
+  if (exists) {
+    MessagePlugin.warning(t('knowledgeEditor.access.userExists'))
+    return
+  }
+  
+  formData.value.accessList.push({
+    user_email: email,
+    access_level: newAccessLevel.value
+  })
+  
+  // Reset inputs
+  newAccessEmail.value = ''
+  newAccessLevel.value = 'viewer'
+  MessagePlugin.success(t('knowledgeEditor.access.addSuccess'))
+}
+
+// Remove user access
+const removeUserAccess = (index: number) => {
+  if (!formData.value?.accessList) return
+  formData.value.accessList.splice(index, 1)
+}
+
+// 
 const modelConfigRef = ref<InstanceType<typeof KBModelConfig>>()
 const advancedSettingsRef = ref<InstanceType<typeof KBAdvancedSettings>>()
 
-// 表单数据
+// 
 const formData = ref<any>(null)
 const isFAQ = computed(() => formData.value?.type === 'faq')
 
@@ -247,7 +360,7 @@ watch(
   }
 )
 
-// 初始化表单数据
+// 
 const initFormData = (type: 'document' | 'faq' = 'document') => {
   return {
     type,
@@ -302,10 +415,11 @@ const initFormData = (type: 'document' | 'faq' = 'document') => {
       enabled: false,
       questionCount: 3
     },
+    accessList: [] as Array<{ user_email: string; access_level: 'owner' | 'editor' | 'viewer' }>
   }
 }
 
-// 加载所有模型
+// 
 const loadAllModels = async () => {
   try {
     const models = await listModels()
@@ -317,7 +431,7 @@ const loadAllModels = async () => {
   }
 }
 
-// 加载知识库数据（编辑模式）
+// （）
 const loadKBData = async () => {
   if (props.mode !== 'edit' || !props.kbId) return
   
@@ -336,7 +450,7 @@ const loadKBData = async () => {
     const kb = kbInfo.data
     hasFiles.value = (filesResult as any)?.total > 0
     
-    // 设置表单数据
+    // 
     const kbType = (kb.type as 'document' | 'faq') || 'document'
     formData.value = {
       type: kbType,
@@ -397,7 +511,7 @@ const loadKBData = async () => {
   }
 }
 
-// 处理配置更新
+// 
 const handleModelConfigUpdate = (config: any) => {
   if (formData.value) {
     formData.value.modelConfig = { ...config }
@@ -428,18 +542,18 @@ const handleNodeExtractUpdate = (config: any) => {
   }
 }
 
-// 验证表单
+// 
 const validateForm = (): boolean => {
   if (!formData.value) return false
 
-  // 验证基本信息
+  // 
   if (!formData.value.name || !formData.value.name.trim()) {
     MessagePlugin.warning(t('knowledgeEditor.messages.nameRequired'))
     currentSection.value = 'basic'
     return false
   }
 
-  // 验证模型配置 - 必须配置 embedding 和 summary 模型
+  //  -  embedding  summary 
   if (!formData.value.modelConfig.embeddingModelId) {
     MessagePlugin.warning(t('knowledgeEditor.messages.embeddingRequired'))
     currentSection.value = 'models'
@@ -452,7 +566,7 @@ const validateForm = (): boolean => {
     return false
   }
 
-  // 验证多模态配置（如果启用）
+  // （）
   if (formData.value.multimodalConfig.enabled) {
     const validation = (advancedSettingsRef.value as any)?.validateMultimodal?.()
     if (validation && !validation.valid) {
@@ -471,7 +585,7 @@ const validateForm = (): boolean => {
   return true
 }
 
-// 构建提交数据
+// 
 const buildSubmitData = () => {
   if (!formData.value) return null
 
@@ -489,7 +603,7 @@ const buildSubmitData = () => {
     summary_model_id: formData.value.modelConfig.llmModelId
   }
 
-  // 添加多模态配置
+  // 
   data.vlm_config = {
     enabled: formData.value.multimodalConfig.enabled,
     model_id: formData.value.multimodalConfig.enabled
@@ -519,7 +633,7 @@ const buildSubmitData = () => {
     }
   }
 
-  // 添加知识图谱配置
+  // 
   if (formData.value.nodeExtractConfig.enabled) {
     data.extract_config = {
       enabled: true,
@@ -530,7 +644,7 @@ const buildSubmitData = () => {
     }
   }
 
-  // 添加问题生成配置
+  // 
   if (formData.value.questionGenerationConfig?.enabled) {
     data.question_generation_config = {
       enabled: true,
@@ -548,7 +662,7 @@ const buildSubmitData = () => {
   return data
 }
 
-// 提交表单
+// 
 const handleSubmit = async () => {
   if (!validateForm()) {
     return
@@ -562,7 +676,7 @@ const handleSubmit = async () => {
     }
 
     if (props.mode === 'create') {
-      // 创建模式：一次性创建知识库及所有配置
+      // ：
       const result: any = await createKnowledgeBase(data)
       if (!result.success || !result.data?.id) {
         throw new Error(result.message || t('knowledgeEditor.messages.createFailed'))
@@ -570,12 +684,12 @@ const handleSubmit = async () => {
       MessagePlugin.success(t('knowledgeEditor.messages.createSuccess'))
       emit('success', result.data.id)
     } else {
-      // 编辑模式：分别更新基本信息和配置
+      // ：
       if (!props.kbId) {
         throw new Error(t('knowledgeEditor.messages.missingId'))
       }
 
-      // 1. 更新基本信息（名称、描述）和 FAQ 配置
+      // 1. （、） FAQ 
       const updateConfig: any = {}
       if (formData.value.type === 'faq' && formData.value.faqConfig) {
         updateConfig.faq_config = {
@@ -589,7 +703,7 @@ const handleSubmit = async () => {
         config: updateConfig
       })
 
-      // 2. 更新完整配置（模型、分块、多模态、知识图谱等）
+      // 2. （、、、）
       const config: KBModelConfigRequest = {
         llmModelId: data.summary_model_id,
         embeddingModelId: data.embedding_model_id,
@@ -643,7 +757,7 @@ const handleSubmit = async () => {
   }
 }
 
-// 重置所有状态
+// 
 const resetState = () => {
   currentSection.value = 'basic'
   formData.value = null
@@ -652,7 +766,7 @@ const resetState = () => {
   loading.value = false
 }
 
-// 关闭弹窗
+// 
 const handleClose = () => {
   emit('update:visible', false)
   setTimeout(() => {
@@ -660,38 +774,38 @@ const handleClose = () => {
   }, 300)
 }
 
-// 监听弹窗打开/关闭
+// /
 watch(() => props.visible, async (newVal) => {
   if (newVal) {
-    // 打开弹窗时，先重置状态
+    // ，
     resetState()
     
-    // 检查是否有初始 section，如果有则跳转
+    //  section，
     if (uiStore.kbEditorInitialSection) {
       currentSection.value = uiStore.kbEditorInitialSection
     }
     
-    // 加载模型列表
+    // 
     await loadAllModels()
     
-    // 根据模式加载数据
+    // 
     if (props.mode === 'edit' && props.kbId) {
       await loadKBData()
     } else {
-      // 创建模式：初始化空表单
+      // ：
       formData.value = initFormData(props.initialType || 'document')
       hasFiles.value = false
     }
   } else {
-    // 关闭弹窗时，延迟重置状态（等待动画结束）
+    // ，（）
     setTimeout(() => {
       resetState()
-      currentSection.value = 'basic' // 重置为默认 section
+      currentSection.value = 'basic' //  section
     }, 300)
   }
 })
 
-// 监听全局设置弹窗关闭后刷新模型列表
+// 
 watch(
   () => uiStore.showSettingsModal,
   async (visible, previous) => {
@@ -703,7 +817,7 @@ watch(
 </script>
 
 <style scoped lang="less">
-// 复用创建知识库的样式
+// 
 .settings-overlay {
   position: fixed;
   top: 0;
@@ -806,8 +920,8 @@ watch(
   }
 
   &.active {
-    background: #07c05f1a;
-    color: #07c05f;
+    background: #6366f11a;
+    color: #6366f1;
     font-weight: 500;
   }
 }
@@ -920,7 +1034,7 @@ watch(
   flex-shrink: 0;
 }
 
-// 过渡动画
+// 
 .modal-enter-active,
 .modal-leave-active {
   transition: all 0.3s ease;
@@ -935,7 +1049,7 @@ watch(
   }
 }
 
-// Radio-group 样式优化，符合项目主题风格
+// Radio-group ，
 :deep(.t-radio-group) {
   .t-radio-group--filled {
     background: #f5f5f5;
@@ -945,23 +1059,23 @@ watch(
     // color: #00000099;
 
     &:hover:not(.t-is-disabled) {
-      border-color: #07c05f;
-      color: #07c05f;
+      border-color: #6366f1;
+      color: #6366f1;
     }
 
     &.t-is-checked {
-      background: #07c05f;
-      border-color: #07c05f;
+      background: #6366f1;
+      border-color: #6366f1;
       color: #fff;
 
       &:hover:not(.t-is-disabled) {
-        background: #05a04f;
-        border-color: #05a04f;
+        background: #4338ca;
+        border-color: #4338ca;
         color: #fff;
       }
     }
 
-    // 禁用状态样式
+    // 
     &.t-is-disabled {
       background: #f5f5f5;
       border-color: #d9d9d9;

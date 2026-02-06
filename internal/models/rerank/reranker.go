@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/models/provider"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/models/provider"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 // Reranker defines the interface for document reranking

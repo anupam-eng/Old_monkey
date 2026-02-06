@@ -1,7 +1,7 @@
 package metric
 
 import (
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 // PrecisionMetric calculates precision for retrieval evaluation
@@ -18,16 +18,19 @@ func (r *PrecisionMetric) Compute(metricInput *types.MetricInput) float64 {
 	gts := metricInput.RetrievalGT
 	ids := metricInput.RetrievalIDs
 
-	// Convert ground truth to sets for efficient lookup
-	gtSets := SliceMap(gts, ToSet)
-	// Count total hits across all queries
-	ahit := Fold(gtSets, 0, func(a int, b map[int]struct{}) int { return a + Hit(ids, b) })
-
-	// Handle case with no ground truth
 	if len(gts) == 0 {
 		return 0.0
 	}
+	if len(ids) == 0 {
+		return 0.0
+	}
 
-	// Precision = total hits / number of queries
-	return float64(ahit) / float64(len(gts))
+	// Precision is computed as the average fraction of retrieved docs that
+	// are relevant for each ground-truth set.
+	gtSets := SliceMap(gts, ToSet)
+	avg := Fold(gtSets, 0.0, func(a float64, b map[int]struct{}) float64 {
+		return a + float64(Hit(ids, b))/float64(len(ids))
+	})
+
+	return avg / float64(len(gtSets))
 }

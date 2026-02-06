@@ -1,13 +1,13 @@
 <template>
     <div class="aside_box">
         <div class="logo_box" @click="router.push('/platform/knowledge-bases')" style="cursor: pointer;">
-            <img class="logo" src="@/assets/img/weknora.png" alt="">
+            <span class="logo-text">OLD-MONKEY</span>
         </div>
         
-        <!-- 租户选择器：仅在用户可切换租户时显示 -->
+        <!-- ： -->
         <TenantSelector v-if="canAccessAllTenants" />
         
-        <!-- 上半部分：知识库和对话 -->
+        <!-- ： -->
         <div class="menu_top">
             <div v-if="showKbActions" class="kb-action-wrapper">
                 <div class="kb-action-label">{{ t('knowledgeBase.quickActions') }}</div>
@@ -184,7 +184,7 @@
         </div>
         
         
-        <!-- 下半部分：用户菜单 -->
+        <!-- ： -->
         <div class="menu_bottom">
             <UserMenu />
         </div>
@@ -235,40 +235,40 @@ const page_size = ref(30);
 const total = ref(0);
 const currentSecondpath = ref('');
 const submenuscrollContainer = ref(null);
-// 计算总页数
+// 
 const totalPages = computed(() => Math.ceil(total.value / page_size.value));
 const hasMore = computed(() => currentPage.value < totalPages.value);
 type MenuItem = { title: string; icon: string; path: string; childrenPath?: string; children?: any[] };
 const { menuArr } = storeToRefs(usemenuStore);
 let activeSubmenu = ref<string>('');
 
-// 是否可以访问所有租户
+// 
 const canAccessAllTenants = computed(() => authStore.canAccessAllTenants);
 
-// 是否处于知识库详情页（不包括全局聊天）
+// （）
 const isInKnowledgeBase = computed<boolean>(() => {
     return route.name === 'knowledgeBaseDetail' || 
            route.name === 'kbCreatChat' || 
            route.name === 'knowledgeBaseSettings';
 });
 
-// 是否在知识库列表页面
+// 
 const isInKnowledgeBaseList = computed<boolean>(() => {
     return route.name === 'knowledgeBaseList';
 });
 
-// 是否在创建聊天页面
+// 
 const isInCreatChat = computed<boolean>(() => {
     return route.name === 'globalCreatChat' || route.name === 'kbCreatChat';
 });
 
-// 是否在对话详情页
+// 
 const isInChatDetail = computed<boolean>(() => route.name === 'chat');
 
-// 是否在智能体列表页面
+// 
 const isInAgentList = computed<boolean>(() => route.name === 'agentList');
 
-// 统一的菜单项激活状态判断
+// 
 const isMenuItemActive = (itemPath: string): boolean => {
     const currentRoute = route.name;
     
@@ -288,7 +288,7 @@ const isMenuItemActive = (itemPath: string): boolean => {
     }
 };
 
-// 统一的图标激活状态判断
+// 
 const getIconActiveState = (itemPath: string) => {
     const currentRoute = route.name;
     
@@ -304,7 +304,7 @@ const getIconActiveState = (itemPath: string) => {
     };
 };
 
-// 分离上下两部分菜单
+// 
 const topMenuItems = computed<MenuItem[]>(() => {
     return (menuArr.value as unknown as MenuItem[]).filter((item: MenuItem) => 
         item.path === 'knowledge-bases' || item.path === 'agents' || item.path === 'creatChat'
@@ -320,7 +320,7 @@ const bottomMenuItems = computed<MenuItem[]>(() => {
     });
 });
 
-// 当前知识库信息
+// 
 const currentKbName = ref<string>('')
 const currentKbInfo = ref<any>(null)
 const docUploadInput = ref<HTMLInputElement | null>(null)
@@ -330,7 +330,7 @@ const selectedFaqCount = ref<number>(0)
 const selectedFaqEnabledCount = ref<number>(0)
 const selectedFaqDisabledCount = ref<number>(0)
 
-// 监听FAQ选中数量变化
+// FAQ
 const handleFaqSelectionChanged = ((event: CustomEvent<{ count: number; enabledCount?: number; disabledCount?: number }>) => {
   const count = event.detail?.count || 0
   selectedFaqCount.value = count
@@ -351,7 +351,7 @@ const showFaqActions = computed(() => showKbActions.value && isInKnowledgeBase.v
 const showCreateKbAction = computed(() => showKbActions.value && (isInKnowledgeBaseList.value || isInCreatChat.value || isInChatDetail.value))
 const showCreateAgentAction = computed(() => showKbActions.value && isInAgentList.value)
 
-// 时间分组函数
+// 
 const getTimeCategory = (dateStr: string): string => {
     if (!dateStr) return t('time.earlier');
     
@@ -380,7 +380,7 @@ const getTimeCategory = (dateStr: string): string => {
     }
 };
 
-// 按时间分组Session列表
+// Session
 const groupedSessions = computed(() => {
     const chatMenu = (menuArr.value as unknown as MenuItem[]).find((item: MenuItem) => item.path === 'creatChat');
     if (!chatMenu || !chatMenu.children || chatMenu.children.length === 0) {
@@ -396,7 +396,7 @@ const groupedSessions = computed(() => {
         [t('time.earlier')]: []
     };
     
-    // 将sessions按时间分组
+    // sessions
     (chatMenu.children as any[]).forEach((session: any, index: number) => {
         const category = getTimeCategory(session.updated_at || session.created_at);
         groups[category].push({
@@ -405,7 +405,7 @@ const groupedSessions = computed(() => {
         });
     });
     
-    // 按顺序返回非空分组
+    // 
     const orderedLabels = [t('time.today'), t('time.yesterday'), t('time.last7Days'), t('time.last30Days'), t('time.lastYear'), t('time.earlier')];
     return orderedLabels
         .filter(label => groups[label].length > 0)
@@ -432,12 +432,12 @@ const handleSessionMenuClick = (data: { value: string }, index: number, item: an
 const delCard = (index: number, item: any) => {
     delSession(item.id).then((res: any) => {
         if (res && (res as any).success) {
-            // 找到 'creatChat' 菜单项
+            //  'creatChat' 
             const chatMenuItem = (menuArr.value as any[]).find((m: any) => m.path === 'creatChat');
             
             if (chatMenuItem && chatMenuItem.children) {
                 const children = chatMenuItem.children;
-                // 通过ID查找索引，比依赖传入的index更安全
+                // ID，index
                 const actualIndex = children.findIndex((s: any) => s.id === item.id);
                 
                 if (actualIndex !== -1) {
@@ -446,15 +446,15 @@ const delCard = (index: number, item: any) => {
             }
             
             if (item.id == route.params.chatid) {
-                // 删除当前会话后，跳转到全局创建聊天页面
+                // ，
                 router.push('/platform/creatChat');
             }
-            // 更新总数
+            // 
             if (total.value > 0) {
                 total.value--;
             }
         } else {
-            MessagePlugin.error("删除失败，请稍后再试!");
+            MessagePlugin.error("，!");
         }
     })
 }
@@ -465,13 +465,13 @@ const debounce = (fn: (...args: any[]) => void, delay: number) => {
         timer = setTimeout(() => fn(...args), delay)
     }
 }
-// 滚动处理
+// 
 const checkScrollBottom = () => {
     const container = submenuscrollContainer.value
     if (!container || !container[0]) return
 
     const { scrollTop, scrollHeight, clientHeight } = container[0]
-    const isBottom = scrollHeight - (scrollTop + clientHeight) < 100 // 触底阈值
+    const isBottom = scrollHeight - (scrollTop + clientHeight) < 100 // 
     
     if (isBottom && hasMore.value && !loading.value) {
         currentPage.value++;
@@ -483,9 +483,9 @@ const getMessageList = async (isLoadMore = false) => {
     if (loading.value) return Promise.resolve();
     loading.value = true;
     
-    // 只有在首次加载或路由变化时才清空数组，滚动加载时不清空
+    // ，
     if (!isLoadMore) {
-        currentPage.value = 1; // 重置页码
+        currentPage.value = 1; // 
         usemenuStore.clearMenuArr();
     }
     
@@ -494,7 +494,7 @@ const getMessageList = async (isLoadMore = false) => {
             // Display all sessions globally without filtering
             res.data.forEach((item: any) => {
                 let obj = { 
-                    title: item.title ? item.title : "新会话", 
+                    title: item.title ? item.title : "", 
                     path: `chat/${item.id}`, 
                     id: item.id, 
                     isMore: false, 
@@ -521,7 +521,7 @@ onMounted(async () => {
         currentSecondpath.value = `chat/${route.params.chatid}`;
     }
     
-    // 初始化知识库信息
+    // 
     const kbId = (route.params as any)?.kbId as string
     if (kbId && isInKnowledgeBase.value) {
         try {
@@ -536,10 +536,10 @@ onMounted(async () => {
         currentKbInfo.value = null
     }
     
-    // 加载对话列表
+    // 
     getMessageList();
     
-    // 监听FAQ选中数量变化
+    // FAQ
     window.addEventListener('faqSelectionChanged', handleFaqSelectionChanged)
 });
 
@@ -548,7 +548,7 @@ onUnmounted(() => {
 })
 
 watch([() => route.name, () => route.params], (newvalue, oldvalue) => {
-    // 切换知识库时重置选中数量
+    // 
     if (newvalue[1].kbId !== oldvalue?.[1]?.kbId) {
         selectedFaqCount.value = 0
     }
@@ -560,23 +560,23 @@ watch([() => route.name, () => route.params], (newvalue, oldvalue) => {
         currentSecondpath.value = "";
     }
     
-    // 只在必要时刷新对话列表，避免不必要的重新加载导致列表抖动
-    // 需要刷新的情况：
-    // 1. 创建新会话后（从 creatChat/kbCreatChat 跳转到 chat/:id）
-    // 2. 删除会话后已在 delCard 中处理，不需要在这里刷新
+    // ，
+    // ：
+    // 1. （ creatChat/kbCreatChat  chat/:id）
+    // 2.  delCard ，
     const oldRouteNameStr = typeof oldvalue?.[0] === 'string' ? (oldvalue[0] as string) : (oldvalue?.[0] ? String(oldvalue[0]) : '')
     const isCreatingNewSession = (oldRouteNameStr === 'globalCreatChat' || oldRouteNameStr === 'kbCreatChat') && 
                                  nameStr !== 'globalCreatChat' && nameStr !== 'kbCreatChat';
     
-    // 只在创建新会话时才刷新列表
+    // 
     if (isCreatingNewSession) {
         getMessageList();
     }
     
-    // 路由变化时更新图标状态和知识库信息（不涉及对话列表）
+    // （）
     getIcon(nameStr);
     
-    // 如果切换了知识库，更新知识库名称但不重新加载对话列表
+    // ，
     if (newvalue[1].kbId !== oldvalue?.[1]?.kbId) {
         const kbId = (newvalue[1] as any)?.kbId as string;
         if (kbId && isInKnowledgeBase.value) {
@@ -597,37 +597,37 @@ watch([() => route.name, () => route.params], (newvalue, oldvalue) => {
 let knowledgeIcon = ref('zhishiku-green.svg');
 let prefixIcon = ref('prefixIcon.svg');
 let logoutIcon = ref('logout.svg');
-let settingIcon = ref('setting.svg'); // 设置图标
-let agentIcon = ref('agent.svg'); // 智能体图标
+let settingIcon = ref('setting.svg'); // 
+let agentIcon = ref('agent.svg'); // 
 let pathPrefix = ref(route.name)
   const getIcon = (path: string) => {
-      // 根据当前路由状态更新所有图标
+      // 
       const kbActiveState = getIconActiveState('knowledge-bases');
       const creatChatActiveState = getIconActiveState('creatChat');
       const settingsActiveState = getIconActiveState('settings');
       const agentsActiveState = route.name === 'agentList';
       
-      // 知识库图标：只在知识库页面显示绿色
+      // ：
       knowledgeIcon.value = kbActiveState.isKbActive ? 'zhishiku-green.svg' : 'zhishiku.svg';
       
-      // 智能体图标：只在智能体页面显示绿色
+      // ：
       agentIcon.value = agentsActiveState ? 'agent-green.svg' : 'agent.svg';
       
-      // 对话图标：只在对话创建页面显示绿色，在知识库页面显示灰色，其他情况显示默认
+      // ：，，
       prefixIcon.value = creatChatActiveState.isCreatChatActive ? 'prefixIcon-green.svg' : 
                         kbActiveState.isKbActive ? 'prefixIcon-grey.svg' : 
                         'prefixIcon.svg';
       
-      // 设置图标：只在设置页面显示绿色
+      // ：
       settingIcon.value = settingsActiveState.isSettingsActive ? 'setting-green.svg' : 'setting.svg';
       
-      // 退出图标：始终显示默认
+      // ：
       logoutIcon.value = 'logout.svg';
 }
 getIcon(typeof route.name === 'string' ? route.name as string : (route.name ? String(route.name) : ''))
 const handleMenuClick = async (path: string) => {
     if (path === 'knowledge-bases') {
-        // 知识库菜单项：如果在知识库内部，跳转到当前知识库文件页；否则跳转到知识库列表
+        // ：，；
         const kbId = await getCurrentKbId()
         if (kbId) {
             router.push(`/platform/knowledge-bases/${kbId}`)
@@ -635,10 +635,10 @@ const handleMenuClick = async (path: string) => {
             router.push('/platform/knowledge-bases')
         }
     } else if (path === 'agents') {
-        // 智能体菜单项：跳转到智能体列表
+        // ：
         router.push('/platform/agents')
     } else if (path === 'settings') {
-        // 设置菜单项：打开设置弹窗并跳转路由
+        // ：
         uiStore.openSettings()
         router.push('/platform/settings')
     } else {
@@ -646,7 +646,7 @@ const handleMenuClick = async (path: string) => {
     }
 }
 
-// 处理退出登录确认
+// 
 const handleLogout = () => {
     gotopage('logout')
 }
@@ -661,27 +661,27 @@ const getCurrentKbId = async (): Promise<string | null> => {
 
 const gotopage = async (path: string) => {
     pathPrefix.value = path;
-    // 处理退出登录
+    // 
     if (path === 'logout') {
         try {
-            // 调用后端API注销
+            // API
             await logoutApi();
         } catch (error) {
-            // 即使API调用失败，也继续执行本地清理
-            console.error('注销API调用失败:', error);
+            // API，
+            console.error('Logout API call failed:', error);
         }
-        // 清理所有状态和本地存储
+        // 
         authStore.logout();
-        MessagePlugin.success('已退出登录');
+        MessagePlugin.success('');
         router.push('/login');
         return;
     } else {
         if (path === 'creatChat') {
-            // 如果在知识库详情页，跳转到全局对话创建页
+            // ，
             if (isInKnowledgeBase.value) {
                 router.push('/platform/creatChat')
             } else {
-                // 如果不在知识库内，进入对话创建页
+                // ，
                 router.push(`/platform/creatChat`)
             }
         } else {
@@ -775,14 +775,14 @@ const handleDocFileChange = async (event: Event) => {
         return
     }
 
-    // 过滤有效文件
+    // 
     const validFiles: File[] = []
     let invalidCount = 0
     const isSingleFile = files.length === 1
 
     for (let i = 0; i < files.length; i++) {
         const file = files[i]
-        // 单文件时显示错误，多文件时静默过滤
+        // ，
         if (kbFileTypeVerification(file, !isSingleFile)) {
             invalidCount++
         } else {
@@ -790,30 +790,30 @@ const handleDocFileChange = async (event: Event) => {
         }
     }
 
-    // 如果没有有效文件，多文件时显示汇总提示
+    // ，
     if (validFiles.length === 0) {
         if (!isSingleFile && invalidCount > 0) {
             MessagePlugin.error(t('knowledgeBase.noValidFilesSelected'))
         }
-        // 单文件的错误已经在 kbFileTypeVerification 中显示了
+        //  kbFileTypeVerification 
         input.value = ''
         return
     }
 
-    // 批量上传
+    // 
     let successCount = 0
     let failCount = 0
     const totalCount = validFiles.length
     const failedFiles: Array<{ name: string; reason: string }> = []
 
-    // 为每个文件创建上传任务并发送事件通知
+    // 
     const uploadPromises = validFiles.map(async (file) => {
         const uploadId = `${file.name}_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
         let progress = 0
         let status: 'uploading' | 'success' | 'error' = 'uploading'
         let error: string | undefined
 
-        // 发送开始上传事件
+        // 
         window.dispatchEvent(new CustomEvent('knowledgeFileUploadStart', {
             detail: { 
                 kbId, 
@@ -829,7 +829,7 @@ const handleDocFileChange = async (event: Event) => {
                 (progressEvent: any) => {
                     if (progressEvent.total) {
                         progress = Math.round((progressEvent.loaded * 100) / progressEvent.total)
-                        // 发送进度更新事件
+                        // 
                         window.dispatchEvent(new CustomEvent('knowledgeFileUploadProgress', {
                             detail: { 
                                 kbId, 
@@ -853,12 +853,12 @@ const handleDocFileChange = async (event: Event) => {
             error = errorReason
             failedFiles.push({ name: file.name, reason: errorReason })
 
-            // 只在单文件上传时显示详细错误
+            // 
             if (totalCount === 1) {
                 MessagePlugin.error(errorReason)
             }
         } finally {
-            // 发送上传完成事件
+            // 
             window.dispatchEvent(new CustomEvent('knowledgeFileUploadComplete', {
                 detail: { 
                     kbId, 
@@ -871,10 +871,10 @@ const handleDocFileChange = async (event: Event) => {
         }
     })
 
-    // 等待所有上传完成
+    // 
     await Promise.allSettled(uploadPromises)
 
-    // 显示上传结果
+    // 
     if (successCount > 0) {
         window.dispatchEvent(new CustomEvent('knowledgeFileUploaded', {
             detail: { kbId }
@@ -885,7 +885,7 @@ const handleDocFileChange = async (event: Event) => {
         if (successCount === 1) {
             MessagePlugin.success(t('knowledgeBase.uploadSuccess'))
         }
-        // 单文件失败时已经在上面显示了详细错误
+        // 
     } else {
         if (failCount === 0) {
             MessagePlugin.success(t('knowledgeBase.uploadAllSuccess', { count: successCount }))
@@ -950,10 +950,10 @@ const handleDocFolderChange = async (event: Event) => {
         return
     }
 
-    // 检查是否启用了VLM
+    // VLM
     const vlmEnabled = currentKbInfo.value?.vlm_config?.enabled || false
 
-    // 过滤有效文件（文件夹上传始终使用静默模式）
+    // （）
     const validFiles: File[] = []
     let invalidCount = 0
     let hiddenFileCount = 0
@@ -963,8 +963,8 @@ const handleDocFolderChange = async (event: Event) => {
         const file = files[i]
         const relativePath = (file as any).webkitRelativePath || file.name
         
-        // 1. 过滤隐藏文件和隐藏文件夹
-        // 检查路径中是否包含以 . 开头的文件或文件夹
+        // 1. 
+        //  . 
         const pathParts = relativePath.split('/')
         const hasHiddenComponent = pathParts.some((part: string) => part.startsWith('.'))
         if (hasHiddenComponent) {
@@ -972,7 +972,7 @@ const handleDocFolderChange = async (event: Event) => {
             continue
         }
         
-        // 2. 如果未启用VLM，过滤图片文件
+        // 2. VLM，
         if (!vlmEnabled) {
             const fileExt = file.name.substring(file.name.lastIndexOf('.') + 1).toLowerCase()
             const imageTypes = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp']
@@ -982,7 +982,7 @@ const handleDocFolderChange = async (event: Event) => {
             }
         }
         
-        // 3. 文件类型验证（文件夹上传时始终静默过滤）
+        // 3. （）
         if (kbFileTypeVerification(file, true)) {
             invalidCount++
         } else {
@@ -990,7 +990,7 @@ const handleDocFolderChange = async (event: Event) => {
         }
     }
 
-    // 如果没有有效文件，直接返回
+    // ，
     if (validFiles.length === 0) {
         const totalFiltered = invalidCount + hiddenFileCount + imageFilteredCount
         if (totalFiltered > 0) {
@@ -1012,7 +1012,7 @@ const handleDocFolderChange = async (event: Event) => {
         return
     }
 
-    // 显示过滤后的上传提示
+    // 
     const totalCount = validFiles.length
     const totalFiltered = invalidCount + hiddenFileCount + imageFilteredCount
     if (totalFiltered > 0) {
@@ -1036,13 +1036,13 @@ const handleDocFolderChange = async (event: Event) => {
         MessagePlugin.info(t('knowledgeBase.uploadingFolder', { total: totalCount }))
     }
 
-    // 批量上传文件夹内容
+    // 
     let successCount = 0
     let failCount = 0
     const failedFiles: Array<{ name: string; reason: string }> = []
 
     for (const file of validFiles) {
-        // 获取文件的相对路径(webkitRelativePath)，用于保留子目录结构
+        // (webkitRelativePath)，
         const relativePath = (file as any).webkitRelativePath
         let fileName = file.name
         if (relativePath) {
@@ -1092,7 +1092,7 @@ const handleDocFolderChange = async (event: Event) => {
             if (error?.code === 'duplicate_file' || error?.error?.code === 'duplicate_file') {
                 errorReason = t('knowledgeBase.fileExists')
             }
-            failedFiles.push({ name: fileName, reason: errorReason })
+            failedFiles.push({ name: fileName, reason: errorReason || 'Upload failed' })
             status = 'error'
         } finally {
             window.dispatchEvent(new CustomEvent('knowledgeFileUploadComplete', {
@@ -1232,7 +1232,7 @@ const faqBatchActionOptions = computed(() => {
     }
   ]
   
-  // 根据选中条目的状态显示批量启用或禁用
+  // 
   if (selectedFaqDisabledCount.value > 0) {
     options.push({
       content: `${t('knowledgeEditor.faq.batchEnable')} (${selectedFaqDisabledCount.value})`,
@@ -1264,7 +1264,7 @@ const handleFaqBatchActionFromMenu = async (data: { value: string }) => {
     return
   }
   if (selectedFaqCount.value === 0) {
-    MessagePlugin.warning(t('knowledgeEditor.faq.selectEntriesFirst') || '请先选中要操作的FAQ条目')
+    MessagePlugin.warning(t('knowledgeEditor.faq.selectEntriesFirst') || 'FAQ')
     return
   }
   dispatchFaqMenuAction(data.value as 'batchTag' | 'batchEnable' | 'batchDisable' | 'batchDelete', kbId)
@@ -1275,7 +1275,7 @@ const handleCreateKnowledgeBase = () => {
 }
 
 const handleCreateAgent = () => {
-    // 触发创建智能体事件，由 AgentList 页面监听处理
+    // ， AgentList 
     window.dispatchEvent(new CustomEvent('openAgentEditor', {
         detail: { mode: 'create' }
     }))
@@ -1297,9 +1297,12 @@ const handleCreateAgent = () => {
         height: 80px;
         display: flex;
         align-items: center;
-        .logo{
-            width: 134px;
-            height: auto;
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #4f46e5;
+            font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            letter-spacing: -0.5px;
             margin-left: 24px;
         }
     }
@@ -1336,17 +1339,17 @@ const handleCreateAgent = () => {
     }
 
     .kb-action-wrapper {
-        border: 1px solid #e7e9eb;
+        border: 1px solid #e0e7ff;
         border-radius: 8px;
         padding: 8px;
         margin-bottom: 12px;
-        background: #fafcfc;
+        background: #f5f3ff;
     }
 
     .kb-action-label {
         font-size: 11px;
         font-weight: 600;
-        color: #8b9196;
+        color: #6366f1;
         margin-bottom: 6px;
         padding: 0 4px;
         text-transform: uppercase;
@@ -1362,7 +1365,7 @@ const handleCreateAgent = () => {
     .kb-action-item {
         background: #fff;
         border-radius: 6px;
-        border: 1px solid #eef1f2;
+        border: 1px solid #e0e7ff;
         transition: background-color 0.08s ease, border-color 0.08s ease;
         display: flex;
         align-items: center;
@@ -1371,20 +1374,20 @@ const handleCreateAgent = () => {
         cursor: pointer;
 
         &:hover {
-            background: #f0fdf6;
-            border-color: #10b981;
+            background: #eef2ff;
+            border-color: #6366f1;
 
             .kb-action-icon {
-                color: #059669;
+                color: #4f46e5;
             }
 
             .kb-action-title {
-                color: #10b981;
+                color: #4f46e5;
             }
         }
 
         &:active {
-            background: #e6f9f0;
+            background: #e0e7ff;
         }
     }
 
@@ -1392,7 +1395,7 @@ const handleCreateAgent = () => {
         width: 28px;
         height: 28px;
         border-radius: 5px;
-        background: #f0fdf6;
+        background: #eef2ff;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1401,7 +1404,7 @@ const handleCreateAgent = () => {
     }
 
     .kb-action-icon {
-        color: #10b981;
+        color: #818cf8;
         transition: color 0.08s ease;
     }
 
@@ -1432,7 +1435,7 @@ const handleCreateAgent = () => {
 
     .kb-action-count {
         font-size: 12px;
-        color: #10b981;
+        color: #818cf8;
         font-weight: 600;
         margin-left: 4px;
         flex-shrink: 0;
@@ -1460,7 +1463,7 @@ const handleCreateAgent = () => {
 
     .upload-file-wrap:hover {
         background-color: #dbede4;
-        color: #07C05F;
+        color: #6366f1;
 
     }
 
@@ -1471,20 +1474,20 @@ const handleCreateAgent = () => {
     }
 
     .active-upload {
-        color: #07C05F;
+        color: #6366f1;
     }
 
     .menu_item_active {
         border-radius: 4px;
-        background: #07c05f1a !important;
+        background: #6366f11a !important;
 
         .menu_icon,
         .menu_title {
-            color: #07c05f !important;
+            color: #6366f1 !important;
         }
 
         .menu-create-hint {
-            color: #07c05f !important;
+            color: #6366f1 !important;
             opacity: 1;
         }
     }
@@ -1617,7 +1620,7 @@ const handleCreateAgent = () => {
         .menu-more {
             display: inline-block;
             font-weight: bold;
-            color: #07C05F;
+            color: #6366f1;
         }
 
         .sub_title {
@@ -1645,12 +1648,12 @@ const handleCreateAgent = () => {
     }
 
     .submenu_item_active {
-        background: #07c05f1a !important;
-        color: #07c05f !important;
+        background: #6366f11a !important;
+        color: #6366f1 !important;
         border-radius: 3px;
 
         .menu-more {
-            color: #07c05f !important;
+            color: #6366f1 !important;
         }
 
         .menu-more-wrap {
@@ -1663,7 +1666,7 @@ const handleCreateAgent = () => {
     }
 }
 
-/* 知识库下拉菜单样式 */
+/*  */
 .kb-dropdown-icon {
     margin-left: auto;
     color: #666;
@@ -1680,15 +1683,15 @@ const handleCreateAgent = () => {
     }
     
     &:hover {
-        color: #07c05f;
+        color: #6366f1;
     }
     
     &.active {
-        color: #07c05f;
+        color: #6366f1;
     }
     
     &.active:hover {
-        color: #05a04f;
+        color: #4338ca;
     }
     
     svg {
@@ -1724,8 +1727,8 @@ const handleCreateAgent = () => {
     }
     
     &.active {
-        background-color: #07c05f1a;
-        color: #07c05f;
+        background-color: #6366f11a;
+        color: #6366f1;
         font-weight: 500;
     }
     
@@ -1749,7 +1752,7 @@ const handleCreateAgent = () => {
     margin-left: auto;
     margin-right: 8px;
     font-size: 16px;
-    color: #07c05f;
+    color: #6366f1;
     opacity: 0.7;
     transition: opacity 0.2s ease;
     flex-shrink: 0;
@@ -1768,8 +1771,8 @@ const handleCreateAgent = () => {
 }
 </style>
 <style lang="less">
-// 上传操作下拉菜单样式 - 全局样式（因为 TDesign 的下拉菜单挂载到 body 上）
-// 使用更具体的选择器来匹配上传操作下拉菜单
+//  - （ TDesign  body ）
+// 
 .t-popup[data-popper-placement^="right"] {
     .t-popup__content {
         .t-dropdown__menu {
@@ -1794,8 +1797,8 @@ const handleCreateAgent = () => {
             cursor: pointer !important;
 
             &:hover {
-                background: #f5f7fa !important;
-                color: #07c05f !important;
+                background: #eef2ff !important;
+                color: #4f46e5 !important;
             }
 
             .t-dropdown__item-text {
@@ -1808,7 +1811,7 @@ const handleCreateAgent = () => {
     }
 }
 
-// 退出登录确认框样式
+// 
 :deep(.t-popconfirm) {
     .t-popconfirm__content {
         background: #fff;

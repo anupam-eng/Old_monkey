@@ -1,4 +1,3 @@
-// @ts-nocheck
 <script setup lang="ts">
 import { marked } from "marked";
 import hljs from "highlight.js";
@@ -14,38 +13,38 @@ const { t } = useI18n();
 marked.use({
   mangle: false,
   headerIds: false,
-  breaks: true,      // 启用单行换行转 <br>
-  gfm: true,         // 启用 GitHub Flavored Markdown
+  breaks: true,      //  <br>
+  gfm: true,         //  GitHub Flavored Markdown
 });
 const renderer = new marked.Renderer();
 let page = 1;
-let doc = null;
+let doc: HTMLElement | null = null;
 let down = ref()
 let mdContentWrap = ref()
 let url = ref('')
-// 视图模式：chunks / original / merged
+// ：chunks / original / merged
 const viewMode = ref<'chunks' | 'original' | 'merged'>('merged');
 const originalContent = ref<string>('');
 const loadingOriginal = ref(false);
 
-// 合并后的文档内容
+// 
 const mergedContent = ref<string>('');
 
 /**
- * 根据 start_at 和 end_at 字段合并有 overlap 的 chunks
- * 返回合并后的完整文档内容
+ *  start_at  end_at  overlap  chunks
+ * 
  */
 const mergeChunks = (chunks: any[]): string => {
   if (!chunks || chunks.length === 0) return '';
   
-  // 按 start_at 排序
+  //  start_at 
   const sortedChunks = [...chunks].sort((a, b) => {
     const startA = a.start_at ?? a.chunk_index ?? 0;
     const startB = b.start_at ?? b.chunk_index ?? 0;
     return startA - startB;
   });
   
-  // 使用字符位置进行精确合并
+  // 
   const segments: { start: number; end: number; content: string }[] = [];
   
   for (const chunk of sortedChunks) {
@@ -60,52 +59,52 @@ const mergeChunks = (chunks: any[]): string => {
     
     const lastSegment = segments[segments.length - 1];
     
-    // 检查是否有重叠
+    // 
     if (start <= lastSegment.end) {
-      // 有重叠，需要合并
+      // ，
       const overlapStart = start;
       const overlapEnd = Math.min(end, lastSegment.end);
       const overlapLength = overlapEnd - overlapStart;
       
       if (overlapLength > 0 && end > lastSegment.end) {
-        // 计算需要追加的新内容（去除重叠部分）
+        // （）
         const newContentStart = overlapLength;
         const newContent = content.slice(newContentStart);
         lastSegment.content += newContent;
         lastSegment.end = end;
       } else if (end > lastSegment.end) {
-        // 完全包含当前 chunk 的情况
+        //  chunk 
         lastSegment.end = end;
       }
     } else {
-      // 无重叠，检查是否有间隙
+      // ，
       if (start > lastSegment.end) {
-        // 有间隙，添加分隔符
+        // ，
         lastSegment.content += '\n\n---\n\n';
       }
-      // 添加新段落
+      // 
       segments.push({ start, end, content });
     }
   }
   
-  // 合并所有段落
+  // 
   return segments.map(s => s.content).join('\n\n');
 };
 
 onMounted(() => {
   nextTick(() => {
-    doc = document.getElementsByClassName('t-drawer__body')[0]
-    doc.addEventListener('scroll', handleDetailsScroll);
+    doc = document.getElementsByClassName('t-drawer__body')[0] as HTMLElement | undefined || null;
+    doc?.addEventListener('scroll', handleDetailsScroll);
   })
 })
 onUpdated(() => {
   page = 1
 })
 onUnmounted(() => {
-  doc.removeEventListener('scroll', handleDetailsScroll);
+  doc?.removeEventListener('scroll', handleDetailsScroll);
 })
-const checkImage = (url) => {
-  return new Promise((resolve) => {
+const checkImage = (url: string): Promise<boolean> => {
+  return new Promise((resolve: (v: boolean) => void) => {
     const img = new Image();
     img.onload = () => resolve(true);
     img.onerror = () => resolve(false);
@@ -113,12 +112,12 @@ const checkImage = (url) => {
   });
 };
 renderer.image = function (href, title, text) {
-  // 安全地处理图片链接
-  if (!isValidImageURL(href)) {
+  // 
+  if (!href || !isValidImageURL(href)) {
     return `<p>${t('error.invalidImageLink')}</p>`;
   }
   
-  // 使用安全的图片创建函数
+  // 
   const safeImage = createSafeImage(href, text || '', title || '');
   return `<figure>
                 ${safeImage}
@@ -126,7 +125,7 @@ renderer.image = function (href, title, text) {
             </figure>`;
 };
 
-// 自定义代码块渲染器，只显示语言标签
+// ，
 renderer.code = function (code, infostring) {
   const lang = (infostring || '').trim();
   let detectedLang = lang;
@@ -156,7 +155,7 @@ renderer.code = function (code, infostring) {
 const props = defineProps(["visible", "details", "knowledgeType", "sourceInfo"]);
 const emit = defineEmits(["closeDoc", "getDoc", "questionDeleted"]);
 
-// 监听 chunks 变化，自动更新合并内容
+//  chunks ，
 watch(() => props.details?.md, (newChunks) => {
   if (newChunks && newChunks.length > 0) {
     mergedContent.value = mergeChunks(newChunks);
@@ -179,40 +178,43 @@ const loadOriginalContent = async () => {
   if (!props.details.id || !props.details.type || props.details.type !== 'file') return;
   const fileType = props.details.file_type?.toLowerCase();
   if (!isTextFile(fileType)) {
-    MessagePlugin.warning(t('knowledgeBase.originalFileNotSupported') || '该文件类型不支持原文件展示，请下载查看');
+    MessagePlugin.warning(t('knowledgeBase.originalFileNotSupported') || '，');
     return;
   }
   loadingOriginal.value = true;
   try {
     const blob = await downKnowledgeDetails(props.details.id);
-    const text = await blob.text();
+    const text = await (blob as Blob).text();
     originalContent.value = text;
   } catch (error: any) {
     console.error('Failed to load original content:', error);
-    MessagePlugin.error(error?.message || t('knowledgeBase.loadOriginalFailed') || '加载原文件内容失败');
+    MessagePlugin.error(error?.message || t('knowledgeBase.loadOriginalFailed') || '');
   } finally {
     loadingOriginal.value = false;
   }
 };
 watch(() => props.details.md, (newVal) => {
   nextTick(async () => {
-    const images = mdContentWrap.value.querySelectorAll('img.markdown-image');
+    if (!mdContentWrap.value) return;
+    const images = (mdContentWrap.value as HTMLElement).querySelectorAll('img.markdown-image');
     if (images) {
-      images.forEach(async item => {
-        const isValid = await checkImage(item.src);
-        if (!isValid) {
-          item.remove();
-        }
-      })
+      images.forEach((el) => {
+        const item = el as HTMLImageElement;
+        checkImage(item.src).then((isValid) => {
+          if (!isValid) {
+            item.remove();
+          }
+        });
+      });
     }
   })
 }, { immediate: true, deep: true })
 
-// 安全地处理 Markdown 内容（使用 marked）
-const processMarkdown = (markdownText) => {
+//  Markdown （ marked）
+const processMarkdown = (markdownText: string) => {
   if (!markdownText || typeof markdownText !== 'string') return '';
 
-  // 先还原原始文本中的 HTML 实体，让它们作为普通字符参与渲染
+  //  HTML ，
   let processedText = markdownText
     .replace(/&#39;/g, "'")
     .replace(/&#x27;/gi, "'")
@@ -224,60 +226,60 @@ const processMarkdown = (markdownText) => {
     .replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&');
 
-  // 处理被 <p> 包裹的表格行，转换为正常的表格行，并在前后补空行
+  //  <p> ，，
   processedText = processedText.replace(/<p>\s*(\|[\s\S]*?\|)\s*<\/p>/gi, '\n$1\n');
 
-  // 保留表格单元格中的 <br>，不转成换行，避免打散表格；其他区域原样交给 marked 处理
+  //  <br>，，； marked 
 
-  // 安全预处理
+  // 
   const safeMarkdown = safeMarkdownToHTML(processedText);
 
-  // 使用标记渲染
+  // 
   marked.use({ renderer });
   let html = marked.parse(safeMarkdown);
 
-  // 还原被转义的 <br>
+  //  <br>
   html = html.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
 
-  // 最终安全清理
+  // 
   let result = sanitizeHTML(html);
   
   return result;
 };
 const handleClose = () => {
   emit("closeDoc", false);
-  doc.scrollTop = 0;
+  if (doc) doc.scrollTop = 0;
   viewMode.value = 'merged';
   originalContent.value = '';
 };
 
-// 获取显示标题
+// 
 const getDisplayTitle = () => {
   if (!props.details.title) return '';
   if (props.details.type === 'file') {
-    // 文件类型去掉扩展名
+    // 
     const lastDotIndex = props.details.title.lastIndexOf(".");
     return lastDotIndex > 0 ? props.details.title.substring(0, lastDotIndex) : props.details.title;
   }
-  // URL和手动创建直接返回标题
+  // URL
   return props.details.title;
 };
 
-// 获取类型标签
+// 
 const getTypeLabel = () => {
   switch (props.details.type) {
     case 'url':
-      return t('knowledgeBase.typeURL') || '网页';
+      return t('knowledgeBase.typeURL') || '';
     case 'manual':
-      return t('knowledgeBase.typeManual') || '手动创建';
+      return t('knowledgeBase.typeManual') || '';
     case 'file':
-      return props.details.file_type ? props.details.file_type.toUpperCase() : t('knowledgeBase.typeFile') || '文件';
+      return props.details.file_type ? props.details.file_type.toUpperCase() : t('knowledgeBase.typeFile') || '';
     default:
       return '';
   }
 };
 
-// 获取类型主题色
+// 
 const getTypeTheme = () => {
   switch (props.details.type) {
     case 'url':
@@ -291,43 +293,43 @@ const getTypeTheme = () => {
   }
 };
 
-// 获取内容标签
+// 
 const getContentLabel = () => {
   switch (props.details.type) {
     case 'url':
-      return t('knowledgeBase.webContent') || '网页内容';
+      return t('knowledgeBase.webContent') || '';
     case 'manual':
-      return t('knowledgeBase.documentContent') || '文档内容';
+      return t('knowledgeBase.documentContent') || '';
     case 'file':
     default:
-      return t('knowledgeBase.fileContent') || '文件内容';
+      return t('knowledgeBase.fileContent') || '';
   }
 };
 
-// 获取时间标签
+// 
 const getTimeLabel = () => {
   switch (props.details.type) {
     case 'url':
-      return t('knowledgeBase.importTime') || '导入时间';
+      return t('knowledgeBase.importTime') || '';
     case 'manual':
-      return t('knowledgeBase.createTime') || '创建时间';
+      return t('knowledgeBase.createTime') || '';
     case 'file':
     default:
-      return t('knowledgeBase.uploadTime') || '上传时间';
+      return t('knowledgeBase.uploadTime') || '';
   }
 };
 
-// 获取Chunk样式类
+// Chunk
 const getChunkClass = (index: number) => {
   return index % 2 !== 0 ? 'chunk-odd' : 'chunk-even';
 };
 
-// 获取Chunk元数据
+// Chunk
 const getChunkMeta = (item: any) => {
   if (!item) return '';
   const parts = [];
   if (item.char_count) {
-    parts.push(`${item.char_count} ${t('knowledgeBase.characters') || '字符'}`);
+    parts.push(`${item.char_count} ${t('knowledgeBase.characters') || ''}`);
   }
   if (item.token_count) {
     parts.push(`${item.token_count} tokens`);
@@ -335,22 +337,22 @@ const getChunkMeta = (item: any) => {
   return parts.join(' · ');
 };
 
-// 生成的问题类型
+// 
 interface GeneratedQuestion {
   id: string;
   question: string;
 }
 
-// 解析生成的问题
+// 
 const getGeneratedQuestions = (item: any): GeneratedQuestion[] => {
   if (!item || !item.metadata) return [];
   try {
     const metadata = typeof item.metadata === 'string' ? JSON.parse(item.metadata) : item.metadata;
     const questions = metadata.generated_questions || [];
-    // 兼容旧格式（字符串数组）和新格式（对象数组）
+    // （）（）
     return questions.map((q: string | GeneratedQuestion, index: number) => {
       if (typeof q === 'string') {
-        // 旧格式：字符串，生成临时ID
+        // ：，ID
         return { id: `legacy-${index}`, question: q };
       }
       return q;
@@ -360,7 +362,7 @@ const getGeneratedQuestions = (item: any): GeneratedQuestion[] => {
   }
 };
 
-// 展开状态管理
+// 
 const expandedChunks = ref<Set<number>>(new Set());
 
 const toggleQuestions = (index: number) => {
@@ -369,41 +371,41 @@ const toggleQuestions = (index: number) => {
   } else {
     expandedChunks.value.add(index);
   }
-  // 触发响应式更新
+  // 
   expandedChunks.value = new Set(expandedChunks.value);
 };
 
 const isExpanded = (index: number) => expandedChunks.value.has(index);
 
-// 删除中的状态
+// 
 const deletingQuestion = ref<{ chunkIndex: number; questionId: string } | null>(null);
 
-// 删除生成的问题
+// 
 const handleDeleteQuestion = async (item: any, chunkIndex: number, question: GeneratedQuestion) => {
   if (!item || !item.id) {
-    MessagePlugin.error(t('common.error') || '操作失败');
+    MessagePlugin.error(t('common.error') || '');
     return;
   }
 
-  // 检查是否是旧格式数据（无法删除）
+  // （）
   if (question.id.startsWith('legacy-')) {
-    MessagePlugin.warning(t('knowledgeBase.legacyQuestionCannotDelete') || '旧格式问题无法删除，请重新生成问题');
+    MessagePlugin.warning(t('knowledgeBase.legacyQuestionCannotDelete') || '，');
     return;
   }
 
   const confirmDialog = DialogPlugin.confirm({
-    header: t('common.confirmDelete') || '确认删除',
-    body: t('knowledgeBase.confirmDeleteQuestion') || '确定要删除这个问题吗？删除后将同时移除对应的向量索引。',
-    confirmBtn: t('common.confirm') || '确认',
-    cancelBtn: t('common.cancel') || '取消',
+    header: t('common.confirmDelete') || '',
+    body: t('knowledgeBase.confirmDeleteQuestion') || '？。',
+    confirmBtn: t('common.confirm') || '',
+    cancelBtn: t('common.cancel') || '',
     onConfirm: async () => {
       confirmDialog.hide();
       deletingQuestion.value = { chunkIndex, questionId: question.id };
       try {
         await deleteGeneratedQuestion(item.id, question.id);
-        MessagePlugin.success(t('common.deleteSuccess') || '删除成功');
+        MessagePlugin.success(t('common.deleteSuccess') || '');
         
-        // 更新本地数据
+        // 
         const metadata = typeof item.metadata === 'string' ? JSON.parse(item.metadata) : item.metadata;
         if (metadata && metadata.generated_questions) {
           const idx = metadata.generated_questions.findIndex((q: GeneratedQuestion) => q.id === question.id);
@@ -413,10 +415,10 @@ const handleDeleteQuestion = async (item: any, chunkIndex: number, question: Gen
           item.metadata = typeof item.metadata === 'string' ? JSON.stringify(metadata) : metadata;
         }
         
-        // 通知父组件刷新数据
+        // 
         emit('questionDeleted', { chunkId: item.id, questionId: question.id });
       } catch (error: any) {
-        MessagePlugin.error(error?.message || t('common.deleteFailed') || '删除失败');
+        MessagePlugin.error(error?.message || t('common.deleteFailed') || '');
       } finally {
         deletingQuestion.value = null;
       }
@@ -427,7 +429,7 @@ const handleDeleteQuestion = async (item: any, chunkIndex: number, question: Gen
   });
 };
 
-// 检查是否正在删除某个问题
+// 
 const isDeleting = (chunkIndex: number, questionId: string) => {
   return deletingQuestion.value?.chunkIndex === chunkIndex && deletingQuestion.value?.questionId === questionId;
 };
@@ -480,7 +482,7 @@ const handleDetailsScroll = () => {
         </div>
       </template>
       
-      <!-- 文件类型专属区域 -->
+      <!--  -->
       <div v-if="details.type === 'file'" class="doc_box">
         <a :href="url" style="display: none" ref="down" :download="details.title"></a>
         <span class="label">{{ $t('knowledgeBase.fileName') }}</span>
@@ -492,9 +494,9 @@ const handleDetailsScroll = () => {
         </div>
       </div>
       
-      <!-- URL类型专属区域 -->
+      <!-- URL -->
       <div v-else-if="details.type === 'url'" class="url_box">
-        <span class="label">{{ $t('knowledgeBase.urlSource') || '来源网址' }}</span>
+        <span class="label">{{ $t('knowledgeBase.urlSource') || '' }}</span>
         <div class="url_link_box">
           <a :href="details.source" target="_blank" class="url_link">
             <t-icon name="link" size="14px" />
@@ -504,9 +506,9 @@ const handleDetailsScroll = () => {
         </div>
       </div>
       
-      <!-- 手动创建类型专属区域 -->
+      <!--  -->
       <div v-else-if="details.type === 'manual'" class="manual_box">
-        <span class="label">{{ $t('knowledgeBase.documentTitle') || '文档标题' }}</span>
+        <span class="label">{{ $t('knowledgeBase.documentTitle') || '' }}</span>
         <div class="manual_title_box">
           <span class="manual_title">{{ details.title }}</span>
         </div>
@@ -517,7 +519,7 @@ const handleDetailsScroll = () => {
           <div class="title-row">
             <span class="label">{{ getContentLabel() }}</span>
             <span v-if="details.total > 0" class="chunk-count">
-              {{ $t('knowledgeBase.chunkCount', { count: details.total }) || `共 ${details.total} 个片段` }}
+              {{ $t('knowledgeBase.chunkCount', { count: details.total }) || ` ${details.total} ` }}
             </span>
           </div>
           <div class="meta-row">
@@ -530,7 +532,7 @@ const handleDetailsScroll = () => {
                 @click="viewMode = 'merged'"
                 class="view-mode-btn"
               >
-                {{ $t('knowledgeBase.viewMerged') || '全文' }}
+                {{ $t('knowledgeBase.viewMerged') || '' }}
               </t-button>
               <t-button 
                 size="small" 
@@ -539,7 +541,7 @@ const handleDetailsScroll = () => {
                 @click="viewMode = 'chunks'"
                 class="view-mode-btn"
               >
-                {{ $t('knowledgeBase.viewChunks') || '分块' }}
+                {{ $t('knowledgeBase.viewChunks') || '' }}
               </t-button>
 
             </div>
@@ -547,13 +549,13 @@ const handleDetailsScroll = () => {
         </div>
       </div>
       
-      <!-- 合并视图 -->
+      <!--  -->
       <div v-if="viewMode === 'merged'">
         <div v-if="!mergedContent" class="no_content">{{ $t('common.noData') }}</div>
         <div v-else class="md-content" v-html="processMarkdown(mergedContent)"></div>
       </div>
       
-      <!-- 分块视图 -->
+      <!--  -->
       <div v-else-if="viewMode === 'chunks'">
         <div v-if="details.md.length == 0" class="no_content">{{ $t('common.noData') }}</div>
         <div v-else class="chunk-list">
@@ -563,7 +565,7 @@ const handleDetailsScroll = () => {
             :class="getChunkClass(index)"
           >
             <div class="chunk-header">
-              <span class="chunk-index">{{ $t('knowledgeBase.segment') || '片段' }} {{ index + 1 }}</span>
+              <span class="chunk-index">{{ $t('knowledgeBase.segment') || '' }} {{ index + 1 }}</span>
               <div class="chunk-header-right">
                 <t-tag 
                   v-if="getGeneratedQuestions(item).length > 0" 
@@ -571,18 +573,18 @@ const handleDetailsScroll = () => {
                   theme="success" 
                   variant="light"
                 >
-                  {{ $t('knowledgeBase.questions') || '问题' }} {{ getGeneratedQuestions(item).length }}
+                  {{ $t('knowledgeBase.questions') || '' }} {{ getGeneratedQuestions(item).length }}
                 </t-tag>
                 <span class="chunk-meta">{{ getChunkMeta(item) }}</span>
               </div>
             </div>
             <div class="md-content" v-html="processMarkdown(item.content)"></div>
             
-            <!-- 生成的问题展示 -->
+            <!--  -->
             <div v-if="getGeneratedQuestions(item).length > 0" class="questions-section">
               <div class="questions-toggle" @click="toggleQuestions(index)">
                 <t-icon :name="isExpanded(index) ? 'chevron-down' : 'chevron-right'" size="14px" />
-                <span>{{ $t('knowledgeBase.generatedQuestions') || '生成的问题' }} ({{ getGeneratedQuestions(item).length }})</span>
+                <span>{{ $t('knowledgeBase.generatedQuestions') || '' }} ({{ getGeneratedQuestions(item).length }})</span>
               </div>
               <div v-show="isExpanded(index)" class="questions-list">
                 <div 
@@ -625,7 +627,7 @@ const handleDetailsScroll = () => {
   width: 654px !important;
 }
 
-// 代码块样式
+// 
 :deep(.code-block-wrapper) {
   margin: 12px 0;
   border: 1px solid #d1d5db;
@@ -700,7 +702,7 @@ const handleDetailsScroll = () => {
   margin-bottom: 8px;
 }
 
-// 文件下载区域
+// 
 .download_box {
   display: flex;
   align-items: center;
@@ -722,7 +724,7 @@ const handleDetailsScroll = () => {
   margin-left: 18px;
   display: flex;
   overflow: hidden;
-  color: #07c05f;
+  color: #6366f1;
 
   .download_box {
     width: 16px;
@@ -733,7 +735,7 @@ const handleDetailsScroll = () => {
   }
 }
 
-// URL链接区域
+// URL
 .url_link_box {
   border-radius: 4px;
   border: 1px solid #d0e8dc;
@@ -744,12 +746,12 @@ const handleDetailsScroll = () => {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #059669;
+    color: #4f46e5;
     text-decoration: none;
     transition: all 0.2s ease;
     
     &:hover {
-      color: #07c05f;
+      color: #6366f1;
       background: #e6f7ed;
       border-radius: 3px;
       padding: 4px 6px;
@@ -769,12 +771,12 @@ const handleDetailsScroll = () => {
     .jump-icon {
       transition: transform 0.2s ease;
       flex-shrink: 0;
-      color: #059669;
+      color: #4f46e5;
     }
   }
 }
 
-// 手动创建标题区域
+// 
 .manual_title_box {
   border-radius: 4px;
   border: 1px solid #dcdcdc;
@@ -817,9 +819,9 @@ const handleDetailsScroll = () => {
   }
 
   .chunk-count {
-    color: #07c05f;
+    color: #6366f1;
     font-size: 12px;
-    background: #07c05f14;
+    background: #6366f114;
     padding: 4px 8px;
     border-radius: 12px;
   }
@@ -856,7 +858,7 @@ const handleDetailsScroll = () => {
   text-align: center;
 }
 
-// Chunk列表样式
+// Chunk
 .chunk-list {
   display: flex;
   flex-direction: column;
@@ -874,11 +876,11 @@ const handleDetailsScroll = () => {
   }
   
   &.chunk-odd {
-    background: #07c05f0d;
+    background: #6366f10d;
   }
   
   &:hover {
-    border-color: #07c05f;
+    border-color: #6366f1;
     box-shadow: 0 2px 8px rgba(7, 192, 95, 0.1);
   }
 }
@@ -910,7 +912,7 @@ const handleDetailsScroll = () => {
   }
 }
 
-// 生成的问题样式
+// 
 .questions-section {
   margin-top: 12px;
   padding-top: 10px;
@@ -922,14 +924,14 @@ const handleDetailsScroll = () => {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  color: #059669;
+  color: #4f46e5;
   font-size: 12px;
   font-weight: 500;
   padding: 4px 0;
   transition: color 0.2s ease;
   
   &:hover {
-    color: #07c05f;
+    color: #6366f1;
   }
 }
 
@@ -960,7 +962,7 @@ const handleDetailsScroll = () => {
   }
   
   .question-icon {
-    color: #059669;
+    color: #4f46e5;
     flex-shrink: 0;
     margin-top: 2px;
   }
@@ -988,7 +990,7 @@ const handleDetailsScroll = () => {
   color: #1d2129;
 }
 
-// 保留旧样式作为兼容（已被chunk-item替代）
+// （chunk-item）
 .content {
   word-break: break-word;
   padding: 4px;

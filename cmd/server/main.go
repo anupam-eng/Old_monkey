@@ -1,25 +1,25 @@
-// Package main is the main package for the WeKnora server
+// Package main is the main package for the OLD-MONK server
 // It contains the main function and the entry point for the server
 //
-// @title           WeKnora API
+// @title           OLD-MONK API
 // @version         1.0
-// @description     WeKnora 知识库管理系统 API 文档
+// @description     OLD-MONK Knowledge Base Management System API Documentation
 // @termsOfService  http://swagger.io/terms/
 //
-// @contact.name   WeKnora Github
-// @contact.url    https://github.com/Tencent/WeKnora
+// @contact.name   OLD-MONK Support
+// @contact.url    https://github.com/hashteelab/OLD-MONK
 //
 // @BasePath  /api/v1
 //
 // @securityDefinitions.apikey Bearer
 // @in header
 // @name Authorization
-// @description 用户登录认证：输入 Bearer {token} 格式的 JWT 令牌
+// @description User authentication: Enter Bearer {token} format JWT token
 
 // @securityDefinitions.apikey ApiKeyAuth
 // @in header
 // @name X-API-Key
-// @description 租户身份认证：输入 sk- 开头的 API Key
+// @description Tenant authentication: Enter API Key starting with sk-
 package main
 
 import (
@@ -33,15 +33,20 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/container"
-	"github.com/Tencent/WeKnora/internal/runtime"
-	"github.com/Tencent/WeKnora/internal/tracing"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/container"
+	"github.com/Tencent/OLD-MONKEY/internal/runtime"
+	"github.com/Tencent/OLD-MONKEY/internal/tracing"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 )
 
 func main() {
+	// Load env from .env (if present). This keeps local/dev runs consistent with docker-compose.
+	// If the file isn't present, we silently continue.
+	_ = godotenv.Load()
+
 	// Set log format with request ID
 	log.SetFlags(log.LstdFlags | log.Lmicroseconds | log.Lshortfile)
 	log.SetOutput(os.Stdout)

@@ -38,11 +38,11 @@ if __name__ == "__main__":
     logger = logging.getLogger(__name__)
 
     # Sample text for testing
-    text = """## 标题1
+    text = """## 1
     ![alt text](image.png)
-    ## 标题2
+    ## 2
     ![alt text](image2.png)
-    ## 标题3
+    ## 3
     ![alt text](image3.png)"""
     logger.info(f"Test text content: {text}")
 

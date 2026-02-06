@@ -6,25 +6,25 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/event"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
+	secutils "github.com/Tencent/OLD-MONKEY/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 
 // ContinueStream godoc
-// @Summary      继续流式响应
-// @Description  继续获取正在进行的流式响应
-// @Tags         问答
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      text/event-stream
-// @Param        session_id  path      string  true  "会话ID"
-// @Param        message_id  query     string  true  "消息ID"
-// @Success      200         {object}  map[string]interface{}  "流式响应"
-// @Failure      404         {object}  errors.AppError         "会话或消息不存在"
+// @Param        session_id  path      string  true  "ID"
+// @Param        message_id  query     string  true  "ID"
+// @Success      200         {object}  map[string]interface{}  ""
+// @Failure      404         {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions/{session_id}/continue [get]
@@ -176,15 +176,15 @@ func (h *Handler) ContinueStream(c *gin.Context) {
 }
 
 // StopSession godoc
-// @Summary      停止生成
-// @Description  停止当前正在进行的生成任务
-// @Tags         问答
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        session_id  path      string              true  "会话ID"
-// @Param        request     body      StopSessionRequest  true  "停止请求"
-// @Success      200         {object}  map[string]interface{}  "停止成功"
-// @Failure      404         {object}  errors.AppError         "会话或消息不存在"
+// @Param        session_id  path      string              true  "ID"
+// @Param        request     body      StopSessionRequest  true  ""
+// @Success      200         {object}  map[string]interface{}  ""
+// @Failure      404         {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions/{session_id}/stop [post]

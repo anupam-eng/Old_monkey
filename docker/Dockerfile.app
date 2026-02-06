@@ -3,13 +3,13 @@ FROM golang:1.24-bookworm AS builder
 
 WORKDIR /app
 
-# 通过构建参数接收敏感信息
+# 
 ARG GOPRIVATE_ARG
 ARG GOPROXY_ARG
 ARG GOSUMDB_ARG=off
 ARG APK_MIRROR_ARG
 
-# 设置Go环境变量
+# Go
 ENV GOPRIVATE=${GOPRIVATE_ARG}
 ENV GOPROXY=${GOPROXY_ARG}
 ENV GOSUMDB=${GOSUMDB_ARG}
@@ -87,7 +87,7 @@ COPY --from=builder /app/scripts ./scripts
 COPY --from=builder /app/migrations ./migrations
 COPY --from=builder /app/dataset/samples ./dataset/samples
 COPY --from=builder /root/.duckdb /home/appuser/.duckdb
-COPY --from=builder /app/WeKnora .
+COPY --from=builder /app/OLD-MONK ./OLD-MONK
 
 # Make scripts executable
 RUN chmod +x ./scripts/*.sh
@@ -98,4 +98,4 @@ EXPOSE 8080
 # Switch to non-root user and run the application directly
 USER appuser
 
-CMD ["./WeKnora"]
+CMD ["./OLD-MONK"]

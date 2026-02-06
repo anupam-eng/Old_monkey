@@ -1,112 +1,112 @@
-# 使用 uv 运行 WeKnora MCP 服务器
+#  uv  OLD-MONKEY MCP 
 
-> 更推荐使用`uv`来运行基于python的MCP服务。
+> `uv`pythonMCP。
 
-## 1. 安装 uv
+## 1.  uv
 
 ```bash
 # macOS/Linux
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# 或使用 Homebrew (macOS)
+#  Homebrew (macOS)
 brew install uv
 
 # Windows
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-## 2. MCP 客户端配置
+## 2. MCP 
 
-### Claude Desktop 配置
+### Claude Desktop 
 
-在 Claude Desktop 设置中添加:
+ Claude Desktop :
 
 ```json
 {
   "mcpServers": {
-    "weknora": {
+    "old-monkey": {
       "args": [
         "--directory",
-        "/path/WeKnora/mcp-server",
+        "/path/OLD-MONKEY/mcp-server",
         "run",
         "run_server.py"
       ],
       "command": "uv",
       "env": {
-        "WEKNORA_API_KEY": "your_api_key_here",
-        "WEKNORA_BASE_URL": "http://localhost:8080/api/v1"
+        "OLD_MONKEY_API_KEY": "your_api_key_here",
+        "OLD_MONKEY_BASE_URL": "http://localhost:8080/api/v1"
       }
     }
   }
 }
 ```
 
-### Cursor 配置
+### Cursor 
 
-在 Cursor 中，编辑 MCP 配置文件 (通常在 `~/.cursor/mcp-config.json`):
+ Cursor ， MCP  ( `~/.cursor/mcp-config.json`):
 
 ```json
 {
   "mcpServers": {
-    "weknora": {
+    "old-monkey": {
       "command": "uv",
       "args": [
         "--directory",
-        "/path/WeKnora/mcp-server",
+        "/path/OLD-MONKEY/mcp-server",
         "run",
         "run_server.py"
       ],
       "env": {
-        "WEKNORA_API_KEY": "your_api_key_here",
-        "WEKNORA_BASE_URL": "http://localhost:8080/api/v1"
+        "OLD_MONKEY_API_KEY": "your_api_key_here",
+        "OLD_MONKEY_BASE_URL": "http://localhost:8080/api/v1"
       }
     }
   }
 }
 ```
 
-### KiloCode 配置
+### KiloCode 
 
-对于 KiloCode 或其他支持 MCP 的编辑器，配置如下:
+ KiloCode  MCP ，:
 
 ```json
 {
   "mcpServers": {
-    "weknora": {
+    "old-monkey": {
       "command": "uv",
       "args": [
         "--directory",
-        "/path/WeKnora/mcp-server",
+        "/path/OLD-MONKEY/mcp-server",
         "run",
         "run_server.py"
       ],
       "env": {
-        "WEKNORA_API_KEY": "your_api_key_here",
-        "WEKNORA_BASE_URL": "http://localhost:8080/api/v1"
+        "OLD_MONKEY_API_KEY": "your_api_key_here",
+        "OLD_MONKEY_BASE_URL": "http://localhost:8080/api/v1"
       }
     }
   }
 }
 ```
 
-### 其他 MCP 客户端
+###  MCP 
 
-对于一般 MCP 客户端配置:
+ MCP :
 
 ```json
 {
   "mcpServers": {
-    "weknora": {
+    "old-monkey": {
       "command": "uv",
       "args": [
         "--directory",
-        "/path/WeKnora/mcp-server",
+        "/path/OLD-MONKEY/mcp-server",
         "run",
         "run_server.py"
       ],
       "env": {
-        "WEKNORA_API_KEY": "your_api_key_here",
-        "WEKNORA_BASE_URL": "http://localhost:8080/api/v1"
+        "OLD_MONKEY_API_KEY": "your_api_key_here",
+        "OLD_MONKEY_BASE_URL": "http://localhost:8080/api/v1"
       }
     }
   }

@@ -1,8 +1,8 @@
-# WeKnora Knowledge Graph
+# OLD-MONKEY Knowledge Graph
 
 ## Overview
 
-WeKnora supports transforming documents into knowledge graphs using Neo4j. This feature extracts entities and relationships from your documents, enabling graph-enhanced retrieval (GraphRAG) for more comprehensive answers.
+OLD-MONKEY supports transforming documents into knowledge graphs using Neo4j. This feature extracts entities and relationships from your documents, enabling graph-enhanced retrieval (GraphRAG) for more comprehensive answers.
 
 ## Quick Start
 

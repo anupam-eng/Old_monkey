@@ -339,7 +339,7 @@ export default {
   },
   initialization: {
     title: 'Инициализация',
-    welcome: 'Добро пожаловать в WeKnora',
+    welcome: 'Добро пожаловать в OLD-MONKEY',
     description: 'Пожалуйста, настройте систему перед началом работы',
     step1: 'Шаг 1: Настройка LLM модели',
     step2: 'Шаг 2: Настройка модели встраивания',
@@ -633,7 +633,7 @@ export default {
     clear: 'Очистить',
     website: 'Официальный сайт',
     github: 'GitHub',
-    wechat: '微信公众号',
+    wechat: '',
     on: 'Вкл',
     off: 'Выкл',
     resetToDefault: 'Сбросить по умолчанию',
@@ -1149,7 +1149,7 @@ export default {
       appendMode: 'Добавить',
       replaceMode: 'Заменить существующие записи',
       fileLabel: 'Выберите файл',
-      fileTip: 'Поддерживаются JSON / CSV / Excel. Заголовки CSV/Excel: 分类(必填), 问题(必填), 相似问题(选填-多个用##分隔), 反例问题(选填-多个用##分隔), 机器人回答(必填-多个用##分隔), 是否全部回复(选填-默认FALSE), 是否停用(选填-默认FALSE), 是否禁止被推荐(选填-默认False 可被推荐). Также поддерживается старый формат: standard_question, answers, similar_questions, negative_questions',
+      fileTip: 'Поддерживаются JSON / CSV / Excel. Заголовки CSV/Excel: (), (), (-##), (-##), (-##), (-FALSE), (-FALSE), (-False ). Также поддерживается старый формат: standard_question, answers, similar_questions, negative_questions',
       clickToUpload: 'Нажмите для загрузки файла',
       dragDropTip: 'или перетащите файл сюда',
       importButton: 'Импортировать FAQ',
@@ -1361,7 +1361,7 @@ export default {
     processError: 'Ошибка обработки'
   },
   language: {
-    zhCN: '简体中文',
+    zhCN: '',
     enUS: 'English',
     ruRU: 'Русский',
     koKR: '한국어',

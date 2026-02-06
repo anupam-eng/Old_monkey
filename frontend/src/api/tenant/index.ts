@@ -1,6 +1,6 @@
 import { get } from '@/utils/request'
 
-// 租户信息接口
+// 
 export interface TenantInfo {
   id: number
   name: string
@@ -14,7 +14,7 @@ export interface TenantInfo {
   updated_at: string
 }
 
-// 搜索租户参数
+// 
 export interface SearchTenantsParams {
   keyword?: string
   tenant_id?: number
@@ -22,7 +22,7 @@ export interface SearchTenantsParams {
   page_size?: number
 }
 
-// 搜索租户响应
+// 
 export interface SearchTenantsResponse {
   success: boolean
   data?: {
@@ -35,8 +35,8 @@ export interface SearchTenantsResponse {
 }
 
 /**
- * 获取所有租户列表（需要跨租户访问权限）
- * @deprecated 建议使用 searchTenants 代替，支持分页和搜索
+ * （）
+ * @deprecated  searchTenants ，
  */
 export async function listAllTenants(): Promise<{ success: boolean; data?: { items: TenantInfo[] }; message?: string }> {
   try {
@@ -45,13 +45,13 @@ export async function listAllTenants(): Promise<{ success: boolean; data?: { ite
   } catch (error: any) {
     return {
       success: false,
-      message: error.message || '获取租户列表失败'
+      message: error.message || 'Failed to get tenant list'
     }
   }
 }
 
 /**
- * 搜索租户（支持分页、关键词搜索和租户ID过滤）
+ * （、ID）
  */
 export async function searchTenants(params: SearchTenantsParams = {}): Promise<SearchTenantsResponse> {
   try {
@@ -76,7 +76,7 @@ export async function searchTenants(params: SearchTenantsParams = {}): Promise<S
   } catch (error: any) {
     return {
       success: false,
-      message: error.message || '搜索租户失败'
+      message: error.message || ''
     }
   }
 }

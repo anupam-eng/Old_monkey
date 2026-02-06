@@ -14,10 +14,10 @@ import (
 	"github.com/PuerkitoBio/goquery"
 	"github.com/chromedp/chromedp"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/models/chat"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/utils"
 )
 
 const (
@@ -43,13 +43,13 @@ var webFetchTool = BaseTool{
 
 // WebFetchInput defines the input parameters for web fetch tool
 type WebFetchInput struct {
-	Items []WebFetchItem `json:"items" jsonschema:"批量抓取任务，每项包含 url 与 prompt"`
+	Items []WebFetchItem `json:"items" jsonschema:"， url  prompt"`
 }
 
 // WebFetchItem represents a single web fetch task
 type WebFetchItem struct {
-	URL    string `json:"url" jsonschema:"待抓取的网页 URL，需来自 web_search 结果"`
-	Prompt string `json:"prompt" jsonschema:"分析该网页内容时使用的提示词"`
+	URL    string `json:"url" jsonschema:" URL， web_search "`
+	Prompt string `json:"prompt" jsonschema:""`
 }
 
 // webFetchParams is the parameters for the web fetch tool
@@ -83,7 +83,7 @@ func NewWebFetchTool(chatModel chat.Chat) *WebFetchTool {
 	}
 }
 
-// Execute 执行 web_fetch 工具
+// Execute  web_fetch 
 func (t *WebFetchTool) Execute(ctx context.Context, args json.RawMessage) (*types.ToolResult, error) {
 	logger.Infof(ctx, "[Tool][WebFetch] Execute started")
 
@@ -98,7 +98,7 @@ func (t *WebFetchTool) Execute(ctx context.Context, args json.RawMessage) (*type
 	}
 
 	if len(input.Items) == 0 {
-		logger.Errorf(ctx, "[Tool][WebFetch] 参数缺失: items")
+		logger.Errorf(ctx, "[Tool][WebFetch] : items")
 		return &types.ToolResult{
 			Success: false,
 			Error:   "missing required parameter: items",
@@ -130,7 +130,7 @@ func (t *WebFetchTool) Execute(ctx context.Context, args json.RawMessage) (*type
 						"prompt": p.Prompt,
 						"error":  err.Error(),
 					},
-					output: fmt.Sprintf("URL: %s\n错误: %v\n\n", p.URL, err),
+					output: fmt.Sprintf("URL: %s\n: %v\n\n", p.URL, err),
 				}
 				return
 			}
@@ -159,7 +159,7 @@ func (t *WebFetchTool) Execute(ctx context.Context, args json.RawMessage) (*type
 			if firstErr == nil {
 				firstErr = fmt.Errorf("fetch item %d returned nil", idx)
 			}
-			builder.WriteString(fmt.Sprintf("#%d: 无结果（内部错误）\n\n", idx+1))
+			builder.WriteString(fmt.Sprintf("#%d: （）\n\n", idx+1))
 			continue
 		}
 
@@ -257,8 +257,8 @@ func (t *WebFetchTool) executeFetch(
 
 	htmlContent, method, err := t.fetchHTMLContent(ctx, finalURL)
 	if err != nil {
-		logger.Errorf(ctx, "[Tool][WebFetch] 获取页面失败 url=%s err=%v", finalURL, err)
-		return fmt.Sprintf("URL: %s\n错误: %v\n", params.URL, err),
+		logger.Errorf(ctx, "[Tool][WebFetch]  url=%s err=%v", finalURL, err)
+		return fmt.Sprintf("URL: %s\n: %v\n", params.URL, err),
 			map[string]interface{}{
 				"url":    params.URL,
 				"prompt": params.Prompt,
@@ -279,7 +279,7 @@ func (t *WebFetchTool) executeFetch(
 	var summaryErr error
 	summary, summaryErr = t.processWithLLM(ctx, params, textContent)
 	if summaryErr != nil {
-		logger.Warnf(ctx, "[Tool][WebFetch] LLM 处理失败 url=%s err=%v", params.URL, summaryErr)
+		logger.Warnf(ctx, "[Tool][WebFetch] LLM  url=%s err=%v", params.URL, summaryErr)
 	} else if summary != "" {
 		resultData["summary"] = summary
 	}
@@ -304,11 +304,11 @@ func (t *WebFetchTool) processWithLLM(ctx context.Context, params webFetchParams
 		return "", fmt.Errorf("chat model not available for web_fetch")
 	}
 
-	systemMessage := "你是一名擅长阅读网页内容的智能助手，请根据提供的网页文本回答用户需求，严禁编造未在文本中出现的信息。"
-	userTemplate := `用户请求:
+	systemMessage := "，，。"
+	userTemplate := `:
 %s
 
-网页内容:
+:
 %s`
 
 	messages := []chat.Message{
@@ -360,7 +360,7 @@ func (t *WebFetchTool) fetchHTMLContent(ctx context.Context, targetURL string) (
 	}
 
 	if err != nil {
-		logger.Debugf(ctx, "[Tool][WebFetch] Chromedp 抓取失败 url=%s err=%v，尝试直接请求", targetURL, err)
+		logger.Debugf(ctx, "[Tool][WebFetch] Chromedp  url=%s err=%v，", targetURL, err)
 	}
 
 	html, httpErr := t.fetchWithHTTP(ctx, targetURL)
@@ -376,7 +376,7 @@ func (t *WebFetchTool) fetchHTMLContent(ctx context.Context, targetURL string) (
 
 // fetchWithChromedp fetches the HTML content with Chromedp
 func (t *WebFetchTool) fetchWithChromedp(ctx context.Context, targetURL string) (string, error) {
-	logger.Debugf(ctx, "[Tool][WebFetch] Chromedp 抓取开始 url=%s", targetURL)
+	logger.Debugf(ctx, "[Tool][WebFetch] Chromedp  url=%s", targetURL)
 
 	opts := append(
 		chromedp.DefaultExecAllocatorOptions[:],
@@ -410,7 +410,7 @@ func (t *WebFetchTool) fetchWithChromedp(ctx context.Context, targetURL string) 
 		return "", fmt.Errorf("chromedp run failed: %w", err)
 	}
 
-	logger.Debugf(ctx, "[Tool][WebFetch] Chromedp 抓取成功 url=%s", targetURL)
+	logger.Debugf(ctx, "[Tool][WebFetch] Chromedp  url=%s", targetURL)
 	return html, nil
 }
 

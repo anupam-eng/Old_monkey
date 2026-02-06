@@ -1,7 +1,7 @@
 <template>
     <div class="bot_msg">
         <div style="display: flex;flex-direction: column; gap:8px">
-            <!-- 显示@的知识库和文件（非 Agent 模式下显示） -->
+            <!-- @（ Agent ） -->
             <div v-if="!session.isAgentMode && mentionedItems && mentionedItems.length > 0" class="mentioned_items">
                 <span 
                     v-for="item in mentionedItems" 
@@ -22,9 +22,9 @@
             <AgentStreamDisplay :session="session" :user-query="userQuery" v-if="session.isAgentMode"></AgentStreamDisplay>
             <deepThink :deepSession="session" v-if="session.showThink && !session.isAgentMode"></deepThink>
         </div>
-        <!-- 非 Agent 模式下才显示传统的 markdown 渲染 -->
+        <!--  Agent  markdown  -->
         <div ref="parentMd" v-if="!session.hideContent && !session.isAgentMode">
-            <!-- 消息正在总结中则渲染加载动画  -->
+            <!--   -->
             <div v-if="session.thinking" class="thinking-loading">
                 <div class="loading-typing">
                     <span></span>
@@ -32,13 +32,13 @@
                     <span></span>
                 </div>
             </div>
-            <!-- 直接渲染完整内容，避免切分导致的问题，样式与 thinking 一致 -->
+            <!-- ，， thinking  -->
             <div class="content-wrapper">
                 <div class="ai-markdown-template markdown-content">
                     <div v-for="(token, index) in markdownTokens" :key="index" v-html="renderToken(token)"></div>
                 </div>
             </div>
-            <!-- 复制和添加到知识库按钮 - 非 Agent 模式下显示 -->
+            <!--  -  Agent  -->
             <div v-if="session.is_completed && (content || session.content)" class="answer-toolbar">
                 <t-button size="small" variant="outline" shape="round" @click.stop="handleCopyAnswer" :title="$t('agent.copy')">
                     <t-icon name="copy" />
@@ -67,7 +67,7 @@ import { useUIStore } from '@/stores/ui';
 marked.use({
     mangle: false,
     headerIds: false,
-    breaks: true,  // 全局启用单个换行支持
+    breaks: true,  // 
 });
 const emit = defineEmits(['scroll-bottom'])
 const { t } = useI18n()
@@ -78,7 +78,7 @@ let reviewUrl = ref('')
 let reviewImg = ref(false)
 let isImgLoading = ref(false);
 const props = defineProps({
-    // 必填项
+    // 
     content: {
         type: String,
         required: false
@@ -110,46 +110,46 @@ const closePreImg = () => {
     reviewUrl.value = '';
 }
 
-// 创建自定义渲染器实例
+// 
 const customRenderer = new marked.Renderer();
-// 覆盖图片渲染方法
+// 
 customRenderer.image = function(href, title, text) {
-    // 验证图片 URL 是否安全
+    //  URL 
     if (!isValidImageURL(href)) {
         return `<p>${t('error.invalidImageLink')}</p>`;
     }
-    // 使用安全的图片创建函数
+    // 
     return createSafeImage(href, text || '', title || '');
 };
 
-// 计算属性：将 Markdown 文本转换为 tokens
+// ： Markdown  tokens
 const markdownTokens = computed(() => {
     const text = props.content || props.session?.content || '';
     if (!text || typeof text !== 'string') {
         return [];
     }
     
-    // 首先对 Markdown 内容进行安全处理
+    //  Markdown 
     const safeMarkdown = safeMarkdownToHTML(text);
     
-    // 使用 marked.lexer 分词
+    //  marked.lexer 
     return marked.lexer(safeMarkdown);
 });
 
-// 渲染单个 token 为 HTML
+//  token  HTML
 const renderToken = (token) => {
     try {
-        // 创建临时的 marked 配置
+        //  marked 
         const markedOptions = {
             renderer: customRenderer,
             breaks: true
         };
         
-        // 解析单个 token
-        // marked.parser 接受 token 数组
+        //  token
+        // marked.parser  token 
         let html = marked.parser([token], markedOptions);
         
-        // 使用 DOMPurify 进行最终的安全清理
+        //  DOMPurify 
         return sanitizeHTML(html);
     } catch (e) {
         console.error('Token rendering error:', e);
@@ -161,41 +161,41 @@ const myMarkdown = (res) => {
     return marked.parse(res, { renderer })
 }
 
-// 获取实际内容
+// 
 const getActualContent = () => {
     return (props.content || props.session?.content || '').trim();
 };
 
-// 格式化标题
+// 
 const formatManualTitle = (question) => {
     if (!question) {
-        return '会话摘录';
+        return '';
     }
     const condensed = question.replace(/\s+/g, ' ').trim();
     if (!condensed) {
-        return '会话摘录';
+        return '';
     }
     return condensed.length > 40 ? `${condensed.slice(0, 40)}...` : condensed;
 };
 
-// 构建手动添加的 Markdown 内容
+//  Markdown 
 const buildManualMarkdown = (question, answer) => {
-    const safeAnswer = answer?.trim() || '（无回答内容）';
+    const safeAnswer = answer?.trim() || '（）';
     return `${safeAnswer}`;
 };
 
-// 复制回答内容
+// 
 const handleCopyAnswer = async () => {
     const content = getActualContent();
     if (!content) {
-        MessagePlugin.warning(t('chat.emptyContentWarning') || '当前回答为空，无法复制');
+        MessagePlugin.warning(t('chat.emptyContentWarning') || '，');
         return;
     }
 
     try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(content);
-            MessagePlugin.success(t('chat.copySuccess') || '已复制到剪贴板');
+            MessagePlugin.success(t('chat.copySuccess') || '');
         } else {
             const textArea = document.createElement('textarea');
             textArea.value = content;
@@ -205,19 +205,19 @@ const handleCopyAnswer = async () => {
             textArea.select();
             document.execCommand('copy');
             document.body.removeChild(textArea);
-            MessagePlugin.success(t('chat.copySuccess') || '已复制到剪贴板');
+            MessagePlugin.success(t('chat.copySuccess') || '');
         }
     } catch (err) {
-        console.error('复制失败:', err);
-        MessagePlugin.error(t('chat.copyFailed') || '复制失败，请手动复制');
+        console.error(':', err);
+        MessagePlugin.error(t('chat.copyFailed') || '，');
     }
 };
 
-// 添加到知识库
+// 
 const handleAddToKnowledge = () => {
     const content = getActualContent();
     if (!content) {
-        MessagePlugin.warning(t('chat.emptyContentWarning') || '当前回答为空，无法保存到知识库');
+        MessagePlugin.warning(t('chat.emptyContentWarning') || '，');
         return;
     }
 
@@ -232,10 +232,10 @@ const handleAddToKnowledge = () => {
         status: 'draft',
     });
 
-    MessagePlugin.info(t('chat.editorOpened') || '已打开编辑器，请选择知识库后保存');
+    MessagePlugin.info(t('chat.editorOpened') || '，');
 };
 
-// 处理 markdown-content 中图片的点击事件
+//  markdown-content 
 const handleMarkdownImageClick = (e) => {
     const target = e.target;
     if (target && target.tagName === 'IMG') {
@@ -249,7 +249,7 @@ const handleMarkdownImageClick = (e) => {
 };
 
 onMounted(async () => {
-    // 为 markdown-content 中的图片添加点击事件
+    //  markdown-content 
     nextTick(() => {
         if (parentMd.value) {
             parentMd.value.addEventListener('click', handleMarkdownImageClick, true);
@@ -266,12 +266,12 @@ onBeforeUnmount(() => {
 <style lang="less" scoped>
 @import '../../../components/css/markdown.less';
 
-// 内容包装器 - 与 Agent 模式的 answer 样式一致
+//  -  Agent  answer 
 .content-wrapper {
     background: #ffffff;
     border-radius: 6px;
     padding: 8px 12px;
-    border: 1px solid #07c05f;
+    border: 1px solid #6366f1;
     box-shadow: 0 1px 3px rgba(7, 192, 95, 0.06);
     transition: all 0.2s ease;
 }
@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
     }
 
     :deep(blockquote) {
-        border-left: 2px solid #07c05f;
+        border-left: 2px solid #6366f1;
         padding-left: 10px;
         margin: 6px 0;
         color: #6b7280;
@@ -343,7 +343,7 @@ onBeforeUnmount(() => {
     }
 
     :deep(a) {
-        color: #07c05f;
+        color: #6366f1;
         text-decoration: none;
 
         &:hover {
@@ -441,7 +441,7 @@ onBeforeUnmount(() => {
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #07c05f;
+        background: #6366f1;
         animation: typingBounce 1.4s ease-in-out infinite;
         
         &:nth-child(1) {
@@ -467,7 +467,7 @@ onBeforeUnmount(() => {
     }
 }
 
-// 复制和添加到知识库按钮工具栏
+// 
 .answer-toolbar {
     display: flex;
     justify-content: flex-start;
@@ -527,10 +527,10 @@ onBeforeUnmount(() => {
         &:hover:not(:disabled) {
             background: rgba(7, 192, 95, 0.08);
             border-color: rgba(7, 192, 95, 0.3);
-            color: #07c05f;
+            color: #6366f1;
             
             .t-icon {
-                color: #07c05f;
+                color: #6366f1;
             }
         }
         

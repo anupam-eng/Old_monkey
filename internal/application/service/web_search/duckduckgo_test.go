@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
 )
 
 // testRoundTripper rewrites outgoing requests that target DuckDuckGo hosts
@@ -88,7 +88,7 @@ func TestDuckDuckGoProvider(t *testing.T) {
 	dp.client = newTestClient(ts)
 
 	ctx := context.Background()
-	results, err := dp.Search(ctx, "weknora", 5, false)
+	results, err := dp.Search(ctx, "old-monk", 5, false)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -149,7 +149,7 @@ func TestDuckDuckGoProvider_Fallback(t *testing.T) {
 	dp.client = newTestClient(ts)
 
 	ctx := context.Background()
-	results, err := dp.Search(ctx, "weknora", 3, false)
+	results, err := dp.Search(ctx, "old-monk", 3, false)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -248,7 +248,7 @@ func TestDuckDuckGo_SearchChinese(t *testing.T) {
 	}
 
 	// Test with a Chinese query
-	query := "WeKnora 企业级RAG框架 介绍 文档"
+	query := "OLD-MONK RAG  "
 	maxResults := 3
 
 	results, err := provider.Search(ctx, query, maxResults, false)

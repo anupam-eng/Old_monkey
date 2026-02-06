@@ -1,7 +1,7 @@
 package metric
 
 import (
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 // RecallMetric calculates recall for retrieval evaluation
@@ -18,16 +18,23 @@ func (r *RecallMetric) Compute(metricInput *types.MetricInput) float64 {
 	gts := metricInput.RetrievalGT
 	ids := metricInput.RetrievalIDs
 
-	// Convert ground truth to sets for efficient lookup
-	gtSets := SliceMap(gts, ToSet)
-	// Count total hits across all relevant documents
-	ahit := Fold(gtSets, 0, func(a int, b map[int]struct{}) int { return a + Hit(ids, b) })
-
-	// Handle case with no ground truth
-	if len(gtSets) == 0 {
+	if len(gts) == 0 {
+		return 0.0
+	}
+	if len(ids) == 0 {
 		return 0.0
 	}
 
-	// Recall = total hits / total relevant documents
-	return float64(ahit) / float64(len(gtSets))
+	// Recall is computed as the average per-ground-truth-set recall:
+	// for each ground truth set, recall_i = hits_in_set / |set|,
+	// then return mean(recall_i).
+	gtSets := SliceMap(gts, ToSet)
+	avg := Fold(gtSets, 0.0, func(a float64, b map[int]struct{}) float64 {
+		if len(b) == 0 {
+			return a
+		}
+		return a + float64(Hit(ids, b))/float64(len(b))
+	})
+
+	return avg / float64(len(gtSets))
 }

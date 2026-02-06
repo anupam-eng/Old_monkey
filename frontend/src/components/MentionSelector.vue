@@ -103,11 +103,11 @@ const scrollToItem = (index: number) => {
       const menuRect = menu.getBoundingClientRect();
       const itemRect = activeItem.getBoundingClientRect();
       
-      // 检查是否在上方被遮挡
+      // 
       if (itemRect.top < menuRect.top) {
         menu.scrollTop -= (menuRect.top - itemRect.top);
       }
-      // 检查是否在下方被遮挡
+      // 
       else if (itemRect.bottom > menuRect.bottom) {
         menu.scrollTop += (itemRect.bottom - menuRect.bottom);
       }
@@ -167,7 +167,7 @@ const scrollToItem = (index: number) => {
 
 .mention-item.active {
   background: var(--td-brand-color-light, #e9f8ec);
-  color: var(--td-brand-color, #07c05f);
+  color: var(--td-brand-color, #6366f1);
 }
 
 .icon {
@@ -184,7 +184,7 @@ const scrollToItem = (index: number) => {
 /* Document KB - Greenish */
 .kb-icon {
   background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
+  color: #818cf8;
 }
 
 /* FAQ KB - Blueish */

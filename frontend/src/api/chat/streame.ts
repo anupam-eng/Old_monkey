@@ -5,50 +5,50 @@ import { generateRandomString } from '@/utils/index';
 
 
 interface StreamOptions {
-  // 请求方法 (默认POST)
+  //  (POST)
   method?: 'GET' | 'POST'
-  // 请求头
+  // 
   headers?: Record<string, string>
-  // 请求体自动序列化
+  // 
   body?: Record<string, any>
-  // 流式渲染间隔 (ms)
+  //  (ms)
   chunkInterval?: number
 }
 
 export function useStream() {
-  // 响应式状态
-  const output = ref('')              // 显示内容
-  const isStreaming = ref(false)      // 流状态
-  const isLoading = ref(false)        // 初始加载
-  const error = ref<string | null>(null)// 错误信息
+  // 
+  const output = ref('')              // 
+  const isStreaming = ref(false)      // 
+  const isLoading = ref(false)        // 
+  const error = ref<string | null>(null)// 
   let controller = new AbortController()
 
-  // 流式渲染缓冲
+  // 
   let buffer: string[] = []
   let renderTimer: number | null = null
 
-  // 启动流式请求
-  const startStream = async (params: { session_id: any; query: any; knowledge_base_ids?: string[]; knowledge_ids?: string[]; agent_enabled?: boolean; agent_id?: string; web_search_enabled?: boolean; summary_model_id?: string; mcp_service_ids?: string[]; mentioned_items?: Array<{id: string; name: string; type: string; kb_type?: string}>; method: string; url: string }) => {
-    // 重置状态
+  // 
+  const startStream = async (params: { session_id: any; query: any; knowledge_base_ids?: string[]; knowledge_ids?: string[]; agent_enabled?: boolean; agent_id?: string; web_search_enabled?: boolean; summary_model_id?: string; mcp_service_ids?: string[]; mentioned_items?: Array<{ id: string; name: string; type: string; kb_type?: string }>; method: string; url: string }) => {
+    // 
     output.value = '';
     error.value = null;
     isStreaming.value = true;
     isLoading.value = true;
 
-    // 获取API配置
+    // API
     const apiUrl = import.meta.env.VITE_IS_DOCKER ? "" : "http://localhost:8080";
-    
-    // 获取JWT Token
-    const token = localStorage.getItem('weknora_token');
+
+    // JWT Token
+    const token = localStorage.getItem('old-monk_token');
     if (!token) {
-      error.value = "未找到登录令牌，请重新登录";
+      error.value = "，";
       stopStream();
       return;
     }
 
-    // 获取跨租户访问请求头
-    const selectedTenantId = localStorage.getItem('weknora_selected_tenant_id');
-    const defaultTenantId = localStorage.getItem('weknora_tenant');
+    // 
+    const selectedTenantId = localStorage.getItem('old-monk_selected_tenant_id');
+    const defaultTenantId = localStorage.getItem('old-monk_tenant');
     let tenantIdHeader: string | null = null;
     if (selectedTenantId) {
       try {
@@ -74,10 +74,10 @@ export function useStream() {
         params.method == "POST"
           ? `${apiUrl}${params.url}/${params.session_id}`
           : `${apiUrl}${params.url}/${params.session_id}?message_id=${params.query}`;
-      
+
       // Prepare POST body with required fields for agent-chat
       // knowledge_base_ids array and agent_enabled can update Session's SessionAgentConfig
-      const postBody: any = { 
+      const postBody: any = {
         query: params.query,
         agent_enabled: params.agent_enabled !== undefined ? params.agent_enabled : true
       };
@@ -109,7 +109,7 @@ export function useStream() {
       if (params.mentioned_items !== undefined && params.mentioned_items.length > 0) {
         postBody.mentioned_items = params.mentioned_items;
       }
-      
+
       await fetchEventSource(url, {
         method: params.method,
         headers: {
@@ -131,15 +131,15 @@ export function useStream() {
         },
 
         onmessage: (ev) => {
-          buffer.push(JSON.parse(ev.data)); // 数据存入缓冲
-          // 执行自定义处理
+          buffer.push(JSON.parse(ev.data)); // 
+          // 
           if (chunkHandler) {
             chunkHandler(JSON.parse(ev.data));
           }
         },
 
         onerror: (err) => {
-          throw new Error(`流式连接失败: ${err}`);
+          throw new Error(`Streaming connection failed: ${err}`);
         },
 
         onclose: () => {
@@ -153,30 +153,30 @@ export function useStream() {
   }
 
   let chunkHandler: ((data: any) => void) | null = null
-  // 注册块处理器
+  // 
   const onChunk = (handler: () => void) => {
     chunkHandler = handler
   }
 
 
-  // 停止流
+  // 
   const stopStream = () => {
     controller.abort();
-    controller = new AbortController(); // 重置控制器（如需重新发起）
+    controller = new AbortController(); // （）
     isStreaming.value = false;
     isLoading.value = false;
   }
 
-  // 组件卸载时自动清理
+  // 
   onUnmounted(stopStream)
 
   return {
-    output,          // 显示内容
-    isStreaming,     // 是否在流式传输中
-    isLoading,       // 初始连接状态
+    output,          // 
+    isStreaming,     // 
+    isLoading,       // 
     error,
     onChunk,
-    startStream,     // 启动流
-    stopStream       // 手动停止
+    startStream,     // 
+    stopStream       // 
   }
 }

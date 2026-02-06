@@ -11,8 +11,8 @@ const docTemplate = `{
         "title": "{{.Title}}",
         "termsOfService": "http://swagger.io/terms/",
         "contact": {
-            "name": "WeKnora Github",
-            "url": "https://github.com/Tencent/WeKnora"
+            "name": "OLD-MONKEY Github",
+            "url": "https://github.com/Tencent/OLD-MONKEY"
         },
         "version": "{{.Version}}"
     },
@@ -26,7 +26,7 @@ const docTemplate = `{
                         "Bearer": []
                     }
                 ],
-                "description": "修改当前用户的登录密码",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -34,12 +34,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "认证"
+                    ""
                 ],
-                "summary": "修改密码",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "密码修改请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -58,16 +58,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "修改成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -75,7 +75,7 @@ const docTemplate = `{
         },
         "/auth/login": {
             "post": {
-                "description": "用户登录并获取访问令牌",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -83,17 +83,17 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "认证"
+                    ""
                 ],
-                "summary": "用户登录",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "登录请求参数",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.LoginRequest"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.LoginRequest"
                         }
                     }
                 ],
@@ -101,13 +101,13 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.LoginResponse"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.LoginResponse"
                         }
                     },
                     "401": {
-                        "description": "认证失败",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -120,7 +120,7 @@ const docTemplate = `{
                         "Bearer": []
                     }
                 ],
-                "description": "撤销当前访问令牌并登出",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -128,21 +128,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "认证"
+                    ""
                 ],
-                "summary": "用户登出",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "登出成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -155,7 +155,7 @@ const docTemplate = `{
                         "Bearer": []
                     }
                 ],
-                "description": "获取当前登录用户的详细信息",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -163,21 +163,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "认证"
+                    ""
                 ],
-                "summary": "获取当前用户信息",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "用户信息",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "401": {
-                        "description": "未授权",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -185,7 +185,7 @@ const docTemplate = `{
         },
         "/auth/refresh": {
             "post": {
-                "description": "使用刷新令牌获取新的访问令牌",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -193,12 +193,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "认证"
+                    ""
                 ],
-                "summary": "刷新令牌",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "刷新令牌",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -214,16 +214,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "新令牌",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "401": {
-                        "description": "令牌无效",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -231,7 +231,7 @@ const docTemplate = `{
         },
         "/auth/register": {
             "post": {
-                "description": "注册新用户账号",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -239,17 +239,17 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "认证"
+                    ""
                 ],
-                "summary": "用户注册",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "注册请求参数",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.RegisterRequest"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RegisterRequest"
                         }
                     }
                 ],
@@ -257,19 +257,19 @@ const docTemplate = `{
                     "201": {
                         "description": "Created",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.RegisterResponse"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RegisterResponse"
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "403": {
-                        "description": "注册功能已禁用",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -282,7 +282,7 @@ const docTemplate = `{
                         "Bearer": []
                     }
                 ],
-                "description": "验证访问令牌是否有效",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -290,21 +290,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "认证"
+                    ""
                 ],
-                "summary": "验证令牌",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "令牌有效",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "401": {
-                        "description": "令牌无效",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -320,7 +320,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "仅通过分块ID获取分块详情（不需要knowledge_id）",
+                "description": "ID（knowledge_id）",
                 "consumes": [
                     "application/json"
                 ],
@@ -328,13 +328,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "分块管理"
+                    ""
                 ],
-                "summary": "通过ID获取分块",
+                "summary": "ID",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "分块ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -342,22 +342,22 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "分块详情",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "404": {
-                        "description": "分块不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -373,7 +373,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "删除分块中生成的问题",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -381,19 +381,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "分块管理"
+                    ""
                 ],
-                "summary": "删除生成的问题",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "分块ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "问题ID",
+                        "description": "ID",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -409,22 +409,22 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "404": {
-                        "description": "分块不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -440,7 +440,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取指定知识下的所有分块列表，支持分页",
+                "description": "，",
                 "consumes": [
                     "application/json"
                 ],
@@ -448,13 +448,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "分块管理"
+                    ""
                 ],
-                "summary": "获取知识分块列表",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "knowledge_id",
                         "in": "path",
                         "required": true
@@ -462,30 +462,30 @@ const docTemplate = `{
                     {
                         "type": "integer",
                         "default": 1,
-                        "description": "页码",
+                        "description": "",
                         "name": "page",
                         "in": "query"
                     },
                     {
                         "type": "integer",
                         "default": 10,
-                        "description": "每页数量",
+                        "description": "",
                         "name": "page_size",
                         "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "分块列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -499,7 +499,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "删除指定知识下的所有分块",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -507,13 +507,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "分块管理"
+                    ""
                 ],
-                "summary": "删除知识下所有分块",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "knowledge_id",
                         "in": "path",
                         "required": true
@@ -521,16 +521,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -546,7 +546,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新指定分块的内容和属性",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -554,26 +554,26 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "分块管理"
+                    ""
                 ],
-                "summary": "更新分块",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "knowledge_id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "分块ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "更新请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -584,22 +584,22 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新后的分块",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "404": {
-                        "description": "分块不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -613,7 +613,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "删除指定的分块",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -621,20 +621,20 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "分块管理"
+                    ""
                 ],
-                "summary": "删除分块",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "knowledge_id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "分块ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -642,22 +642,22 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "404": {
-                        "description": "分块不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -673,7 +673,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据任务ID获取评估结果",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -681,13 +681,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "评估"
+                    ""
                 ],
-                "summary": "获取评估结果",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "评估任务ID",
+                        "description": "ID",
                         "name": "task_id",
                         "in": "query",
                         "required": true
@@ -695,16 +695,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "评估结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -718,7 +718,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "对知识库进行评估测试",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -726,12 +726,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "评估"
+                    ""
                 ],
-                "summary": "执行评估",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "评估请求参数",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -742,16 +742,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "评估任务",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -767,7 +767,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取FAQ导入任务的进度",
+                "description": "FAQ",
                 "consumes": [
                     "application/json"
                 ],
@@ -775,13 +775,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "获取FAQ导入进度",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "任务ID",
+                        "description": "ID",
                         "name": "task_id",
                         "in": "path",
                         "required": true
@@ -789,16 +789,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "导入进度",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "任务不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -814,7 +814,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "从文本中提取实体和关系",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -822,12 +822,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "提取文本关系",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "提取请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -838,16 +838,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "提取结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -855,7 +855,7 @@ const docTemplate = `{
         },
         "/initialization/fabri/tag": {
             "get": {
-                "description": "随机生成一组标签",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -863,12 +863,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "生成随机标签",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "生成的标签",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
@@ -887,7 +887,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据标签生成示例文本",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -895,12 +895,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "生成示例文本",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "生成请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -911,16 +911,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "生成的文本",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -936,7 +936,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据知识库ID执行完整配置更新",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -944,19 +944,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "初始化知识库配置",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "kbId",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "初始化请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -967,16 +967,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "初始化成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -992,7 +992,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据知识库ID获取当前配置信息",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -1000,13 +1000,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "获取知识库配置",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "kbId",
                         "in": "path",
                         "required": true
@@ -1014,16 +1014,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "配置信息",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "知识库不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1037,7 +1037,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据知识库ID更新模型和分块配置",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -1045,19 +1045,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "更新知识库配置",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "kbId",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "配置请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -1068,22 +1068,22 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "404": {
-                        "description": "知识库不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1099,7 +1099,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "测试Embedding接口是否可用并返回向量维度",
+                "description": "Embedding",
                 "consumes": [
                     "application/json"
                 ],
@@ -1107,12 +1107,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "测试Embedding模型",
+                "summary": "Embedding",
                 "parameters": [
                     {
-                        "description": "Embedding测试请求",
+                        "description": "Embedding",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -1123,16 +1123,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "测试结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1148,7 +1148,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "检查远程API模型连接是否正常",
+                "description": "API",
                 "consumes": [
                     "application/json"
                 ],
@@ -1156,12 +1156,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "检查远程模型",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "模型检查请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -1172,16 +1172,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "检查结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1197,7 +1197,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "检查Rerank模型连接和功能是否正常",
+                "description": "Rerank",
                 "consumes": [
                     "application/json"
                 ],
@@ -1205,12 +1205,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "检查Rerank模型",
+                "summary": "Rerank",
                 "parameters": [
                     {
-                        "description": "Rerank检查请求",
+                        "description": "Rerank",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -1221,16 +1221,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "检查结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1246,7 +1246,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "上传图片测试多模态处理功能",
+                "description": "",
                 "consumes": [
                     "multipart/form-data"
                 ],
@@ -1254,20 +1254,20 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "测试多模态功能",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "file",
-                        "description": "测试图片",
+                        "description": "",
                         "name": "image",
                         "in": "formData",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "VLM模型名称",
+                        "description": "VLM",
                         "name": "vlm_model",
                         "in": "formData",
                         "required": true
@@ -1287,13 +1287,13 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "VLM接口类型",
+                        "description": "VLM",
                         "name": "vlm_interface_type",
                         "in": "formData"
                     },
                     {
                         "type": "string",
-                        "description": "存储类型(cos/minio)",
+                        "description": "(cos/minio)",
                         "name": "storage_type",
                         "in": "formData",
                         "required": true
@@ -1301,16 +1301,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "测试结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1326,7 +1326,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "列出所有Ollama模型下载任务",
+                "description": "Ollama",
                 "consumes": [
                     "application/json"
                 ],
@@ -1334,12 +1334,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "列出下载任务",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "任务列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
@@ -1358,7 +1358,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取Ollama模型下载任务的进度",
+                "description": "Ollama",
                 "consumes": [
                     "application/json"
                 ],
@@ -1366,13 +1366,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "获取下载进度",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "任务ID",
+                        "description": "ID",
                         "name": "taskId",
                         "in": "path",
                         "required": true
@@ -1380,16 +1380,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "下载进度",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "任务不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1405,7 +1405,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "列出已安装的Ollama模型",
+                "description": "Ollama",
                 "consumes": [
                     "application/json"
                 ],
@@ -1413,21 +1413,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "列出Ollama模型",
+                "summary": "Ollama",
                 "responses": {
                     "200": {
-                        "description": "模型列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "500": {
-                        "description": "服务器错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1443,7 +1443,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "检查指定的Ollama模型是否已安装",
+                "description": "Ollama",
                 "consumes": [
                     "application/json"
                 ],
@@ -1451,12 +1451,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "检查Ollama模型状态",
+                "summary": "Ollama",
                 "parameters": [
                     {
-                        "description": "模型名称列表",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -1475,16 +1475,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "模型状态",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1500,7 +1500,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "异步下载指定的Ollama模型",
+                "description": "Ollama",
                 "consumes": [
                     "application/json"
                 ],
@@ -1508,12 +1508,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "下载Ollama模型",
+                "summary": "Ollama",
                 "parameters": [
                     {
-                        "description": "模型名称",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -1529,16 +1529,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "下载任务信息",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1546,7 +1546,7 @@ const docTemplate = `{
         },
         "/initialization/ollama/status": {
             "get": {
-                "description": "检查Ollama服务是否可用",
+                "description": "Ollama",
                 "consumes": [
                     "application/json"
                 ],
@@ -1554,12 +1554,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "初始化"
+                    ""
                 ],
-                "summary": "检查Ollama服务状态",
+                "summary": "Ollama",
                 "responses": {
                     "200": {
-                        "description": "Ollama状态",
+                        "description": "Ollama",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
@@ -1578,7 +1578,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取当前租户的所有知识库",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -1586,21 +1586,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识库"
+                    ""
                 ],
-                "summary": "获取知识库列表",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "知识库列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "500": {
-                        "description": "服务器错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1614,7 +1614,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "创建新的知识库",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -1622,32 +1622,32 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识库"
+                    ""
                 ],
-                "summary": "创建知识库",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "知识库信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.KnowledgeBase"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.KnowledgeBase"
                         }
                     }
                 ],
                 "responses": {
                     "201": {
-                        "description": "创建的知识库",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1663,7 +1663,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "将一个知识库的内容复制到另一个知识库（异步任务）",
+                "description": "（）",
                 "consumes": [
                     "application/json"
                 ],
@@ -1671,12 +1671,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识库"
+                    ""
                 ],
-                "summary": "复制知识库",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "复制请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -1687,16 +1687,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "任务ID",
+                        "description": "ID",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1712,7 +1712,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取知识库复制任务的进度",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -1720,13 +1720,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识库"
+                    ""
                 ],
-                "summary": "获取知识库复制进度",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "任务ID",
+                        "description": "ID",
                         "name": "task_id",
                         "in": "path",
                         "required": true
@@ -1734,16 +1734,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "进度信息",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "任务不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1759,7 +1759,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据ID获取知识库详情",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -1767,13 +1767,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识库"
+                    ""
                 ],
-                "summary": "获取知识库详情",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -1781,22 +1781,22 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "知识库详情",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "404": {
-                        "description": "知识库不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1810,7 +1810,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新知识库的名称、描述和配置",
+                "description": "、",
                 "consumes": [
                     "application/json"
                 ],
@@ -1818,19 +1818,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识库"
+                    ""
                 ],
-                "summary": "更新知识库",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "更新请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -1841,16 +1841,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新后的知识库",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1864,7 +1864,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "删除指定的知识库及其所有内容",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -1872,13 +1872,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识库"
+                    ""
                 ],
-                "summary": "删除知识库",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -1886,16 +1886,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1911,7 +1911,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取知识库下的FAQ条目列表，支持分页和筛选",
+                "description": "FAQ，",
                 "consumes": [
                     "application/json"
                 ],
@@ -1919,66 +1919,66 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "获取FAQ条目列表",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "integer",
-                        "description": "页码",
+                        "description": "",
                         "name": "page",
                         "in": "query"
                     },
                     {
                         "type": "integer",
-                        "description": "每页数量",
+                        "description": "",
                         "name": "page_size",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "标签ID筛选",
+                        "description": "ID",
                         "name": "tag_id",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "关键词搜索",
+                        "description": "",
                         "name": "keyword",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "搜索字段: standard_question(标准问题), similar_questions(相似问法), answers(答案), 默认搜索全部",
+                        "description": ": standard_question(), similar_questions(), answers(), ",
                         "name": "search_field",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "排序方式: asc(按更新时间正序), 默认按更新时间倒序",
+                        "description": ": asc(), ",
                         "name": "sort_order",
                         "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "FAQ列表",
+                        "description": "FAQ",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -1992,7 +1992,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "异步批量更新或插入FAQ条目",
+                "description": "FAQ",
                 "consumes": [
                     "application/json"
                 ],
@@ -2000,39 +2000,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "批量更新/插入FAQ条目",
+                "summary": "/FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "批量操作请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQBatchUpsertPayload"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQBatchUpsertPayload"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "任务ID",
+                        "description": "ID",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2046,7 +2046,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "批量删除指定的FAQ条目",
+                "description": "FAQ",
                 "consumes": [
                     "application/json"
                 ],
@@ -2054,19 +2054,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "批量删除FAQ条目",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "要删除的FAQ ID列表",
+                        "description": "FAQ ID",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -2085,16 +2085,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2110,7 +2110,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "将所有FAQ条目导出为CSV文件",
+                "description": "FAQCSV",
                 "consumes": [
                     "application/json"
                 ],
@@ -2118,13 +2118,13 @@ const docTemplate = `{
                     "text/csv"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "导出FAQ条目",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -2132,15 +2132,15 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "CSV文件",
+                        "description": "CSV",
                         "schema": {
                             "type": "file"
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2156,7 +2156,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "批量更新FAQ条目的多个字段（is_enabled, is_recommended, tag_id）",
+                "description": "FAQ（is_enabled, is_recommended, tag_id）",
                 "consumes": [
                     "application/json"
                 ],
@@ -2164,39 +2164,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "批量更新FAQ字段",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "字段更新请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsBatchUpdate"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsBatchUpdate"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2212,7 +2212,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "批量更新FAQ条目的标签",
+                "description": "FAQ",
                 "consumes": [
                     "application/json"
                 ],
@@ -2220,19 +2220,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "批量更新FAQ标签",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "标签更新请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -2243,16 +2243,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2268,7 +2268,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据ID获取单个FAQ条目的详情",
+                "description": "IDFAQ",
                 "consumes": [
                     "application/json"
                 ],
@@ -2276,20 +2276,20 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "获取FAQ条目详情",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "FAQ条目ID",
+                        "description": "FAQID",
                         "name": "entry_id",
                         "in": "path",
                         "required": true
@@ -2297,22 +2297,22 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "FAQ条目详情",
+                        "description": "FAQ",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "404": {
-                        "description": "条目不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2326,7 +2326,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新指定的FAQ条目",
+                "description": "FAQ",
                 "consumes": [
                     "application/json"
                 ],
@@ -2334,46 +2334,46 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "更新FAQ条目",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "FAQ条目ID",
+                        "description": "FAQID",
                         "name": "entry_id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "FAQ条目",
+                        "description": "FAQ",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryPayload"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryPayload"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2389,7 +2389,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "同步创建单个FAQ条目",
+                "description": "FAQ",
                 "consumes": [
                     "application/json"
                 ],
@@ -2397,39 +2397,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "创建单个FAQ条目",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "FAQ条目",
+                        "description": "FAQ",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryPayload"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryPayload"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "创建的FAQ条目",
+                        "description": "FAQ",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2445,7 +2445,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "使用混合搜索在FAQ中搜索",
+                "description": "FAQ",
                 "consumes": [
                     "application/json"
                 ],
@@ -2453,39 +2453,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "FAQ管理"
+                    "FAQ"
                 ],
-                "summary": "搜索FAQ",
+                "summary": "FAQ",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "搜索请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQSearchRequest"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQSearchRequest"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "搜索结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2501,7 +2501,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "在知识库中执行向量和关键词混合搜索",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -2509,39 +2509,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识库"
+                    ""
                 ],
-                "summary": "混合搜索",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "搜索参数",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.SearchParams"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SearchParams"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "搜索结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2557,7 +2557,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取知识库下的知识列表，支持分页和筛选",
+                "description": "，",
                 "consumes": [
                     "application/json"
                 ],
@@ -2565,60 +2565,60 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "获取知识列表",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "integer",
-                        "description": "页码",
+                        "description": "",
                         "name": "page",
                         "in": "query"
                     },
                     {
                         "type": "integer",
-                        "description": "每页数量",
+                        "description": "",
                         "name": "page_size",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "标签ID筛选",
+                        "description": "ID",
                         "name": "tag_id",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "关键词搜索",
+                        "description": "",
                         "name": "keyword",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "文件类型筛选",
+                        "description": "",
                         "name": "file_type",
                         "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "知识列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2634,7 +2634,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "上传文件并创建知识条目",
+                "description": "",
                 "consumes": [
                     "multipart/form-data"
                 ],
@@ -2642,59 +2642,59 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "从文件创建知识",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "file",
-                        "description": "上传的文件",
+                        "description": "",
                         "name": "file",
                         "in": "formData",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "自定义文件名",
+                        "description": "",
                         "name": "fileName",
                         "in": "formData"
                     },
                     {
                         "type": "string",
-                        "description": "元数据JSON",
+                        "description": "JSON",
                         "name": "metadata",
                         "in": "formData"
                     },
                     {
                         "type": "boolean",
-                        "description": "启用多模态处理",
+                        "description": "",
                         "name": "enable_multimodel",
                         "in": "formData"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "创建的知识",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "409": {
-                        "description": "文件重复",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
@@ -2713,7 +2713,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "手工录入Markdown格式的知识内容",
+                "description": "Markdown",
                 "consumes": [
                     "application/json"
                 ],
@@ -2721,39 +2721,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "手工创建知识",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "手工知识内容",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ManualKnowledgePayload"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ManualKnowledgePayload"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "创建的知识",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2769,7 +2769,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "从指定URL抓取内容并创建知识条目",
+                "description": "URL",
                 "consumes": [
                     "application/json"
                 ],
@@ -2777,19 +2777,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "从URL创建知识",
+                "summary": "URL",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "URL请求",
+                        "description": "URL",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -2811,20 +2811,20 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "201": {
-                        "description": "创建的知识",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "409": {
-                        "description": "URL重复",
+                        "description": "URL",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
@@ -2843,7 +2843,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取知识库下的所有标签及统计信息",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -2851,48 +2851,48 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "标签管理"
+                    ""
                 ],
-                "summary": "获取标签列表",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "integer",
-                        "description": "页码",
+                        "description": "",
                         "name": "page",
                         "in": "query"
                     },
                     {
                         "type": "integer",
-                        "description": "每页数量",
+                        "description": "",
                         "name": "page_size",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "关键词搜索",
+                        "description": "",
                         "name": "keyword",
                         "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "标签列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2906,7 +2906,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "在知识库下创建新标签",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -2914,19 +2914,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "标签管理"
+                    ""
                 ],
-                "summary": "创建标签",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "标签信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -2948,16 +2948,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "创建的标签",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -2973,7 +2973,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新标签信息",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -2981,26 +2981,26 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "标签管理"
+                    ""
                 ],
-                "summary": "更新标签",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "标签ID",
+                        "description": "ID",
                         "name": "tag_id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "标签更新信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -3011,16 +3011,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新后的标签",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3034,7 +3034,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "删除标签，可使用force=true强制删除被引用的标签，content_only=true仅删除标签下的内容而保留标签本身",
+                "description": "，force=true，content_only=true",
                 "consumes": [
                     "application/json"
                 ],
@@ -3042,49 +3042,49 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "标签管理"
+                    ""
                 ],
-                "summary": "删除标签",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识库ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "标签ID",
+                        "description": "ID",
                         "name": "tag_id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "boolean",
-                        "description": "强制删除",
+                        "description": "",
                         "name": "force",
                         "in": "query"
                     },
                     {
                         "type": "boolean",
-                        "description": "仅删除内容，保留标签",
+                        "description": "，",
                         "name": "content_only",
                         "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3100,7 +3100,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据ID列表批量获取知识条目",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -3108,9 +3108,9 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "批量获取知识",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "array",
@@ -3118,7 +3118,7 @@ const docTemplate = `{
                             "type": "string"
                         },
                         "collectionFormat": "csv",
-                        "description": "知识ID列表",
+                        "description": "ID",
                         "name": "ids",
                         "in": "query",
                         "required": true
@@ -3126,16 +3126,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "知识列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3151,7 +3151,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新知识分块的图像信息",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -3159,26 +3159,26 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "更新图像信息",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "分块ID",
+                        "description": "ID",
                         "name": "chunk_id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "图像信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -3194,16 +3194,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3219,7 +3219,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新手工录入的Markdown知识内容",
+                "description": "Markdown",
                 "consumes": [
                     "application/json"
                 ],
@@ -3227,39 +3227,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "更新手工知识",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "手工知识内容",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ManualKnowledgePayload"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ManualKnowledgePayload"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新后的知识",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3317,7 +3317,7 @@ const docTemplate = `{
                     "400": {
                         "description": "Invalid request",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3333,7 +3333,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "批量更新知识条目的标签",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -3341,12 +3341,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "批量更新知识标签",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "标签更新请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -3357,16 +3357,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3382,7 +3382,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据ID获取知识条目详情",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -3390,13 +3390,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "获取知识详情",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -3404,22 +3404,22 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "知识详情",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "404": {
-                        "description": "知识不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3433,7 +3433,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新知识条目信息",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -3441,39 +3441,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "更新知识",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "知识信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.Knowledge"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Knowledge"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3487,7 +3487,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据ID删除知识条目",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -3495,13 +3495,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "删除知识",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -3509,16 +3509,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3534,7 +3534,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "下载知识条目关联的原始文件",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -3542,13 +3542,13 @@ const docTemplate = `{
                     "application/octet-stream"
                 ],
                 "tags": [
-                    "知识管理"
+                    ""
                 ],
-                "summary": "下载知识文件",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "知识ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -3556,15 +3556,15 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "文件内容",
+                        "description": "",
                         "schema": {
                             "type": "file"
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3580,7 +3580,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取当前租户的所有MCP服务",
+                "description": "MCP",
                 "consumes": [
                     "application/json"
                 ],
@@ -3588,21 +3588,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "MCP服务"
+                    "MCP"
                 ],
-                "summary": "获取MCP服务列表",
+                "summary": "MCP",
                 "responses": {
                     "200": {
-                        "description": "MCP服务列表",
+                        "description": "MCP",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3616,7 +3616,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "创建新的MCP服务配置",
+                "description": "MCP",
                 "consumes": [
                     "application/json"
                 ],
@@ -3624,32 +3624,32 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "MCP服务"
+                    "MCP"
                 ],
-                "summary": "创建MCP服务",
+                "summary": "MCP",
                 "parameters": [
                     {
-                        "description": "MCP服务配置",
+                        "description": "MCP",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.MCPService"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPService"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "创建的MCP服务",
+                        "description": "MCP",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3665,7 +3665,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据ID获取MCP服务详情",
+                "description": "IDMCP",
                 "consumes": [
                     "application/json"
                 ],
@@ -3673,13 +3673,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "MCP服务"
+                    "MCP"
                 ],
-                "summary": "获取MCP服务详情",
+                "summary": "MCP",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "MCP服务ID",
+                        "description": "MCPID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -3687,16 +3687,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "MCP服务详情",
+                        "description": "MCP",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "服务不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3710,7 +3710,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新MCP服务配置",
+                "description": "MCP",
                 "consumes": [
                     "application/json"
                 ],
@@ -3718,19 +3718,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "MCP服务"
+                    "MCP"
                 ],
-                "summary": "更新MCP服务",
+                "summary": "MCP",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "MCP服务ID",
+                        "description": "MCPID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "更新字段",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -3741,16 +3741,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新后的MCP服务",
+                        "description": "MCP",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3764,7 +3764,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "删除指定的MCP服务",
+                "description": "MCP",
                 "consumes": [
                     "application/json"
                 ],
@@ -3772,13 +3772,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "MCP服务"
+                    "MCP"
                 ],
-                "summary": "删除MCP服务",
+                "summary": "MCP",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "MCP服务ID",
+                        "description": "MCPID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -3786,16 +3786,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "500": {
-                        "description": "服务器错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3811,7 +3811,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取MCP服务提供的资源列表",
+                "description": "MCP",
                 "consumes": [
                     "application/json"
                 ],
@@ -3819,13 +3819,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "MCP服务"
+                    "MCP"
                 ],
-                "summary": "获取MCP服务资源列表",
+                "summary": "MCP",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "MCP服务ID",
+                        "description": "MCPID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -3833,16 +3833,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "资源列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "500": {
-                        "description": "服务器错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3858,7 +3858,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "测试MCP服务是否可以正常连接",
+                "description": "MCP",
                 "consumes": [
                     "application/json"
                 ],
@@ -3866,13 +3866,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "MCP服务"
+                    "MCP"
                 ],
-                "summary": "测试MCP服务连接",
+                "summary": "MCP",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "MCP服务ID",
+                        "description": "MCPID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -3880,16 +3880,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "测试结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3905,7 +3905,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取MCP服务提供的工具列表",
+                "description": "MCP",
                 "consumes": [
                     "application/json"
                 ],
@@ -3913,13 +3913,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "MCP服务"
+                    "MCP"
                 ],
-                "summary": "获取MCP服务工具列表",
+                "summary": "MCP",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "MCP服务ID",
+                        "description": "MCPID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -3927,16 +3927,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "工具列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "500": {
-                        "description": "服务器错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -3952,7 +3952,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "加载会话的消息历史，支持分页和时间筛选",
+                "description": "，",
                 "consumes": [
                     "application/json"
                 ],
@@ -3960,13 +3960,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "消息"
+                    ""
                 ],
-                "summary": "加载消息历史",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "session_id",
                         "in": "path",
                         "required": true
@@ -3974,29 +3974,29 @@ const docTemplate = `{
                     {
                         "type": "integer",
                         "default": 20,
-                        "description": "返回数量",
+                        "description": "",
                         "name": "limit",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "在此时间之前的消息（RFC3339Nano格式）",
+                        "description": "（RFC3339Nano）",
                         "name": "before_time",
                         "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "消息列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4012,7 +4012,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "从会话中删除指定消息",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4020,20 +4020,20 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "消息"
+                    ""
                 ],
-                "summary": "删除消息",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "session_id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "消息ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -4041,16 +4041,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "500": {
-                        "description": "服务器错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4066,7 +4066,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取当前租户的所有模型",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4074,21 +4074,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "模型管理"
+                    ""
                 ],
-                "summary": "获取模型列表",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "模型列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4102,7 +4102,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "创建新的模型配置",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4110,12 +4110,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "模型管理"
+                    ""
                 ],
-                "summary": "创建模型",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "模型信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -4126,16 +4126,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "201": {
-                        "description": "创建的模型",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4151,7 +4151,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据ID获取模型详情",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -4159,13 +4159,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "模型管理"
+                    ""
                 ],
-                "summary": "获取模型详情",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "模型ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -4173,16 +4173,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "模型详情",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "模型不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4196,7 +4196,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新模型配置信息",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4204,19 +4204,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "模型管理"
+                    ""
                 ],
-                "summary": "更新模型",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "模型ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "更新信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -4227,16 +4227,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新后的模型",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "模型不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4250,7 +4250,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "删除指定的模型",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4258,13 +4258,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "模型管理"
+                    ""
                 ],
-                "summary": "删除模型",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "模型ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -4272,16 +4272,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "模型不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4297,7 +4297,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取当前租户的会话列表，支持分页",
+                "description": "，",
                 "consumes": [
                     "application/json"
                 ],
@@ -4305,35 +4305,35 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "会话"
+                    ""
                 ],
-                "summary": "获取会话列表",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "页码",
+                        "description": "",
                         "name": "page",
                         "in": "query"
                     },
                     {
                         "type": "integer",
-                        "description": "每页数量",
+                        "description": "",
                         "name": "page_size",
                         "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "会话列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4347,7 +4347,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "创建新的对话会话",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4355,12 +4355,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "会话"
+                    ""
                 ],
-                "summary": "创建会话",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "会话创建请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -4371,16 +4371,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "201": {
-                        "description": "创建的会话",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4396,7 +4396,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "在知识库中搜索（不使用LLM总结）",
+                "description": "（LLM）",
                 "consumes": [
                     "application/json"
                 ],
@@ -4404,12 +4404,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "问答"
+                    ""
                 ],
-                "summary": "知识搜索",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "搜索请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -4420,16 +4420,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "搜索结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4445,7 +4445,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据ID获取会话详情",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -4453,13 +4453,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "会话"
+                    ""
                 ],
-                "summary": "获取会话详情",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -4467,16 +4467,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "会话详情",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "会话不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4490,7 +4490,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新会话属性",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4498,39 +4498,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "会话"
+                    ""
                 ],
-                "summary": "更新会话",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "会话信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.Session"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Session"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新后的会话",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "会话不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4544,7 +4544,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "删除指定的会话",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4552,13 +4552,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "会话"
+                    ""
                 ],
-                "summary": "删除会话",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -4566,16 +4566,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "会话不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4591,7 +4591,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "基于Agent的智能问答，支持多轮对话和SSE流式响应",
+                "description": "Agent，SSE",
                 "consumes": [
                     "application/json"
                 ],
@@ -4599,19 +4599,19 @@ const docTemplate = `{
                     "text/event-stream"
                 ],
                 "tags": [
-                    "问答"
+                    ""
                 ],
-                "summary": "Agent问答",
+                "summary": "Agent",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "session_id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "问答请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -4622,16 +4622,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "问答结果（SSE流）",
+                        "description": "（SSE）",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4647,7 +4647,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "继续获取正在进行的流式响应",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4655,20 +4655,20 @@ const docTemplate = `{
                     "text/event-stream"
                 ],
                 "tags": [
-                    "问答"
+                    ""
                 ],
-                "summary": "继续流式响应",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "session_id",
                         "in": "path",
                         "required": true
                     },
                     {
                         "type": "string",
-                        "description": "消息ID",
+                        "description": "ID",
                         "name": "message_id",
                         "in": "query",
                         "required": true
@@ -4676,16 +4676,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "流式响应",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "会话或消息不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4701,7 +4701,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "基于知识库的问答（使用LLM总结），支持SSE流式响应",
+                "description": "（LLM），SSE",
                 "consumes": [
                     "application/json"
                 ],
@@ -4709,19 +4709,19 @@ const docTemplate = `{
                     "text/event-stream"
                 ],
                 "tags": [
-                    "问答"
+                    ""
                 ],
-                "summary": "知识问答",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "session_id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "问答请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -4732,16 +4732,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "问答结果（SSE流）",
+                        "description": "（SSE）",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4757,7 +4757,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "停止当前正在进行的生成任务",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4765,19 +4765,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "问答"
+                    ""
                 ],
-                "summary": "停止生成",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "session_id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "停止请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -4788,16 +4788,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "停止成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "404": {
-                        "description": "会话或消息不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4813,7 +4813,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据消息内容自动生成会话标题",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4821,19 +4821,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "会话"
+                    ""
                 ],
-                "summary": "生成会话标题",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "会话ID",
+                        "description": "ID",
                         "name": "session_id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "生成请求",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -4844,16 +4844,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "生成的标题",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4861,7 +4861,7 @@ const docTemplate = `{
         },
         "/system/info": {
             "get": {
-                "description": "获取系统版本、构建信息和引擎配置",
+                "description": "、",
                 "consumes": [
                     "application/json"
                 ],
@@ -4869,12 +4869,12 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "系统"
+                    ""
                 ],
-                "summary": "获取系统信息",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "系统信息",
+                        "description": "",
                         "schema": {
                             "$ref": "#/definitions/internal_handler.GetSystemInfoResponse"
                         }
@@ -4889,7 +4889,7 @@ const docTemplate = `{
                         "Bearer": []
                     }
                 ],
-                "description": "获取当前用户可访问的租户列表",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4897,21 +4897,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "获取租户列表",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "租户列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "500": {
-                        "description": "服务器错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4922,7 +4922,7 @@ const docTemplate = `{
                         "Bearer": []
                     }
                 ],
-                "description": "创建新的租户",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -4930,32 +4930,32 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "创建租户",
+                "summary": "",
                 "parameters": [
                     {
-                        "description": "租户信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant"
                         }
                     }
                 ],
                 "responses": {
                     "201": {
-                        "description": "创建的租户",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -4968,7 +4968,7 @@ const docTemplate = `{
                         "Bearer": []
                     }
                 ],
-                "description": "获取系统中所有租户（需要跨租户访问权限）",
+                "description": "（）",
                 "consumes": [
                     "application/json"
                 ],
@@ -4976,21 +4976,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "获取所有租户列表",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "所有租户列表",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "403": {
-                        "description": "权限不足",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5006,7 +5006,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取租户的全局Agent配置（默认应用于所有会话）",
+                "description": "Agent（）",
                 "consumes": [
                     "application/json"
                 ],
@@ -5014,21 +5014,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "获取租户Agent配置",
+                "summary": "Agent",
                 "responses": {
                     "200": {
-                        "description": "Agent配置",
+                        "description": "Agent",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5044,7 +5044,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取租户的全局对话配置（默认应用于普通模式会话）",
+                "description": "（）",
                 "consumes": [
                     "application/json"
                 ],
@@ -5052,21 +5052,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "获取租户对话配置",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "对话配置",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5082,7 +5082,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取租户的网络搜索配置",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -5090,21 +5090,21 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "获取租户网络搜索配置",
+                "summary": "",
                 "responses": {
                     "200": {
-                        "description": "网络搜索配置",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5120,7 +5120,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "获取租户级别的KV配置（支持agent-config、web-search-config、conversation-config）",
+                "description": "KV（agent-config、web-search-config、conversation-config）",
                 "consumes": [
                     "application/json"
                 ],
@@ -5128,13 +5128,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "获取租户KV配置",
+                "summary": "KV",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "配置键名",
+                        "description": "",
                         "name": "key",
                         "in": "path",
                         "required": true
@@ -5142,16 +5142,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "配置值",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "不支持的键",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5165,7 +5165,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "更新租户级别的KV配置（支持agent-config、web-search-config、conversation-config）",
+                "description": "KV（agent-config、web-search-config、conversation-config）",
                 "consumes": [
                     "application/json"
                 ],
@@ -5173,19 +5173,19 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "更新租户KV配置",
+                "summary": "KV",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "配置键名",
+                        "description": "",
                         "name": "key",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "配置值",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
@@ -5196,16 +5196,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "不支持的键",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5221,7 +5221,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "分页搜索租户（需要跨租户访问权限）",
+                "description": "（）",
                 "consumes": [
                     "application/json"
                 ],
@@ -5229,49 +5229,49 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "搜索租户",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "string",
-                        "description": "搜索关键词",
+                        "description": "",
                         "name": "keyword",
                         "in": "query"
                     },
                     {
                         "type": "integer",
-                        "description": "租户ID筛选",
+                        "description": "ID",
                         "name": "tenant_id",
                         "in": "query"
                     },
                     {
                         "type": "integer",
                         "default": 1,
-                        "description": "页码",
+                        "description": "",
                         "name": "page",
                         "in": "query"
                     },
                     {
                         "type": "integer",
                         "default": 20,
-                        "description": "每页数量",
+                        "description": "",
                         "name": "page_size",
                         "in": "query"
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "搜索结果",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "403": {
-                        "description": "权限不足",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5287,7 +5287,7 @@ const docTemplate = `{
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "根据ID获取租户详情",
+                "description": "ID",
                 "consumes": [
                     "application/json"
                 ],
@@ -5295,13 +5295,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "获取租户详情",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "租户ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -5309,22 +5309,22 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "租户详情",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     },
                     "404": {
-                        "description": "租户不存在",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5335,7 +5335,7 @@ const docTemplate = `{
                         "Bearer": []
                     }
                 ],
-                "description": "更新租户信息",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -5343,39 +5343,39 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "更新租户",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "租户ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
                     },
                     {
-                        "description": "租户信息",
+                        "description": "",
                         "name": "request",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant"
                         }
                     }
                 ],
                 "responses": {
                     "200": {
-                        "description": "更新后的租户",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5386,7 +5386,7 @@ const docTemplate = `{
                         "Bearer": []
                     }
                 ],
-                "description": "删除指定的租户",
+                "description": "",
                 "consumes": [
                     "application/json"
                 ],
@@ -5394,13 +5394,13 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "租户管理"
+                    ""
                 ],
-                "summary": "删除租户",
+                "summary": "",
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "租户ID",
+                        "description": "ID",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -5408,16 +5408,16 @@ const docTemplate = `{
                 ],
                 "responses": {
                     "200": {
-                        "description": "删除成功",
+                        "description": "",
                         "schema": {
                             "type": "object",
                             "additionalProperties": true
                         }
                     },
                     "400": {
-                        "description": "请求参数错误",
+                        "description": "",
                         "schema": {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError"
                         }
                     }
                 }
@@ -5457,11 +5457,11 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "github_com_Tencent_WeKnora_internal_errors.AppError": {
+        "github_com_Tencent_OLD-MONKEY_internal_errors.AppError": {
             "type": "object",
             "properties": {
                 "code": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_errors.ErrorCode"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.ErrorCode"
                 },
                 "details": {},
                 "message": {
@@ -5469,7 +5469,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_errors.ErrorCode": {
+        "github_com_Tencent_OLD-MONKEY_internal_errors.ErrorCode": {
             "type": "integer",
             "enum": [
                 1000,
@@ -5516,7 +5516,7 @@ const docTemplate = `{
                 "ErrAgentInvalidTemperature"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.AgentConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.AgentConfig": {
             "type": "object",
             "properties": {
                 "allowed_tools": {
@@ -5574,7 +5574,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.AgentStep": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.AgentStep": {
             "type": "object",
             "properties": {
                 "iteration": {
@@ -5593,12 +5593,12 @@ const docTemplate = `{
                     "description": "Tools called in this step (Act phase)",
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ToolCall"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ToolCall"
                     }
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.AnswerStrategy": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.AnswerStrategy": {
             "type": "string",
             "enum": [
                 "all",
@@ -5609,7 +5609,7 @@ const docTemplate = `{
                 "AnswerStrategyRandom"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.ChunkingConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ChunkingConfig": {
             "type": "object",
             "properties": {
                 "chunk_overlap": {
@@ -5633,7 +5633,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.ContextCompressionStrategy": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ContextCompressionStrategy": {
             "type": "string",
             "enum": [
                 "sliding_window",
@@ -5644,14 +5644,14 @@ const docTemplate = `{
                 "ContextCompressionSmart"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.ContextConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ContextConfig": {
             "type": "object",
             "properties": {
                 "compression_strategy": {
                     "description": "Compression strategy: \"sliding_window\" or \"smart\"",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ContextCompressionStrategy"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ContextCompressionStrategy"
                         }
                     ]
                 },
@@ -5669,7 +5669,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.ConversationConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ConversationConfig": {
             "type": "object",
             "properties": {
                 "context_template": {
@@ -5745,7 +5745,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.EmbeddingParameters": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.EmbeddingParameters": {
             "type": "object",
             "properties": {
                 "dimension": {
@@ -5756,7 +5756,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.ExtractConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ExtractConfig": {
             "type": "object",
             "properties": {
                 "enabled": {
@@ -5765,13 +5765,13 @@ const docTemplate = `{
                 "nodes": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.GraphNode"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.GraphNode"
                     }
                 },
                 "relations": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.GraphRelation"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.GraphRelation"
                     }
                 },
                 "tags": {
@@ -5785,7 +5785,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.FAQBatchUpsertPayload": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.FAQBatchUpsertPayload": {
             "type": "object",
             "required": [
                 "entries"
@@ -5794,7 +5794,7 @@ const docTemplate = `{
                 "entries": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryPayload"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryPayload"
                     }
                 },
                 "knowledge_id": {
@@ -5809,37 +5809,37 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.FAQConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.FAQConfig": {
             "type": "object",
             "properties": {
                 "index_mode": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQIndexMode"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQIndexMode"
                 },
                 "question_index_mode": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQQuestionIndexMode"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQQuestionIndexMode"
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsBatchUpdate": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsBatchUpdate": {
             "type": "object",
             "properties": {
                 "by_id": {
-                    "description": "ByID 按条目ID更新，key为条目ID",
+                    "description": "ByID ID，keyID",
                     "type": "object",
                     "additionalProperties": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsUpdate"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsUpdate"
                     }
                 },
                 "by_tag": {
-                    "description": "ByTag 按Tag批量更新，key为TagID（空字符串表示未分类）",
+                    "description": "ByTag Tag，keyTagID（）",
                     "type": "object",
                     "additionalProperties": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsUpdate"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsUpdate"
                     }
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsUpdate": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsUpdate": {
             "type": "object",
             "properties": {
                 "is_enabled": {
@@ -5853,7 +5853,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.FAQEntryPayload": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryPayload": {
             "type": "object",
             "required": [
                 "answers",
@@ -5861,7 +5861,7 @@ const docTemplate = `{
             ],
             "properties": {
                 "answer_strategy": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.AnswerStrategy"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.AnswerStrategy"
                 },
                 "answers": {
                     "type": "array",
@@ -5898,7 +5898,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.FAQIndexMode": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.FAQIndexMode": {
             "type": "string",
             "enum": [
                 "question_only",
@@ -5909,7 +5909,7 @@ const docTemplate = `{
                 "FAQIndexModeQuestionAnswer"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.FAQQuestionIndexMode": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.FAQQuestionIndexMode": {
             "type": "string",
             "enum": [
                 "combined",
@@ -5920,7 +5920,7 @@ const docTemplate = `{
                 "FAQQuestionIndexModeSeparate"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.FAQSearchRequest": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.FAQSearchRequest": {
             "type": "object",
             "required": [
                 "query_text"
@@ -5937,7 +5937,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.FallbackStrategy": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.FallbackStrategy": {
             "type": "string",
             "enum": [
                 "fixed",
@@ -5956,7 +5956,7 @@ const docTemplate = `{
                 "FallbackStrategyModel"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.GraphNode": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.GraphNode": {
             "type": "object",
             "properties": {
                 "attributes": {
@@ -5976,7 +5976,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.GraphRelation": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.GraphRelation": {
             "type": "object",
             "properties": {
                 "node1": {
@@ -5990,7 +5990,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.ImageProcessingConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ImageProcessingConfig": {
             "type": "object",
             "properties": {
                 "model_id": {
@@ -5999,7 +5999,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.Knowledge": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.Knowledge": {
             "type": "object",
             "properties": {
                 "created_at": {
@@ -6111,7 +6111,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.KnowledgeBase": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.KnowledgeBase": {
             "type": "object",
             "properties": {
                 "chunk_count": {
@@ -6122,7 +6122,7 @@ const docTemplate = `{
                     "description": "Chunking configuration",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ChunkingConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ChunkingConfig"
                         }
                     ]
                 },
@@ -6130,7 +6130,7 @@ const docTemplate = `{
                     "description": "Storage config",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.StorageConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.StorageConfig"
                         }
                     ]
                 },
@@ -6158,7 +6158,7 @@ const docTemplate = `{
                     "description": "Extract config",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ExtractConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ExtractConfig"
                         }
                     ]
                 },
@@ -6166,7 +6166,7 @@ const docTemplate = `{
                     "description": "FAQConfig stores FAQ specific configuration such as indexing strategy",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQConfig"
                         }
                     ]
                 },
@@ -6178,7 +6178,7 @@ const docTemplate = `{
                     "description": "Image processing configuration",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ImageProcessingConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ImageProcessingConfig"
                         }
                     ]
                 },
@@ -6206,7 +6206,7 @@ const docTemplate = `{
                     "description": "QuestionGenerationConfig stores question generation configuration for document knowledge bases",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.QuestionGenerationConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.QuestionGenerationConfig"
                         }
                     ]
                 },
@@ -6230,20 +6230,20 @@ const docTemplate = `{
                     "description": "VLM config",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.VLMConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.VLMConfig"
                         }
                     ]
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.KnowledgeBaseConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.KnowledgeBaseConfig": {
             "type": "object",
             "properties": {
                 "chunking_config": {
                     "description": "Chunking configuration",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ChunkingConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ChunkingConfig"
                         }
                     ]
                 },
@@ -6251,7 +6251,7 @@ const docTemplate = `{
                     "description": "FAQ configuration (only for FAQ type knowledge bases)",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FAQConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQConfig"
                         }
                     ]
                 },
@@ -6259,13 +6259,13 @@ const docTemplate = `{
                     "description": "Image processing configuration",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ImageProcessingConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ImageProcessingConfig"
                         }
                     ]
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.LoginRequest": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.LoginRequest": {
             "type": "object",
             "required": [
                 "email",
@@ -6281,7 +6281,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.LoginResponse": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.LoginResponse": {
             "type": "object",
             "properties": {
                 "message": {
@@ -6294,17 +6294,17 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "tenant": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant"
                 },
                 "token": {
                     "type": "string"
                 },
                 "user": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.User"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.User"
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.MCPAdvancedConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.MCPAdvancedConfig": {
             "type": "object",
             "properties": {
                 "retry_count": {
@@ -6321,7 +6321,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.MCPAuthConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.MCPAuthConfig": {
             "type": "object",
             "properties": {
                 "api_key": {
@@ -6338,26 +6338,26 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.MCPEnvVars": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.MCPEnvVars": {
             "type": "object",
             "additionalProperties": {
                 "type": "string"
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.MCPHeaders": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.MCPHeaders": {
             "type": "object",
             "additionalProperties": {
                 "type": "string"
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.MCPService": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.MCPService": {
             "type": "object",
             "properties": {
                 "advanced_config": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.MCPAdvancedConfig"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPAdvancedConfig"
                 },
                 "auth_config": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.MCPAuthConfig"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPAuthConfig"
                 },
                 "created_at": {
                     "type": "string"
@@ -6375,12 +6375,12 @@ const docTemplate = `{
                     "description": "Environment variables for stdio",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.MCPEnvVars"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPEnvVars"
                         }
                     ]
                 },
                 "headers": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.MCPHeaders"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPHeaders"
                 },
                 "id": {
                     "type": "string"
@@ -6392,7 +6392,7 @@ const docTemplate = `{
                     "description": "Required for stdio transport",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.MCPStdioConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPStdioConfig"
                         }
                     ]
                 },
@@ -6400,7 +6400,7 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "transport_type": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.MCPTransportType"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPTransportType"
                 },
                 "updated_at": {
                     "type": "string"
@@ -6411,7 +6411,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.MCPStdioConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.MCPStdioConfig": {
             "type": "object",
             "properties": {
                 "args": {
@@ -6427,7 +6427,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.MCPTransportType": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.MCPTransportType": {
             "type": "string",
             "enum": [
                 "sse",
@@ -6450,7 +6450,7 @@ const docTemplate = `{
                 "MCPTransportStdio"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.ManualKnowledgePayload": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ManualKnowledgePayload": {
             "type": "object",
             "properties": {
                 "content": {
@@ -6464,7 +6464,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.MatchType": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.MatchType": {
             "type": "integer",
             "enum": [
                 0,
@@ -6478,21 +6478,21 @@ const docTemplate = `{
                 8
             ],
             "x-enum-comments": {
-                "MatchTypeDirectLoad": "直接加载匹配类型",
-                "MatchTypeParentChunk": "父Chunk匹配类型",
-                "MatchTypeRelationChunk": "关系Chunk匹配类型",
-                "MatchTypeWebSearch": "网络搜索匹配类型"
+                "MatchTypeDirectLoad": "",
+                "MatchTypeParentChunk": "Chunk",
+                "MatchTypeRelationChunk": "Chunk",
+                "MatchTypeWebSearch": ""
             },
             "x-enum-descriptions": [
                 "",
                 "",
                 "",
                 "",
-                "父Chunk匹配类型",
-                "关系Chunk匹配类型",
+                "Chunk",
+                "Chunk",
                 "",
-                "网络搜索匹配类型",
-                "直接加载匹配类型"
+                "",
+                ""
             ],
             "x-enum-varnames": [
                 "MatchTypeEmbedding",
@@ -6506,7 +6506,7 @@ const docTemplate = `{
                 "MatchTypeDirectLoad"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.MentionedItem": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.MentionedItem": {
             "type": "object",
             "properties": {
                 "id": {
@@ -6525,14 +6525,14 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.Message": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.Message": {
             "type": "object",
             "properties": {
                 "agent_steps": {
                     "description": "Agent execution steps (only for assistant messages generated by agent)\nThis contains the detailed reasoning process and tool calls made by the agent\nStored for user history display, but NOT included in LLM context to avoid redundancy",
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.AgentStep"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.AgentStep"
                     }
                 },
                 "content": {
@@ -6563,14 +6563,14 @@ const docTemplate = `{
                     "description": "References to knowledge chunks used in the response",
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.SearchResult"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SearchResult"
                     }
                 },
                 "mentioned_items": {
                     "description": "Mentioned knowledge bases and files (for user messages)\nStores the @mentioned items when user sends a message",
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.MentionedItem"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MentionedItem"
                     }
                 },
                 "request_id": {
@@ -6591,7 +6591,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.ModelParameters": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ModelParameters": {
             "type": "object",
             "properties": {
                 "api_key": {
@@ -6601,7 +6601,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "embedding_parameters": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.EmbeddingParameters"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.EmbeddingParameters"
                 },
                 "interface_type": {
                     "type": "string"
@@ -6612,7 +6612,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.ModelSource": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ModelSource": {
             "type": "string",
             "enum": [
                 "local",
@@ -6635,7 +6635,7 @@ const docTemplate = `{
                 "ModelSourceAliyun"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.ModelType": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ModelType": {
             "type": "string",
             "enum": [
                 "Embedding",
@@ -6662,7 +6662,7 @@ const docTemplate = `{
                 "ModelTypeVLLM"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.QuestionGenerationConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.QuestionGenerationConfig": {
             "type": "object",
             "properties": {
                 "enabled": {
@@ -6674,7 +6674,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.RegisterRequest": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.RegisterRequest": {
             "type": "object",
             "required": [
                 "email",
@@ -6696,7 +6696,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.RegisterResponse": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.RegisterResponse": {
             "type": "object",
             "properties": {
                 "message": {
@@ -6706,21 +6706,21 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "tenant": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant"
                 },
                 "user": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.User"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.User"
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.RetrieverEngineParams": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngineParams": {
             "type": "object",
             "properties": {
                 "retriever_engine_type": {
                     "description": "Retriever engine type",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.RetrieverEngineType"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngineType"
                         }
                     ]
                 },
@@ -6728,13 +6728,13 @@ const docTemplate = `{
                     "description": "Retriever type",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.RetrieverType"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RetrieverType"
                         }
                     ]
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.RetrieverEngineType": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngineType": {
             "type": "string",
             "enum": [
                 "postgres",
@@ -6751,18 +6751,18 @@ const docTemplate = `{
                 "QdrantRetrieverEngineType"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.RetrieverEngines": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngines": {
             "type": "object",
             "properties": {
                 "engines": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.RetrieverEngineParams"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngineParams"
                     }
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.RetrieverType": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.RetrieverType": {
             "type": "string",
             "enum": [
                 "keywords",
@@ -6785,7 +6785,7 @@ const docTemplate = `{
                 "WebSearchRetrieverType"
             ]
         },
-        "github_com_Tencent_WeKnora_internal_types.SearchParams": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.SearchParams": {
             "type": "object",
             "properties": {
                 "disable_keywords_match": {
@@ -6814,7 +6814,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.SearchResult": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.SearchResult": {
             "type": "object",
             "properties": {
                 "chunk_index": {
@@ -6829,7 +6829,7 @@ const docTemplate = `{
                     }
                 },
                 "chunk_type": {
-                    "description": "Chunk 类型",
+                    "description": "Chunk ",
                     "type": "string"
                 },
                 "content": {
@@ -6845,7 +6845,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "image_info": {
-                    "description": "图片信息 (JSON 格式)",
+                    "description": " (JSON )",
                     "type": "string"
                 },
                 "knowledge_filename": {
@@ -6868,7 +6868,7 @@ const docTemplate = `{
                     "description": "Match type",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.MatchType"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MatchType"
                         }
                     ]
                 },
@@ -6880,7 +6880,7 @@ const docTemplate = `{
                     }
                 },
                 "parent_chunk_id": {
-                    "description": "父 Chunk ID",
+                    "description": " Chunk ID",
                     "type": "string"
                 },
                 "score": {
@@ -6904,22 +6904,22 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.Session": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.Session": {
             "type": "object",
             "properties": {
                 "agent_config": {
-                    "description": "Agent 配置（会话级别，仅存储enabled和knowledge_bases）",
+                    "description": "Agent （，enabledknowledge_bases）",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.SessionAgentConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SessionAgentConfig"
                         }
                     ]
                 },
                 "context_config": {
-                    "description": "上下文管理配置（可选）",
+                    "description": "（）",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ContextConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ContextConfig"
                         }
                     ]
                 },
@@ -6934,22 +6934,22 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "embedding_top_k": {
-                    "description": "向量召回TopK",
+                    "description": "TopK",
                     "type": "integer"
                 },
                 "enable_rewrite": {
-                    "description": "多轮改写开关",
+                    "description": "",
                     "type": "boolean"
                 },
                 "fallback_response": {
-                    "description": "固定回复内容",
+                    "description": "",
                     "type": "string"
                 },
                 "fallback_strategy": {
-                    "description": "兜底策略",
+                    "description": "",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FallbackStrategy"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FallbackStrategy"
                         }
                     ]
                 },
@@ -6958,7 +6958,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "keyword_threshold": {
-                    "description": "关键词召回阈值",
+                    "description": "",
                     "type": "number"
                 },
                 "knowledge_base_id": {
@@ -6966,30 +6966,30 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "max_rounds": {
-                    "description": "多轮保持轮数",
+                    "description": "",
                     "type": "integer"
                 },
                 "rerank_model_id": {
-                    "description": "排序模型ID",
+                    "description": "ID",
                     "type": "string"
                 },
                 "rerank_threshold": {
-                    "description": "排序阈值",
+                    "description": "",
                     "type": "number"
                 },
                 "rerank_top_k": {
-                    "description": "排序TopK",
+                    "description": "TopK",
                     "type": "integer"
                 },
                 "summary_model_id": {
-                    "description": "总结模型ID",
+                    "description": "ID",
                     "type": "string"
                 },
                 "summary_parameters": {
-                    "description": "总结模型参数",
+                    "description": "",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.SummaryConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SummaryConfig"
                         }
                     ]
                 },
@@ -7005,12 +7005,12 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "vector_threshold": {
-                    "description": "向量召回阈值",
+                    "description": "",
                     "type": "number"
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.SessionAgentConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.SessionAgentConfig": {
             "type": "object",
             "properties": {
                 "agent_mode_enabled": {
@@ -7037,7 +7037,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.StorageConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.StorageConfig": {
             "type": "object",
             "properties": {
                 "app_id": {
@@ -7070,7 +7070,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.SummaryConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.SummaryConfig": {
             "type": "object",
             "properties": {
                 "context_template": {
@@ -7123,14 +7123,14 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.Tenant": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.Tenant": {
             "type": "object",
             "properties": {
                 "agent_config": {
                     "description": "Global Agent configuration for this tenant (default for all sessions)",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.AgentConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.AgentConfig"
                         }
                     ]
                 },
@@ -7146,7 +7146,7 @@ const docTemplate = `{
                     "description": "Global Context configuration for this tenant (default for all sessions)",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ContextConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ContextConfig"
                         }
                     ]
                 },
@@ -7154,7 +7154,7 @@ const docTemplate = `{
                     "description": "Global Conversation configuration for this tenant (default for normal mode sessions)",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ConversationConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ConversationConfig"
                         }
                     ]
                 },
@@ -7186,7 +7186,7 @@ const docTemplate = `{
                     "description": "Retriever engines",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.RetrieverEngines"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngines"
                         }
                     ]
                 },
@@ -7210,13 +7210,13 @@ const docTemplate = `{
                     "description": "Global WebSearch configuration for this tenant",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.WebSearchConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.WebSearchConfig"
                         }
                     ]
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.ToolCall": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ToolCall": {
             "type": "object",
             "properties": {
                 "args": {
@@ -7244,13 +7244,13 @@ const docTemplate = `{
                     "description": "Execution result (contains Output)",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ToolResult"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ToolResult"
                         }
                     ]
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.ToolResult": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.ToolResult": {
             "type": "object",
             "properties": {
                 "data": {
@@ -7272,7 +7272,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.User": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.User": {
             "type": "object",
             "properties": {
                 "avatar": {
@@ -7311,7 +7311,7 @@ const docTemplate = `{
                     "description": "Association relationship, not stored in the database",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant"
                         }
                     ]
                 },
@@ -7329,7 +7329,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.VLMConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.VLMConfig": {
             "type": "object",
             "properties": {
                 "api_key": {
@@ -7351,55 +7351,55 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "model_name": {
-                    "description": "兼容老版本\nModel Name",
+                    "description": "\nModel Name",
                     "type": "string"
                 }
             }
         },
-        "github_com_Tencent_WeKnora_internal_types.WebSearchConfig": {
+        "github_com_Tencent_OLD-MONKEY_internal_types.WebSearchConfig": {
             "type": "object",
             "properties": {
                 "api_key": {
-                    "description": "API密钥（如果需要）",
+                    "description": "API（）",
                     "type": "string"
                 },
                 "blacklist": {
-                    "description": "黑名单规则列表",
+                    "description": "",
                     "type": "array",
                     "items": {
                         "type": "string"
                     }
                 },
                 "compression_method": {
-                    "description": "压缩方法：none, summary, extract, rag",
+                    "description": "：none, summary, extract, rag",
                     "type": "string"
                 },
                 "document_fragments": {
-                    "description": "文档片段数量（用于RAG压缩）",
+                    "description": "（RAG）",
                     "type": "integer"
                 },
                 "embedding_dimension": {
-                    "description": "嵌入维度（用于RAG压缩）",
+                    "description": "（RAG）",
                     "type": "integer"
                 },
                 "embedding_model_id": {
-                    "description": "RAG压缩相关配置",
+                    "description": "RAG",
                     "type": "string"
                 },
                 "include_date": {
-                    "description": "是否包含日期",
+                    "description": "",
                     "type": "boolean"
                 },
                 "max_results": {
-                    "description": "最大搜索结果数",
+                    "description": "",
                     "type": "integer"
                 },
                 "provider": {
-                    "description": "搜索引擎提供商ID",
+                    "description": "ID",
                     "type": "string"
                 },
                 "rerank_model_id": {
-                    "description": "重排模型ID（用于RAG压缩）",
+                    "description": "ID（RAG）",
                     "type": "string"
                 }
             }
@@ -7446,13 +7446,13 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "parameters": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ModelParameters"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelParameters"
                 },
                 "source": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ModelSource"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelSource"
                 },
                 "type": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ModelType"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelType"
                 }
             }
         },
@@ -7528,7 +7528,7 @@ const docTemplate = `{
             ],
             "properties": {
                 "documentSplitting": {
-                    "description": "文档分块配置",
+                    "description": "",
                     "type": "object",
                     "properties": {
                         "chunkOverlap": {
@@ -7552,7 +7552,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "multimodal": {
-                    "description": "多模态配置",
+                    "description": "",
                     "type": "object",
                     "properties": {
                         "cos": {
@@ -7602,7 +7602,7 @@ const docTemplate = `{
                     }
                 },
                 "nodeExtract": {
-                    "description": "知识图谱配置",
+                    "description": "",
                     "type": "object",
                     "properties": {
                         "enabled": {
@@ -7611,13 +7611,13 @@ const docTemplate = `{
                         "nodes": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.GraphNode"
+                                "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.GraphNode"
                             }
                         },
                         "relations": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.GraphRelation"
+                                "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.GraphRelation"
                             }
                         },
                         "tags": {
@@ -7632,7 +7632,7 @@ const docTemplate = `{
                     }
                 },
                 "questionGeneration": {
-                    "description": "问题生成配置",
+                    "description": "",
                     "type": "object",
                     "properties": {
                         "enabled": {
@@ -7644,7 +7644,7 @@ const docTemplate = `{
                     }
                 },
                 "vlm_config": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.VLMConfig"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.VLMConfig"
                 }
             }
         },
@@ -7741,7 +7741,7 @@ const docTemplate = `{
             ],
             "properties": {
                 "config": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.KnowledgeBaseConfig"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.KnowledgeBaseConfig"
                 },
                 "description": {
                     "type": "string"
@@ -7761,13 +7761,13 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "parameters": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ModelParameters"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelParameters"
                 },
                 "source": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ModelSource"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelSource"
                 },
                 "type": {
-                    "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.ModelType"
+                    "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelType"
                 }
             }
         },
@@ -7823,7 +7823,7 @@ const docTemplate = `{
                     "description": "Agent configuration (optional, session-level config only: enabled and knowledge_bases)",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.SessionAgentConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SessionAgentConfig"
                         }
                     ]
                 },
@@ -7851,7 +7851,7 @@ const docTemplate = `{
                     "description": "Messages to use as context for title generation",
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.Message"
+                        "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Message"
                     }
                 }
             }
@@ -7924,7 +7924,7 @@ const docTemplate = `{
                     "description": "Strategy to use when no relevant knowledge is found",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.FallbackStrategy"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FallbackStrategy"
                         }
                     ]
                 },
@@ -7960,7 +7960,7 @@ const docTemplate = `{
                     "description": "Parameters for the summary model",
                     "allOf": [
                         {
-                            "$ref": "#/definitions/github_com_Tencent_WeKnora_internal_types.SummaryConfig"
+                            "$ref": "#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SummaryConfig"
                         }
                     ]
                 },
@@ -7984,13 +7984,13 @@ const docTemplate = `{
     },
     "securityDefinitions": {
         "ApiKeyAuth": {
-            "description": "租户身份认证：输入 sk- 开头的 API Key",
+            "description": "： sk-  API Key",
             "type": "apiKey",
             "name": "X-API-Key",
             "in": "header"
         },
         "Bearer": {
-            "description": "用户登录认证：输入 Bearer {token} 格式的 JWT 令牌",
+            "description": "： Bearer {token}  JWT ",
             "type": "apiKey",
             "name": "Authorization",
             "in": "header"
@@ -8004,8 +8004,8 @@ var SwaggerInfo = &swag.Spec{
 	Host:             "",
 	BasePath:         "/api/v1",
 	Schemes:          []string{},
-	Title:            "WeKnora API",
-	Description:      "WeKnora 知识库管理系统 API 文档",
+	Title:            "OLD-MONKEY API",
+	Description:      "OLD-MONKEY  API ",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

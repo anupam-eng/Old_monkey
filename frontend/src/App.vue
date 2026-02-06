@@ -1,5 +1,17 @@
 <script setup lang="ts">
 import ManualKnowledgeEditor from '@/components/manual-knowledge-editor.vue'
+import { onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { locale } = useI18n()
+
+// Force English locale on first visit
+onMounted(() => {
+  if (!localStorage.getItem('locale')) {
+    locale.value = 'en-US'
+    localStorage.setItem('locale', 'en-US')
+  }
+})
 </script>
 <template>
   <div id="app">

@@ -1,25 +1,25 @@
-# 租户管理 API
+#  API
 
-[返回目录](./README.md)
+[](./README.md)
 
-| 方法   | 路径           | 描述                  |
+|    |            |                   |
 | ------ | -------------- | --------------------- |
-| POST   | `/tenants`     | 创建新租户            |
-| GET    | `/tenants/:id` | 获取指定租户信息      |
-| PUT    | `/tenants/:id` | 更新租户信息          |
-| DELETE | `/tenants/:id` | 删除租户              |
-| GET    | `/tenants`     | 获取租户列表          |
+| POST   | `/tenants`     |             |
+| GET    | `/tenants/:id` |       |
+| PUT    | `/tenants/:id` |           |
+| DELETE | `/tenants/:id` |               |
+| GET    | `/tenants`     |           |
 
-## POST `/tenants` - 创建新租户
+## POST `/tenants` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/tenants' \
 --header 'Content-Type: application/json' \
 --data '{
-    "name": "weknora",
-    "description": "weknora tenants",
+    "name": "old-monkey",
+    "description": "old-monkey tenants",
     "business": "wechat",
     "retriever_engines": {
         "engines": [
@@ -36,14 +36,14 @@ curl --location 'http://localhost:8080/api/v1/tenants' \
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
     "data": {
         "id": 10000,
-        "name": "weknora",
-        "description": "weknora tenants",
+        "name": "old-monkey",
+        "description": "old-monkey tenants",
         "api_key": "sk-aaLRAgvCRJcmtiL2vLMeB1FB5UV0Q-qB7DlTE1pJ9KA93XZG",
         "status": "active",
         "retriever_engines": {
@@ -69,9 +69,9 @@ curl --location 'http://localhost:8080/api/v1/tenants' \
 }
 ```
 
-## GET `/tenants/:id` - 获取指定租户信息
+## GET `/tenants/:id` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/tenants/10000' \
@@ -79,14 +79,14 @@ curl --location 'http://localhost:8080/api/v1/tenants/10000' \
 --header 'X-API-Key: sk-aaLRAgvCRJcmtiL2vLMeB1FB5UV0Q-qB7DlTE1pJ9KA93XZG'
 ```
 
-**响应**:
+****:
 
 ```json
 {
     "data": {
         "id": 10000,
-        "name": "weknora",
-        "description": "weknora tenants",
+        "name": "old-monkey",
+        "description": "old-monkey tenants",
         "api_key": "sk-aaLRAgvCRJcmtiL2vLMeB1FB5UV0Q-qB7DlTE1pJ9KA93XZG",
         "status": "active",
         "retriever_engines": {
@@ -112,19 +112,19 @@ curl --location 'http://localhost:8080/api/v1/tenants/10000' \
 }
 ```
 
-## PUT `/tenants/:id` - 更新租户信息
+## PUT `/tenants/:id` - 
 
-注意 API Key 会变更
+ API Key 
 
-**请求**:
+****:
 
 ```curl
 curl --location --request PUT 'http://localhost:8080/api/v1/tenants/10000' \
 --header 'Content-Type: application/json' \
 --header 'X-API-Key: sk-KREi84yPtahKxMtIMOW-Cxx2dxb9xROpUuDSpi3vbiC1QVDe' \
 --data '{
-    "name": "weknora new",
-    "description": "weknora tenants new",
+    "name": "old-monkey new",
+    "description": "old-monkey tenants new",
     "status": "active",
     "retriever_engines": {
         "engines": [
@@ -143,14 +143,14 @@ curl --location --request PUT 'http://localhost:8080/api/v1/tenants/10000' \
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
     "data": {
         "id": 10000,
-        "name": "weknora new",
-        "description": "weknora tenants new",
+        "name": "old-monkey new",
+        "description": "old-monkey tenants new",
         "api_key": "sk-IKtd9JGV4-aPGQ6RiL8YJu9Vzb3-ae4lgFkjFJZmhvUn2mLu",
         "status": "active",
         "retriever_engines": {
@@ -176,9 +176,9 @@ curl --location --request PUT 'http://localhost:8080/api/v1/tenants/10000' \
 }
 ```
 
-## DELETE `/tenants/:id` - 删除租户
+## DELETE `/tenants/:id` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location --request DELETE 'http://localhost:8080/api/v1/tenants/10000' \
@@ -186,7 +186,7 @@ curl --location --request DELETE 'http://localhost:8080/api/v1/tenants/10000' \
 --header 'X-API-Key: sk-IKtd9JGV4-aPGQ6RiL8YJu9Vzb3-ae4lgFkjFJZmhvUn2mLu'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -195,9 +195,9 @@ curl --location --request DELETE 'http://localhost:8080/api/v1/tenants/10000' \
 }
 ```
 
-## GET `/tenants` - 获取租户列表
+## GET `/tenants` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/tenants' \
@@ -205,7 +205,7 @@ curl --location 'http://localhost:8080/api/v1/tenants' \
 --header 'X-API-Key: sk-An7_t_izCKFIJ4iht9Xjcjnj_MC48ILvwezEDki9ScfIa7KA'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -213,8 +213,8 @@ curl --location 'http://localhost:8080/api/v1/tenants' \
         "items": [
             {
                 "id": 10002,
-                "name": "weknora",
-                "description": "weknora tenants",
+                "name": "old-monkey",
+                "description": "old-monkey tenants",
                 "api_key": "sk-An7_t_izCKFIJ4iht9Xjcjnj_MC48ILvwezEDki9ScfIa7KA",
                 "status": "active",
                 "retriever_engines": {

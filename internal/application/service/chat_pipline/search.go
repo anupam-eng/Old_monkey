@@ -8,11 +8,11 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/searchutil"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/searchutil"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 )
 
 // PluginSearch implements search functionality for chat pipeline
@@ -586,7 +586,7 @@ func (p *PluginSearch) expandQueries(ctx context.Context, chatManage *types.Chat
 		}
 	}
 
-	// 4. Remove question words (什么/如何/怎么/为什么/哪个 etc.)
+	// 4. Remove question words (//// etc.)
 	cleaned := removeQuestionWords(query)
 	if cleaned != query {
 		addIfNew(cleaned)
@@ -605,7 +605,7 @@ func (p *PluginSearch) expandQueries(ctx context.Context, chatManage *types.Chat
 
 // Common Chinese and English stopwords
 var stopwords = map[string]struct{}{
-	"的": {}, "是": {}, "在": {}, "了": {}, "和": {}, "与": {}, "或": {},
+	"": {}, "": {}, "": {}, "": {}, "": {}, "": {}, "": {},
 	"a": {}, "an": {}, "the": {}, "is": {}, "are": {}, "was": {}, "were": {},
 	"be": {}, "been": {}, "being": {}, "have": {}, "has": {}, "had": {},
 	"do": {}, "does": {}, "did": {}, "will": {}, "would": {}, "could": {},
@@ -617,7 +617,7 @@ var stopwords = map[string]struct{}{
 }
 
 // Question words in Chinese
-var questionWords = regexp.MustCompile(`^(什么是|什么|如何|怎么|怎样|为什么|为何|哪个|哪些|谁|何时|何地|请问|请告诉我|帮我|我想知道|我想了解)`)
+var questionWords = regexp.MustCompile(`^(||||||||||||||||)`)
 
 func extractKeywords(text string) []string {
 	words := tokenize(text)

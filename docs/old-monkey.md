@@ -1,8 +1,8 @@
-# WeKnora Architecture Overview
+# OLD-MONKEY Architecture Overview
 
 ## Introduction
 
-WeKnora is a production-ready enterprise RAG (Retrieval-Augmented Generation) framework for intelligent document understanding and retrieval. The system uses a modular design, separating document understanding, vector storage, and inference components.
+OLD-MONKEY is a production-ready enterprise RAG (Retrieval-Augmented Generation) framework for intelligent document understanding and retrieval. The system uses a modular design, separating document understanding, vector storage, and inference components.
 
 ![Architecture](./images/arc.png)
 
@@ -10,7 +10,7 @@ WeKnora is a production-ready enterprise RAG (Retrieval-Augmented Generation) fr
 
 ## Pipeline
 
-WeKnora processes documents through multiple stages: **Ingest → Knowledge Extraction → Indexing → Retrieval → Generation**
+OLD-MONKEY processes documents through multiple stages: **Ingest → Knowledge Extraction → Indexing → Retrieval → Generation**
 
 The pipeline supports multiple retrieval methods:
 

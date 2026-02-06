@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
 )
 
 // Middleware is a function that wraps an EventHandler
@@ -41,7 +41,7 @@ func WithTiming() Middleware {
 
 			logger.Debugf(ctx, "Event %s took %v", event.Type, duration)
 
-			// 将耗时添加到事件元数据中
+			// 
 			if event.Metadata == nil {
 				event.Metadata = make(map[string]interface{})
 			}

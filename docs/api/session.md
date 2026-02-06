@@ -1,20 +1,20 @@
-# 会话管理 API
+#  API
 
-[返回目录](./README.md)
+[](./README.md)
 
-| 方法   | 路径                                    | 描述                  |
+|    |                                     |                   |
 | ------ | --------------------------------------- | --------------------- |
-| POST   | `/sessions`                             | 创建会话              |
-| GET    | `/sessions/:id`                         | 获取会话详情          |
-| GET    | `/sessions`                             | 获取租户的会话列表    |
-| PUT    | `/sessions/:id`                         | 更新会话              |
-| DELETE | `/sessions/:id`                         | 删除会话              |
-| POST   | `/sessions/:session_id/generate_title`  | 生成会话标题          |
-| GET    | `/sessions/continue-stream/:session_id` | 继续未完成的会话      |
+| POST   | `/sessions`                             |               |
+| GET    | `/sessions/:id`                         |           |
+| GET    | `/sessions`                             |     |
+| PUT    | `/sessions/:id`                         |               |
+| DELETE | `/sessions/:id`                         |               |
+| POST   | `/sessions/:session_id/generate_title`  |           |
+| GET    | `/sessions/continue-stream/:session_id` |       |
 
-## POST `/sessions` - 创建会话
+## POST `/sessions` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/sessions' \
@@ -26,11 +26,11 @@ curl --location 'http://localhost:8080/api/v1/sessions' \
         "max_rounds": 5,
         "enable_rewrite": true,
         "fallback_strategy": "FIXED_RESPONSE",
-        "fallback_response": "对不起，我无法回答这个问题",
+        "fallback_response": "，",
         "embedding_top_k": 10,
         "keyword_threshold": 0.5,
         "vector_threshold": 0.7,
-        "rerank_model_id": "排序模型ID",
+        "rerank_model_id": "ID",
         "rerank_top_k": 3,
         "rerank_threshold": 0.7,
         "summary_model_id": "8aea788c-bb30-4898-809e-e40c14ffb48c",
@@ -41,8 +41,8 @@ curl --location 'http://localhost:8080/api/v1/sessions' \
             "top_p": 0,
             "frequency_penalty": 0,
             "presence_penalty": 0,
-            "prompt": "这是用户和助手之间的对话。xxx",
-            "context_template": "你是一个专业的智能信息检索助手xxx",
+            "prompt": "。xxx",
+            "context_template": "xxx",
             "no_match_prefix": "<think>\n</think>\nNO_MATCH",
             "temperature": 0.3,
             "seed": 0,
@@ -53,7 +53,7 @@ curl --location 'http://localhost:8080/api/v1/sessions' \
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -66,11 +66,11 @@ curl --location 'http://localhost:8080/api/v1/sessions' \
         "max_rounds": 5,
         "enable_rewrite": true,
         "fallback_strategy": "FIXED_RESPONSE",
-        "fallback_response": "对不起，我无法回答这个问题",
+        "fallback_response": "，",
         "embedding_top_k": 10,
         "keyword_threshold": 0.5,
         "vector_threshold": 0.7,
-        "rerank_model_id": "排序模型ID",
+        "rerank_model_id": "ID",
         "rerank_top_k": 3,
         "rerank_threshold": 0.7,
         "summary_model_id": "8aea788c-bb30-4898-809e-e40c14ffb48c",
@@ -81,8 +81,8 @@ curl --location 'http://localhost:8080/api/v1/sessions' \
             "top_p": 0,
             "frequency_penalty": 0,
             "presence_penalty": 0,
-            "prompt": "这是用户和助手之间的对话。xxx",
-            "context_template": "你是一个专业的智能信息检索助手xxx",
+            "prompt": "。xxx",
+            "context_template": "xxx",
             "no_match_prefix": "<think>\n</think>\nNO_MATCH",
             "temperature": 0.3,
             "seed": 0,
@@ -98,9 +98,9 @@ curl --location 'http://localhost:8080/api/v1/sessions' \
 }
 ```
 
-## GET `/sessions/:id` - 获取会话详情
+## GET `/sessions/:id` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/sessions/ceb9babb-1e30-41d7-817d-fd584954304b' \
@@ -108,20 +108,20 @@ curl --location 'http://localhost:8080/api/v1/sessions/ceb9babb-1e30-41d7-817d-f
 --header 'Content-Type: application/json'
 ```
 
-**响应**:
+****:
 
 ```json
 {
     "data": {
         "id": "ceb9babb-1e30-41d7-817d-fd584954304b",
-        "title": "模型优化策略",
+        "title": "",
         "description": "",
         "tenant_id": 1,
         "knowledge_base_id": "kb-00000001",
         "max_rounds": 5,
         "enable_rewrite": true,
         "fallback_strategy": "fixed",
-        "fallback_response": "抱歉，我无法回答这个问题。",
+        "fallback_response": "，。",
         "embedding_top_k": 10,
         "keyword_threshold": 0.3,
         "vector_threshold": 0.5,
@@ -136,8 +136,8 @@ curl --location 'http://localhost:8080/api/v1/sessions/ceb9babb-1e30-41d7-817d-f
             "top_p": 0,
             "frequency_penalty": 0,
             "presence_penalty": 0,
-            "prompt": "这是用户和助手之间的对话",
-            "context_template": "你是一个专业的智能信息检索助手",
+            "prompt": "",
+            "context_template": "",
             "no_match_prefix": "<think>\n</think>\nNO_MATCH",
             "temperature": 0.3,
             "seed": 0,
@@ -153,9 +153,9 @@ curl --location 'http://localhost:8080/api/v1/sessions/ceb9babb-1e30-41d7-817d-f
 }
 ```
 
-## GET `/sessions?page=&page_size=` - 获取租户的会话列表
+## GET `/sessions?page=&page_size=` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/sessions?page=1&page_size=1' \
@@ -163,7 +163,7 @@ curl --location 'http://localhost:8080/api/v1/sessions?page=1&page_size=1' \
 --header 'Content-Type: application/json'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -177,11 +177,11 @@ curl --location 'http://localhost:8080/api/v1/sessions?page=1&page_size=1' \
             "max_rounds": 5,
             "enable_rewrite": true,
             "fallback_strategy": "FIXED_RESPONSE",
-            "fallback_response": "对不起，我无法回答这个问题",
+            "fallback_response": "，",
             "embedding_top_k": 10,
             "keyword_threshold": 0.5,
             "vector_threshold": 0.7,
-            "rerank_model_id": "排序模型ID",
+            "rerank_model_id": "ID",
             "rerank_top_k": 3,
             "rerank_threshold": 0.7,
             "summary_model_id": "8aea788c-bb30-4898-809e-e40c14ffb48c",
@@ -192,8 +192,8 @@ curl --location 'http://localhost:8080/api/v1/sessions?page=1&page_size=1' \
                 "top_p": 0,
                 "frequency_penalty": 0,
                 "presence_penalty": 0,
-                "prompt": "这是用户和助手之间的对话。xxx",
-                "context_template": "你是一个专业的智能信息检索助手xxx",
+                "prompt": "。xxx",
+                "context_template": "xxx",
                 "no_match_prefix": "<think>\n</think>\nNO_MATCH",
                 "temperature": 0.3,
                 "seed": 0,
@@ -211,26 +211,26 @@ curl --location 'http://localhost:8080/api/v1/sessions?page=1&page_size=1' \
 }
 ```
 
-## PUT `/sessions/:id` - 更新会话
+## PUT `/sessions/:id` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location --request PUT 'http://localhost:8080/api/v1/sessions/411d6b70-9a85-4d03-bb74-aab0fd8bd12f' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ' \
 --header 'Content-Type: application/json' \
 --data '{
-    "title": "weknora",
-    "description": "weknora description",
+    "title": "old-monkey",
+    "description": "old-monkey description",
     "knowledge_base_id": "kb-00000001",
     "max_rounds": 5,
     "enable_rewrite": true,
     "fallback_strategy": "FIXED_RESPONSE",
-    "fallback_response": "对不起，我无法回答这个问题",
+    "fallback_response": "，",
     "embedding_top_k": 10,
     "keyword_threshold": 0.5,
     "vector_threshold": 0.7,
-    "rerank_model_id": "排序模型ID",
+    "rerank_model_id": "ID",
     "rerank_top_k": 3,
     "rerank_threshold": 0.7,
     "summary_model_id": "8aea788c-bb30-4898-809e-e40c14ffb48c",
@@ -241,8 +241,8 @@ curl --location --request PUT 'http://localhost:8080/api/v1/sessions/411d6b70-9a
         "top_p": 0,
         "frequency_penalty": 0,
         "presence_penalty": 0,
-        "prompt": "这是用户和助手之间的对话。xxx",
-        "context_template": "你是一个专业的智能信息检索助手xxx",
+        "prompt": "。xxx",
+        "context_template": "xxx",
         "no_match_prefix": "<think>\n</think>\nNO_MATCH",
         "temperature": 0.3,
         "seed": 0,
@@ -251,24 +251,24 @@ curl --location --request PUT 'http://localhost:8080/api/v1/sessions/411d6b70-9a
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
     "data": {
         "id": "411d6b70-9a85-4d03-bb74-aab0fd8bd12f",
-        "title": "weknora",
-        "description": "weknora description",
+        "title": "old-monkey",
+        "description": "old-monkey description",
         "tenant_id": 1,
         "knowledge_base_id": "kb-00000001",
         "max_rounds": 5,
         "enable_rewrite": true,
         "fallback_strategy": "FIXED_RESPONSE",
-        "fallback_response": "对不起，我无法回答这个问题",
+        "fallback_response": "，",
         "embedding_top_k": 10,
         "keyword_threshold": 0.5,
         "vector_threshold": 0.7,
-        "rerank_model_id": "排序模型ID",
+        "rerank_model_id": "ID",
         "rerank_top_k": 3,
         "rerank_threshold": 0.7,
         "summary_model_id": "8aea788c-bb30-4898-809e-e40c14ffb48c",
@@ -279,8 +279,8 @@ curl --location --request PUT 'http://localhost:8080/api/v1/sessions/411d6b70-9a
             "top_p": 0,
             "frequency_penalty": 0,
             "presence_penalty": 0,
-            "prompt": "这是用户和助手之间的对话。xxx",
-            "context_template": "你是一个专业的智能信息检索助手xxx",
+            "prompt": "。xxx",
+            "context_template": "xxx",
             "no_match_prefix": "<think>\n</think>\nNO_MATCH",
             "temperature": 0.3,
             "seed": 0,
@@ -294,9 +294,9 @@ curl --location --request PUT 'http://localhost:8080/api/v1/sessions/411d6b70-9a
 }
 ```
 
-## DELETE `/sessions/:id` - 删除会话
+## DELETE `/sessions/:id` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location --request DELETE 'http://localhost:8080/api/v1/sessions/411d6b70-9a85-4d03-bb74-aab0fd8bd12f' \
@@ -304,7 +304,7 @@ curl --location --request DELETE 'http://localhost:8080/api/v1/sessions/411d6b70
 --header 'Content-Type: application/json'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -313,9 +313,9 @@ curl --location --request DELETE 'http://localhost:8080/api/v1/sessions/411d6b70
 }
 ```
 
-## POST `/sessions/:session_id/generate_title` - 生成会话标题
+## POST `/sessions/:session_id/generate_title` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/sessions/ceb9babb-1e30-41d7-817d-fd584954304b/generate_title' \
@@ -325,31 +325,31 @@ curl --location 'http://localhost:8080/api/v1/sessions/ceb9babb-1e30-41d7-817d-f
   "messages": [
     {
       "role": "user",
-      "content": "你好，我想了解关于人工智能的知识"
+      "content": "，"
     },
     {
       "role": "assistant",
-      "content": "人工智能是计算机科学的一个分支..."
+      "content": "..."
     }
   ]
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
-    "data": "模型优化策略",
+    "data": "",
     "success": true
 }
 ```
 
-## GET `/sessions/continue-stream/:session_id` - 继续未完成的会话
+## GET `/sessions/continue-stream/:session_id` - 
 
-**查询参数**:
-- `message_id`: 从 `/messages/:session_id/load` 接口中获取的 `is_completed` 为 `false` 的消息 ID
+****:
+- `message_id`:  `/messages/:session_id/load`  `is_completed`  `false`  ID
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/sessions/continue-stream/ceb9babb-1e30-41d7-817d-fd584954304b?message_id=b8b90eeb-7dd5-4cf9-81c6-5ebcbd759451' \
@@ -357,5 +357,5 @@ curl --location 'http://localhost:8080/api/v1/sessions/continue-stream/ceb9babb-
 --header 'Content-Type: application/json'
 ```
 
-**响应格式**:
-服务器端事件流（Server-Sent Events），与 `/knowledge-chat/:session_id` 返回结果一致
+****:
+（Server-Sent Events）， `/knowledge-chat/:session_id` 

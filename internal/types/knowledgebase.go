@@ -77,6 +77,8 @@ type KnowledgeBase struct {
 	KnowledgeCount int64 `yaml:"knowledge_count"         json:"knowledge_count"         gorm:"-"`
 	// Chunk count (not stored in database, calculated on query)
 	ChunkCount int64 `yaml:"chunk_count"             json:"chunk_count"             gorm:"-"`
+	// AccessList is the list of user access permissions (not stored in KB table, managed separately)
+	AccessList []KnowledgeBaseAccessRequest `yaml:"access_list"             json:"access_list,omitempty"   gorm:"-"`
 	// IsProcessing indicates if there is a processing import task (for FAQ type knowledge bases)
 	IsProcessing bool `yaml:"is_processing"           json:"is_processing"           gorm:"-"`
 	// ProcessingCount indicates the number of knowledge items being processed (for document type knowledge bases)
@@ -183,7 +185,7 @@ type VLMConfig struct {
 	Enabled bool   `yaml:"enabled"  json:"enabled"`
 	ModelID string `yaml:"model_id" json:"model_id"`
 
-	// 兼容老版本
+	// 
 	// Model Name
 	ModelName string `yaml:"model_name" json:"model_name"`
 	// Base URL
@@ -194,15 +196,15 @@ type VLMConfig struct {
 	InterfaceType string `yaml:"interface_type" json:"interface_type"`
 }
 
-// IsEnabled 判断多模态是否启用（兼容新老版本）
-// 新版本：Enabled && ModelID != ""
-// 老版本：ModelName != "" && BaseURL != ""
+// IsEnabled （）
+// ：Enabled && ModelID != ""
+// ：ModelName != "" && BaseURL != ""
 func (c VLMConfig) IsEnabled() bool {
-	// 新版本配置
+	// 
 	if c.Enabled && c.ModelID != "" {
 		return true
 	}
-	// 兼容老版本配置
+	// 
 	if c.ModelName != "" && c.BaseURL != "" {
 		return true
 	}
@@ -278,7 +280,7 @@ func (e *ExtractConfig) Scan(value interface{}) error {
 	return json.Unmarshal(b, e)
 }
 
-// FAQConfig 存储 FAQ 知识库的特有配置
+// FAQConfig  FAQ 
 type FAQConfig struct {
 	IndexMode         FAQIndexMode         `yaml:"index_mode"          json:"index_mode"`
 	QuestionIndexMode FAQQuestionIndexMode `yaml:"question_index_mode" json:"question_index_mode"`
@@ -301,7 +303,7 @@ func (f *FAQConfig) Scan(value interface{}) error {
 	return json.Unmarshal(b, f)
 }
 
-// EnsureDefaults 确保类型与配置具备默认值
+// EnsureDefaults 
 func (kb *KnowledgeBase) EnsureDefaults() {
 	if kb == nil {
 		return
@@ -328,18 +330,18 @@ func (kb *KnowledgeBase) EnsureDefaults() {
 	}
 }
 
-// IsMultimodalEnabled 判断多模态是否启用（兼容新老版本配置）
-// 新版本：VLMConfig.IsEnabled()
-// 老版本：ChunkingConfig.EnableMultimodal
+// IsMultimodalEnabled （）
+// ：VLMConfig.IsEnabled()
+// ：ChunkingConfig.EnableMultimodal
 func (kb *KnowledgeBase) IsMultimodalEnabled() bool {
 	if kb == nil {
 		return false
 	}
-	// 新版本配置优先
+	// 
 	if kb.VLMConfig.IsEnabled() {
 		return true
 	}
-	// 兼容老版本：chunking_config 中的 enable_multimodal 字段
+	// ：chunking_config  enable_multimodal 
 	if kb.ChunkingConfig.EnableMultimodal {
 		return true
 	}

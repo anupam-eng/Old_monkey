@@ -3,26 +3,26 @@ package provider
 import (
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 const (
-	// HunyuanBaseURL 腾讯混元 API BaseURL (OpenAI 兼容模式)
+	// HunyuanBaseURL  API BaseURL (OpenAI )
 	HunyuanBaseURL = "https://api.hunyuan.cloud.tencent.com/v1"
 )
 
-// HunyuanProvider 实现腾讯混元的 Provider 接口
+// HunyuanProvider  Provider 
 type HunyuanProvider struct{}
 
 func init() {
 	Register(&HunyuanProvider{})
 }
 
-// Info 返回腾讯混元 provider 的元数据
+// Info  provider 
 func (p *HunyuanProvider) Info() ProviderInfo {
 	return ProviderInfo{
 		Name:        ProviderHunyuan,
-		DisplayName: "腾讯混元 Hunyuan",
+		DisplayName: "Tencent Hunyuan",
 		Description: "hunyuan-pro, hunyuan-standard, hunyuan-embedding, etc.",
 		DefaultURLs: map[types.ModelType]string{
 			types.ModelTypeKnowledgeQA: HunyuanBaseURL,
@@ -36,7 +36,7 @@ func (p *HunyuanProvider) Info() ProviderInfo {
 	}
 }
 
-// ValidateConfig 验证腾讯混元 provider 配置
+// ValidateConfig  provider 
 func (p *HunyuanProvider) ValidateConfig(config *Config) error {
 	if config.APIKey == "" {
 		return fmt.Errorf("API key is required for Hunyuan provider")

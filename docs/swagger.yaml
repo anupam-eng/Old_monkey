@@ -1,14 +1,14 @@
 basePath: /api/v1
 definitions:
-  github_com_Tencent_WeKnora_internal_errors.AppError:
+  github_com_Tencent_OLD-MONKEY_internal_errors.AppError:
     properties:
       code:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.ErrorCode'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.ErrorCode'
       details: {}
       message:
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_errors.ErrorCode:
+  github_com_Tencent_OLD-MONKEY_internal_errors.ErrorCode:
     enum:
     - 1000
     - 1001
@@ -52,7 +52,7 @@ definitions:
     - ErrAgentMissingAllowedTools
     - ErrAgentInvalidMaxIterations
     - ErrAgentInvalidTemperature
-  github_com_Tencent_WeKnora_internal_types.AgentConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.AgentConfig:
     properties:
       allowed_tools:
         description: List of allowed tool names
@@ -94,7 +94,7 @@ definitions:
         description: 'Maximum number of web search results (default: 5)'
         type: integer
     type: object
-  github_com_Tencent_WeKnora_internal_types.AgentStep:
+  github_com_Tencent_OLD-MONKEY_internal_types.AgentStep:
     properties:
       iteration:
         description: Iteration number (0-indexed)
@@ -108,10 +108,10 @@ definitions:
       tool_calls:
         description: Tools called in this step (Act phase)
         items:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ToolCall'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ToolCall'
         type: array
     type: object
-  github_com_Tencent_WeKnora_internal_types.AnswerStrategy:
+  github_com_Tencent_OLD-MONKEY_internal_types.AnswerStrategy:
     enum:
     - all
     - random
@@ -119,7 +119,7 @@ definitions:
     x-enum-varnames:
     - AnswerStrategyAll
     - AnswerStrategyRandom
-  github_com_Tencent_WeKnora_internal_types.ChunkingConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.ChunkingConfig:
     properties:
       chunk_overlap:
         description: Chunk overlap
@@ -137,7 +137,7 @@ definitions:
           type: string
         type: array
     type: object
-  github_com_Tencent_WeKnora_internal_types.ContextCompressionStrategy:
+  github_com_Tencent_OLD-MONKEY_internal_types.ContextCompressionStrategy:
     enum:
     - sliding_window
     - smart
@@ -145,11 +145,11 @@ definitions:
     x-enum-varnames:
     - ContextCompressionSlidingWindow
     - ContextCompressionSmart
-  github_com_Tencent_WeKnora_internal_types.ContextConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.ContextConfig:
     properties:
       compression_strategy:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ContextCompressionStrategy'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ContextCompressionStrategy'
         description: 'Compression strategy: "sliding_window" or "smart"'
       max_tokens:
         description: Maximum tokens allowed in LLM context
@@ -163,7 +163,7 @@ definitions:
         description: 'Summarize threshold: number of messages before summarization'
         type: integer
     type: object
-  github_com_Tencent_WeKnora_internal_types.ConversationConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.ConversationConfig:
     properties:
       context_template:
         description: ContextTemplate is the prompt template for summarizing retrieval
@@ -217,24 +217,24 @@ definitions:
       vector_threshold:
         type: number
     type: object
-  github_com_Tencent_WeKnora_internal_types.EmbeddingParameters:
+  github_com_Tencent_OLD-MONKEY_internal_types.EmbeddingParameters:
     properties:
       dimension:
         type: integer
       truncate_prompt_tokens:
         type: integer
     type: object
-  github_com_Tencent_WeKnora_internal_types.ExtractConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.ExtractConfig:
     properties:
       enabled:
         type: boolean
       nodes:
         items:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.GraphNode'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.GraphNode'
         type: array
       relations:
         items:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.GraphRelation'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.GraphRelation'
         type: array
       tags:
         items:
@@ -243,11 +243,11 @@ definitions:
       text:
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.FAQBatchUpsertPayload:
+  github_com_Tencent_OLD-MONKEY_internal_types.FAQBatchUpsertPayload:
     properties:
       entries:
         items:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryPayload'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryPayload'
         type: array
       knowledge_id:
         type: string
@@ -259,27 +259,27 @@ definitions:
     required:
     - entries
     type: object
-  github_com_Tencent_WeKnora_internal_types.FAQConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.FAQConfig:
     properties:
       index_mode:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQIndexMode'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQIndexMode'
       question_index_mode:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQQuestionIndexMode'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQQuestionIndexMode'
     type: object
-  github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsBatchUpdate:
+  github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsBatchUpdate:
     properties:
       by_id:
         additionalProperties:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsUpdate'
-        description: ByID 按条目ID更新，key为条目ID
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsUpdate'
+        description: ByID ID，keyID
         type: object
       by_tag:
         additionalProperties:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsUpdate'
-        description: ByTag 按Tag批量更新，key为TagID（空字符串表示未分类）
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsUpdate'
+        description: ByTag Tag，keyTagID（）
         type: object
     type: object
-  github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsUpdate:
+  github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsUpdate:
     properties:
       is_enabled:
         type: boolean
@@ -288,10 +288,10 @@ definitions:
       tag_id:
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.FAQEntryPayload:
+  github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryPayload:
     properties:
       answer_strategy:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.AnswerStrategy'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.AnswerStrategy'
       answers:
         items:
           type: string
@@ -318,7 +318,7 @@ definitions:
     - answers
     - standard_question
     type: object
-  github_com_Tencent_WeKnora_internal_types.FAQIndexMode:
+  github_com_Tencent_OLD-MONKEY_internal_types.FAQIndexMode:
     enum:
     - question_only
     - question_answer
@@ -326,7 +326,7 @@ definitions:
     x-enum-varnames:
     - FAQIndexModeQuestionOnly
     - FAQIndexModeQuestionAnswer
-  github_com_Tencent_WeKnora_internal_types.FAQQuestionIndexMode:
+  github_com_Tencent_OLD-MONKEY_internal_types.FAQQuestionIndexMode:
     enum:
     - combined
     - separate
@@ -334,7 +334,7 @@ definitions:
     x-enum-varnames:
     - FAQQuestionIndexModeCombined
     - FAQQuestionIndexModeSeparate
-  github_com_Tencent_WeKnora_internal_types.FAQSearchRequest:
+  github_com_Tencent_OLD-MONKEY_internal_types.FAQSearchRequest:
     properties:
       match_count:
         type: integer
@@ -345,7 +345,7 @@ definitions:
     required:
     - query_text
     type: object
-  github_com_Tencent_WeKnora_internal_types.FallbackStrategy:
+  github_com_Tencent_OLD-MONKEY_internal_types.FallbackStrategy:
     enum:
     - fixed
     - model
@@ -359,7 +359,7 @@ definitions:
     x-enum-varnames:
     - FallbackStrategyFixed
     - FallbackStrategyModel
-  github_com_Tencent_WeKnora_internal_types.GraphNode:
+  github_com_Tencent_OLD-MONKEY_internal_types.GraphNode:
     properties:
       attributes:
         items:
@@ -372,7 +372,7 @@ definitions:
       name:
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.GraphRelation:
+  github_com_Tencent_OLD-MONKEY_internal_types.GraphRelation:
     properties:
       node1:
         type: string
@@ -381,13 +381,13 @@ definitions:
       type:
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.ImageProcessingConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.ImageProcessingConfig:
     properties:
       model_id:
         description: Model ID
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.Knowledge:
+  github_com_Tencent_OLD-MONKEY_internal_types.Knowledge:
     properties:
       created_at:
         description: Creation time of the knowledge
@@ -468,18 +468,18 @@ definitions:
         description: Last updated time of the knowledge
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.KnowledgeBase:
+  github_com_Tencent_OLD-MONKEY_internal_types.KnowledgeBase:
     properties:
       chunk_count:
         description: Chunk count (not stored in database, calculated on query)
         type: integer
       chunking_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ChunkingConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ChunkingConfig'
         description: Chunking configuration
       cos_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.StorageConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.StorageConfig'
         description: Storage config
       created_at:
         description: Creation time of the knowledge base
@@ -496,11 +496,11 @@ definitions:
         type: string
       extract_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ExtractConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ExtractConfig'
         description: Extract config
       faq_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQConfig'
         description: FAQConfig stores FAQ specific configuration such as indexing
           strategy
       id:
@@ -508,7 +508,7 @@ definitions:
         type: string
       image_processing_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ImageProcessingConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ImageProcessingConfig'
         description: Image processing configuration
       is_processing:
         description: IsProcessing indicates if there is a processing import task (for
@@ -530,7 +530,7 @@ definitions:
         type: integer
       question_generation_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.QuestionGenerationConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.QuestionGenerationConfig'
         description: QuestionGenerationConfig stores question generation configuration
           for document knowledge bases
       summary_model_id:
@@ -547,25 +547,25 @@ definitions:
         type: string
       vlm_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.VLMConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.VLMConfig'
         description: VLM config
     type: object
-  github_com_Tencent_WeKnora_internal_types.KnowledgeBaseConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.KnowledgeBaseConfig:
     properties:
       chunking_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ChunkingConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ChunkingConfig'
         description: Chunking configuration
       faq_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQConfig'
         description: FAQ configuration (only for FAQ type knowledge bases)
       image_processing_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ImageProcessingConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ImageProcessingConfig'
         description: Image processing configuration
     type: object
-  github_com_Tencent_WeKnora_internal_types.LoginRequest:
+  github_com_Tencent_OLD-MONKEY_internal_types.LoginRequest:
     properties:
       email:
         type: string
@@ -576,7 +576,7 @@ definitions:
     - email
     - password
     type: object
-  github_com_Tencent_WeKnora_internal_types.LoginResponse:
+  github_com_Tencent_OLD-MONKEY_internal_types.LoginResponse:
     properties:
       message:
         type: string
@@ -585,13 +585,13 @@ definitions:
       success:
         type: boolean
       tenant:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant'
       token:
         type: string
       user:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.User'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.User'
     type: object
-  github_com_Tencent_WeKnora_internal_types.MCPAdvancedConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.MCPAdvancedConfig:
     properties:
       retry_count:
         description: 'Number of retries, default: 3'
@@ -603,7 +603,7 @@ definitions:
         description: 'Timeout in seconds, default: 30'
         type: integer
     type: object
-  github_com_Tencent_WeKnora_internal_types.MCPAuthConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.MCPAuthConfig:
     properties:
       api_key:
         type: string
@@ -614,20 +614,20 @@ definitions:
       token:
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.MCPEnvVars:
+  github_com_Tencent_OLD-MONKEY_internal_types.MCPEnvVars:
     additionalProperties:
       type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.MCPHeaders:
+  github_com_Tencent_OLD-MONKEY_internal_types.MCPHeaders:
     additionalProperties:
       type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.MCPService:
+  github_com_Tencent_OLD-MONKEY_internal_types.MCPService:
     properties:
       advanced_config:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.MCPAdvancedConfig'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPAdvancedConfig'
       auth_config:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.MCPAuthConfig'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPAuthConfig'
       created_at:
         type: string
       deleted_at:
@@ -638,29 +638,29 @@ definitions:
         type: boolean
       env_vars:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.MCPEnvVars'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPEnvVars'
         description: Environment variables for stdio
       headers:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.MCPHeaders'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPHeaders'
       id:
         type: string
       name:
         type: string
       stdio_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.MCPStdioConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPStdioConfig'
         description: Required for stdio transport
       tenant_id:
         type: integer
       transport_type:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.MCPTransportType'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPTransportType'
       updated_at:
         type: string
       url:
         description: 'Optional: required for SSE/HTTP Streamable'
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.MCPStdioConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.MCPStdioConfig:
     properties:
       args:
         description: Command arguments array
@@ -671,7 +671,7 @@ definitions:
         description: 'Command: "uvx" or "npx"'
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.MCPTransportType:
+  github_com_Tencent_OLD-MONKEY_internal_types.MCPTransportType:
     enum:
     - sse
     - http-streamable
@@ -689,7 +689,7 @@ definitions:
     - MCPTransportSSE
     - MCPTransportHTTPStreamable
     - MCPTransportStdio
-  github_com_Tencent_WeKnora_internal_types.ManualKnowledgePayload:
+  github_com_Tencent_OLD-MONKEY_internal_types.ManualKnowledgePayload:
     properties:
       content:
         type: string
@@ -698,7 +698,7 @@ definitions:
       title:
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.MatchType:
+  github_com_Tencent_OLD-MONKEY_internal_types.MatchType:
     enum:
     - 0
     - 1
@@ -711,20 +711,20 @@ definitions:
     - 8
     type: integer
     x-enum-comments:
-      MatchTypeDirectLoad: 直接加载匹配类型
-      MatchTypeParentChunk: 父Chunk匹配类型
-      MatchTypeRelationChunk: 关系Chunk匹配类型
-      MatchTypeWebSearch: 网络搜索匹配类型
+      MatchTypeDirectLoad: 
+      MatchTypeParentChunk: Chunk
+      MatchTypeRelationChunk: Chunk
+      MatchTypeWebSearch: 
     x-enum-descriptions:
     - ""
     - ""
     - ""
     - ""
-    - 父Chunk匹配类型
-    - 关系Chunk匹配类型
+    - Chunk
+    - Chunk
     - ""
-    - 网络搜索匹配类型
-    - 直接加载匹配类型
+    - 
+    - 
     x-enum-varnames:
     - MatchTypeEmbedding
     - MatchTypeKeywords
@@ -735,7 +735,7 @@ definitions:
     - MatchTypeGraph
     - MatchTypeWebSearch
     - MatchTypeDirectLoad
-  github_com_Tencent_WeKnora_internal_types.MentionedItem:
+  github_com_Tencent_OLD-MONKEY_internal_types.MentionedItem:
     properties:
       id:
         type: string
@@ -748,7 +748,7 @@ definitions:
         description: '"kb" for knowledge base, "file" for file'
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.Message:
+  github_com_Tencent_OLD-MONKEY_internal_types.Message:
     properties:
       agent_steps:
         description: |-
@@ -756,7 +756,7 @@ definitions:
           This contains the detailed reasoning process and tool calls made by the agent
           Stored for user history display, but NOT included in LLM context to avoid redundancy
         items:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.AgentStep'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.AgentStep'
         type: array
       content:
         description: Message text content
@@ -777,14 +777,14 @@ definitions:
       knowledge_references:
         description: References to knowledge chunks used in the response
         items:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.SearchResult'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SearchResult'
         type: array
       mentioned_items:
         description: |-
           Mentioned knowledge bases and files (for user messages)
           Stores the @mentioned items when user sends a message
         items:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.MentionedItem'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MentionedItem'
         type: array
       request_id:
         description: Request identifier for tracking API requests
@@ -799,21 +799,21 @@ definitions:
         description: Last update timestamp
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.ModelParameters:
+  github_com_Tencent_OLD-MONKEY_internal_types.ModelParameters:
     properties:
       api_key:
         type: string
       base_url:
         type: string
       embedding_parameters:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.EmbeddingParameters'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.EmbeddingParameters'
       interface_type:
         type: string
       parameter_size:
         description: Ollama model parameter size (e.g., "7B", "13B", "70B")
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.ModelSource:
+  github_com_Tencent_OLD-MONKEY_internal_types.ModelSource:
     enum:
     - local
     - remote
@@ -831,7 +831,7 @@ definitions:
     - ModelSourceLocal
     - ModelSourceRemote
     - ModelSourceAliyun
-  github_com_Tencent_WeKnora_internal_types.ModelType:
+  github_com_Tencent_OLD-MONKEY_internal_types.ModelType:
     enum:
     - Embedding
     - Rerank
@@ -853,7 +853,7 @@ definitions:
     - ModelTypeRerank
     - ModelTypeKnowledgeQA
     - ModelTypeVLLM
-  github_com_Tencent_WeKnora_internal_types.QuestionGenerationConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.QuestionGenerationConfig:
     properties:
       enabled:
         type: boolean
@@ -862,7 +862,7 @@ definitions:
           10)'
         type: integer
     type: object
-  github_com_Tencent_WeKnora_internal_types.RegisterRequest:
+  github_com_Tencent_OLD-MONKEY_internal_types.RegisterRequest:
     properties:
       email:
         type: string
@@ -878,29 +878,29 @@ definitions:
     - password
     - username
     type: object
-  github_com_Tencent_WeKnora_internal_types.RegisterResponse:
+  github_com_Tencent_OLD-MONKEY_internal_types.RegisterResponse:
     properties:
       message:
         type: string
       success:
         type: boolean
       tenant:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant'
       user:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.User'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.User'
     type: object
-  github_com_Tencent_WeKnora_internal_types.RetrieverEngineParams:
+  github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngineParams:
     properties:
       retriever_engine_type:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.RetrieverEngineType'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngineType'
         description: Retriever engine type
       retriever_type:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.RetrieverType'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RetrieverType'
         description: Retriever type
     type: object
-  github_com_Tencent_WeKnora_internal_types.RetrieverEngineType:
+  github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngineType:
     enum:
     - postgres
     - elasticsearch
@@ -914,14 +914,14 @@ definitions:
     - InfinityRetrieverEngineType
     - ElasticFaissRetrieverEngineType
     - QdrantRetrieverEngineType
-  github_com_Tencent_WeKnora_internal_types.RetrieverEngines:
+  github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngines:
     properties:
       engines:
         items:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.RetrieverEngineParams'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngineParams'
         type: array
     type: object
-  github_com_Tencent_WeKnora_internal_types.RetrieverType:
+  github_com_Tencent_OLD-MONKEY_internal_types.RetrieverType:
     enum:
     - keywords
     - vector
@@ -939,7 +939,7 @@ definitions:
     - KeywordsRetrieverType
     - VectorRetrieverType
     - WebSearchRetrieverType
-  github_com_Tencent_WeKnora_internal_types.SearchParams:
+  github_com_Tencent_OLD-MONKEY_internal_types.SearchParams:
     properties:
       disable_keywords_match:
         type: boolean
@@ -958,7 +958,7 @@ definitions:
       vector_threshold:
         type: number
     type: object
-  github_com_Tencent_WeKnora_internal_types.SearchResult:
+  github_com_Tencent_OLD-MONKEY_internal_types.SearchResult:
     properties:
       chunk_index:
         description: Chunk index
@@ -969,7 +969,7 @@ definitions:
           type: integer
         type: array
       chunk_type:
-        description: Chunk 类型
+        description: Chunk 
         type: string
       content:
         description: Content
@@ -981,7 +981,7 @@ definitions:
         description: ID
         type: string
       image_info:
-        description: 图片信息 (JSON 格式)
+        description:  (JSON )
         type: string
       knowledge_filename:
         description: |-
@@ -1001,7 +1001,7 @@ definitions:
         type: string
       match_type:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.MatchType'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MatchType'
         description: Match type
       metadata:
         additionalProperties:
@@ -1009,7 +1009,7 @@ definitions:
         description: Metadata
         type: object
       parent_chunk_id:
-        description: 父 Chunk ID
+        description:  Chunk ID
         type: string
       score:
         description: Score
@@ -1026,16 +1026,16 @@ definitions:
           type: string
         type: array
     type: object
-  github_com_Tencent_WeKnora_internal_types.Session:
+  github_com_Tencent_OLD-MONKEY_internal_types.Session:
     properties:
       agent_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.SessionAgentConfig'
-        description: Agent 配置（会话级别，仅存储enabled和knowledge_bases）
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SessionAgentConfig'
+        description: Agent （，enabledknowledge_bases）
       context_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ContextConfig'
-        description: 上下文管理配置（可选）
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ContextConfig'
+        description: （）
       created_at:
         type: string
       deleted_at:
@@ -1044,46 +1044,46 @@ definitions:
         description: Description
         type: string
       embedding_top_k:
-        description: 向量召回TopK
+        description: TopK
         type: integer
       enable_rewrite:
-        description: 多轮改写开关
+        description: 
         type: boolean
       fallback_response:
-        description: 固定回复内容
+        description: 
         type: string
       fallback_strategy:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FallbackStrategy'
-        description: 兜底策略
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FallbackStrategy'
+        description: 
       id:
         description: ID
         type: string
       keyword_threshold:
-        description: 关键词召回阈值
+        description: 
         type: number
       knowledge_base_id:
         description: Strategy configuration
         type: string
       max_rounds:
-        description: 多轮保持轮数
+        description: 
         type: integer
       rerank_model_id:
-        description: 排序模型ID
+        description: ID
         type: string
       rerank_threshold:
-        description: 排序阈值
+        description: 
         type: number
       rerank_top_k:
-        description: 排序TopK
+        description: TopK
         type: integer
       summary_model_id:
-        description: 总结模型ID
+        description: ID
         type: string
       summary_parameters:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.SummaryConfig'
-        description: 总结模型参数
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SummaryConfig'
+        description: 
       tenant_id:
         description: Tenant ID
         type: integer
@@ -1093,10 +1093,10 @@ definitions:
       updated_at:
         type: string
       vector_threshold:
-        description: 向量召回阈值
+        description: 
         type: number
     type: object
-  github_com_Tencent_WeKnora_internal_types.SessionAgentConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.SessionAgentConfig:
     properties:
       agent_mode_enabled:
         description: Whether agent mode is enabled for this session
@@ -1115,7 +1115,7 @@ definitions:
         description: Whether web search is enabled for this session
         type: boolean
     type: object
-  github_com_Tencent_WeKnora_internal_types.StorageConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.StorageConfig:
     properties:
       app_id:
         description: App ID
@@ -1139,7 +1139,7 @@ definitions:
         description: Secret Key
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.SummaryConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.SummaryConfig:
     properties:
       context_template:
         description: Context template
@@ -1178,11 +1178,11 @@ definitions:
         description: TopP
         type: number
     type: object
-  github_com_Tencent_WeKnora_internal_types.Tenant:
+  github_com_Tencent_OLD-MONKEY_internal_types.Tenant:
     properties:
       agent_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.AgentConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.AgentConfig'
         description: Global Agent configuration for this tenant (default for all sessions)
       api_key:
         description: API key
@@ -1192,12 +1192,12 @@ definitions:
         type: string
       context_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ContextConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ContextConfig'
         description: Global Context configuration for this tenant (default for all
           sessions)
       conversation_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ConversationConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ConversationConfig'
         description: Global Conversation configuration for this tenant (default for
           normal mode sessions)
       created_at:
@@ -1218,7 +1218,7 @@ definitions:
         type: string
       retriever_engines:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.RetrieverEngines'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RetrieverEngines'
         description: Retriever engines
       status:
         description: Status
@@ -1235,10 +1235,10 @@ definitions:
         type: string
       web_search_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.WebSearchConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.WebSearchConfig'
         description: Global WebSearch configuration for this tenant
     type: object
-  github_com_Tencent_WeKnora_internal_types.ToolCall:
+  github_com_Tencent_OLD-MONKEY_internal_types.ToolCall:
     properties:
       args:
         additionalProperties: true
@@ -1258,10 +1258,10 @@ definitions:
         type: string
       result:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ToolResult'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ToolResult'
         description: Execution result (contains Output)
     type: object
-  github_com_Tencent_WeKnora_internal_types.ToolResult:
+  github_com_Tencent_OLD-MONKEY_internal_types.ToolResult:
     properties:
       data:
         additionalProperties: true
@@ -1277,7 +1277,7 @@ definitions:
         description: Whether the tool executed successfully
         type: boolean
     type: object
-  github_com_Tencent_WeKnora_internal_types.User:
+  github_com_Tencent_OLD-MONKEY_internal_types.User:
     properties:
       avatar:
         description: Avatar URL of the user
@@ -1303,7 +1303,7 @@ definitions:
         type: boolean
       tenant:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant'
         description: Association relationship, not stored in the database
       tenant_id:
         description: Tenant ID that the user belongs to
@@ -1315,7 +1315,7 @@ definitions:
         description: Username of the user
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.VLMConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.VLMConfig:
     properties:
       api_key:
         description: API Key
@@ -1332,43 +1332,43 @@ definitions:
         type: string
       model_name:
         description: |-
-          兼容老版本
+          
           Model Name
         type: string
     type: object
-  github_com_Tencent_WeKnora_internal_types.WebSearchConfig:
+  github_com_Tencent_OLD-MONKEY_internal_types.WebSearchConfig:
     properties:
       api_key:
-        description: API密钥（如果需要）
+        description: API（）
         type: string
       blacklist:
-        description: 黑名单规则列表
+        description: 
         items:
           type: string
         type: array
       compression_method:
-        description: 压缩方法：none, summary, extract, rag
+        description: ：none, summary, extract, rag
         type: string
       document_fragments:
-        description: 文档片段数量（用于RAG压缩）
+        description: （RAG）
         type: integer
       embedding_dimension:
-        description: 嵌入维度（用于RAG压缩）
+        description: （RAG）
         type: integer
       embedding_model_id:
-        description: RAG压缩相关配置
+        description: RAG
         type: string
       include_date:
-        description: 是否包含日期
+        description: 
         type: boolean
       max_results:
-        description: 最大搜索结果数
+        description: 
         type: integer
       provider:
-        description: 搜索引擎提供商ID
+        description: ID
         type: string
       rerank_model_id:
-        description: 重排模型ID（用于RAG压缩）
+        description: ID（RAG）
         type: string
     type: object
   gorm.DeletedAt:
@@ -1395,11 +1395,11 @@ definitions:
       name:
         type: string
       parameters:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ModelParameters'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelParameters'
       source:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ModelSource'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelSource'
       type:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ModelType'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelType'
     required:
     - name
     - parameters
@@ -1452,7 +1452,7 @@ definitions:
   internal_handler.KBModelConfigRequest:
     properties:
       documentSplitting:
-        description: 文档分块配置
+        description: 
         properties:
           chunkOverlap:
             type: integer
@@ -1468,7 +1468,7 @@ definitions:
       llmModelId:
         type: string
       multimodal:
-        description: 多模态配置
+        description: 
         properties:
           cos:
             properties:
@@ -1501,17 +1501,17 @@ definitions:
             type: string
         type: object
       nodeExtract:
-        description: 知识图谱配置
+        description: 
         properties:
           enabled:
             type: boolean
           nodes:
             items:
-              $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.GraphNode'
+              $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.GraphNode'
             type: array
           relations:
             items:
-              $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.GraphRelation'
+              $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.GraphRelation'
             type: array
           tags:
             items:
@@ -1521,7 +1521,7 @@ definitions:
             type: string
         type: object
       questionGeneration:
-        description: 问题生成配置
+        description: 
         properties:
           enabled:
             type: boolean
@@ -1529,7 +1529,7 @@ definitions:
             type: integer
         type: object
       vlm_config:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.VLMConfig'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.VLMConfig'
     required:
     - embeddingModelId
     - llmModelId
@@ -1593,7 +1593,7 @@ definitions:
   internal_handler.UpdateKnowledgeBaseRequest:
     properties:
       config:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.KnowledgeBaseConfig'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.KnowledgeBaseConfig'
       description:
         type: string
       name:
@@ -1609,11 +1609,11 @@ definitions:
       name:
         type: string
       parameters:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ModelParameters'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelParameters'
       source:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ModelSource'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelSource'
       type:
-        $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ModelType'
+        $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ModelType'
     type: object
   internal_handler_session.CreateKnowledgeQARequest:
     properties:
@@ -1652,7 +1652,7 @@ definitions:
     properties:
       agent_config:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.SessionAgentConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SessionAgentConfig'
         description: 'Agent configuration (optional, session-level config only: enabled
           and knowledge_bases)'
       knowledge_base_id:
@@ -1669,7 +1669,7 @@ definitions:
       messages:
         description: Messages to use as context for title generation
         items:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.Message'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Message'
         type: array
     required:
     - messages
@@ -1721,7 +1721,7 @@ definitions:
         type: string
       fallback_strategy:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FallbackStrategy'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FallbackStrategy'
         description: Strategy to use when no relevant knowledge is found
       keyword_threshold:
         description: Threshold for keyword-based retrieval
@@ -1746,7 +1746,7 @@ definitions:
         type: string
       summary_parameters:
         allOf:
-        - $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.SummaryConfig'
+        - $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SummaryConfig'
         description: Parameters for the summary model
       vector_threshold:
         description: Threshold for vector-based retrieval
@@ -1761,20 +1761,20 @@ definitions:
     type: object
 info:
   contact:
-    name: WeKnora Github
-    url: https://github.com/Tencent/WeKnora
-  description: WeKnora 知识库管理系统 API 文档
+    name: OLD-MONKEY Github
+    url: https://github.com/Tencent/OLD-MONKEY
+  description: OLD-MONKEY  API 
   termsOfService: http://swagger.io/terms/
-  title: WeKnora API
+  title: OLD-MONKEY API
   version: "1.0"
 paths:
   /auth/change-password:
     post:
       consumes:
       - application/json
-      description: 修改当前用户的登录密码
+      description: 
       parameters:
-      - description: 密码修改请求
+      - description: 
         in: body
         name: request
         required: true
@@ -1789,96 +1789,96 @@ paths:
       - application/json
       responses:
         "200":
-          description: 修改成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
-      summary: 修改密码
+      summary: 
       tags:
-      - 认证
+      - 
   /auth/login:
     post:
       consumes:
       - application/json
-      description: 用户登录并获取访问令牌
+      description: 
       parameters:
-      - description: 登录请求参数
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.LoginRequest'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.LoginRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.LoginResponse'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.LoginResponse'
         "401":
-          description: 认证失败
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
-      summary: 用户登录
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
+      summary: 
       tags:
-      - 认证
+      - 
   /auth/logout:
     post:
       consumes:
       - application/json
-      description: 撤销当前访问令牌并登出
+      description: 
       produces:
       - application/json
       responses:
         "200":
-          description: 登出成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
-      summary: 用户登出
+      summary: 
       tags:
-      - 认证
+      - 
   /auth/me:
     get:
       consumes:
       - application/json
-      description: 获取当前登录用户的详细信息
+      description: 
       produces:
       - application/json
       responses:
         "200":
-          description: 用户信息
+          description: 
           schema:
             additionalProperties: true
             type: object
         "401":
-          description: 未授权
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
-      summary: 获取当前用户信息
+      summary: 
       tags:
-      - 认证
+      - 
   /auth/refresh:
     post:
       consumes:
       - application/json
-      description: 使用刷新令牌获取新的访问令牌
+      description: 
       parameters:
-      - description: 刷新令牌
+      - description: 
         in: body
         name: request
         required: true
@@ -1891,76 +1891,76 @@ paths:
       - application/json
       responses:
         "200":
-          description: 新令牌
+          description: 
           schema:
             additionalProperties: true
             type: object
         "401":
-          description: 令牌无效
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
-      summary: 刷新令牌
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
+      summary: 
       tags:
-      - 认证
+      - 
   /auth/register:
     post:
       consumes:
       - application/json
-      description: 注册新用户账号
+      description: 
       parameters:
-      - description: 注册请求参数
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.RegisterRequest'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RegisterRequest'
       produces:
       - application/json
       responses:
         "201":
           description: Created
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.RegisterResponse'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.RegisterResponse'
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "403":
-          description: 注册功能已禁用
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
-      summary: 用户注册
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
+      summary: 
       tags:
-      - 认证
+      - 
   /auth/validate:
     get:
       consumes:
       - application/json
-      description: 验证访问令牌是否有效
+      description: 
       produces:
       - application/json
       responses:
         "200":
-          description: 令牌有效
+          description: 
           schema:
             additionalProperties: true
             type: object
         "401":
-          description: 令牌无效
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
-      summary: 验证令牌
+      summary: 
       tags:
-      - 认证
+      - 
   /chunks/{knowledge_id}:
     delete:
       consumes:
       - application/json
-      description: 删除指定知识下的所有分块
+      description: 
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: knowledge_id
         required: true
@@ -1969,37 +1969,37 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除知识下所有分块
+      summary: 
       tags:
-      - 分块管理
+      - 
     get:
       consumes:
       - application/json
-      description: 获取指定知识下的所有分块列表，支持分页
+      description: ，
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: knowledge_id
         required: true
         type: string
       - default: 1
-        description: 页码
+        description: 
         in: query
         name: page
         type: integer
       - default: 10
-        description: 每页数量
+        description: 
         in: query
         name: page_size
         type: integer
@@ -2007,32 +2007,32 @@ paths:
       - application/json
       responses:
         "200":
-          description: 分块列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取知识分块列表
+      summary: 
       tags:
-      - 分块管理
+      - 
   /chunks/{knowledge_id}/{id}:
     delete:
       consumes:
       - application/json
-      description: 删除指定的分块
+      description: 
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: knowledge_id
         required: true
         type: string
-      - description: 分块ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -2041,40 +2041,40 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "404":
-          description: 分块不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除分块
+      summary: 
       tags:
-      - 分块管理
+      - 
     put:
       consumes:
       - application/json
-      description: 更新指定分块的内容和属性
+      description: 
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: knowledge_id
         required: true
         type: string
-      - description: 分块ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 更新请求
+      - description: 
         in: body
         name: request
         required: true
@@ -2084,31 +2084,31 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新后的分块
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "404":
-          description: 分块不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新分块
+      summary: 
       tags:
-      - 分块管理
+      - 
   /chunks/by-id/{id}:
     get:
       consumes:
       - application/json
-      description: 仅通过分块ID获取分块详情（不需要knowledge_id）
+      description: ID（knowledge_id）
       parameters:
-      - description: 分块ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -2117,36 +2117,36 @@ paths:
       - application/json
       responses:
         "200":
-          description: 分块详情
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "404":
-          description: 分块不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 通过ID获取分块
+      summary: ID
       tags:
-      - 分块管理
+      - 
   /chunks/by-id/{id}/questions:
     delete:
       consumes:
       - application/json
-      description: 删除分块中生成的问题
+      description: 
       parameters:
-      - description: 分块ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 问题ID
+      - description: ID
         in: body
         name: request
         required: true
@@ -2159,31 +2159,31 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "404":
-          description: 分块不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除生成的问题
+      summary: 
       tags:
-      - 分块管理
+      - 
   /evaluation/:
     get:
       consumes:
       - application/json
-      description: 根据任务ID获取评估结果
+      description: ID
       parameters:
-      - description: 评估任务ID
+      - description: ID
         in: query
         name: task_id
         required: true
@@ -2192,26 +2192,26 @@ paths:
       - application/json
       responses:
         "200":
-          description: 评估结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取评估结果
+      summary: 
       tags:
-      - 评估
+      - 
     post:
       consumes:
       - application/json
-      description: 对知识库进行评估测试
+      description: 
       parameters:
-      - description: 评估请求参数
+      - description: 
         in: body
         name: request
         required: true
@@ -2221,27 +2221,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 评估任务
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 执行评估
+      summary: 
       tags:
-      - 评估
+      - 
   /faq/import/progress/{task_id}:
     get:
       consumes:
       - application/json
-      description: 获取FAQ导入任务的进度
+      description: FAQ
       parameters:
-      - description: 任务ID
+      - description: ID
         in: path
         name: task_id
         required: true
@@ -2250,27 +2250,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 导入进度
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 任务不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取FAQ导入进度
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
   /initialization/extract/relations:
     post:
       consumes:
       - application/json
-      description: 从文本中提取实体和关系
+      description: 
       parameters:
-      - description: 提取请求
+      - description: 
         in: body
         name: request
         required: true
@@ -2280,43 +2280,43 @@ paths:
       - application/json
       responses:
         "200":
-          description: 提取结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 提取文本关系
+      summary: 
       tags:
-      - 初始化
+      - 
   /initialization/fabri/tag:
     get:
       consumes:
       - application/json
-      description: 随机生成一组标签
+      description: 
       produces:
       - application/json
       responses:
         "200":
-          description: 生成的标签
+          description: 
           schema:
             additionalProperties: true
             type: object
-      summary: 生成随机标签
+      summary: 
       tags:
-      - 初始化
+      - 
   /initialization/fabri/text:
     post:
       consumes:
       - application/json
-      description: 根据标签生成示例文本
+      description: 
       parameters:
-      - description: 生成请求
+      - description: 
         in: body
         name: request
         required: true
@@ -2326,32 +2326,32 @@ paths:
       - application/json
       responses:
         "200":
-          description: 生成的文本
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 生成示例文本
+      summary: 
       tags:
-      - 初始化
+      - 
   /initialization/kb/{kbId}:
     post:
       consumes:
       - application/json
-      description: 根据知识库ID执行完整配置更新
+      description: ID
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: kbId
         required: true
         type: string
-      - description: 初始化请求
+      - description: 
         in: body
         name: request
         required: true
@@ -2361,27 +2361,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 初始化成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 初始化知识库配置
+      summary: 
       tags:
-      - 初始化
+      - 
   /initialization/kb/{kbId}/config:
     get:
       consumes:
       - application/json
-      description: 根据知识库ID获取当前配置信息
+      description: ID
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: kbId
         required: true
@@ -2390,31 +2390,31 @@ paths:
       - application/json
       responses:
         "200":
-          description: 配置信息
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 知识库不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取知识库配置
+      summary: 
       tags:
-      - 初始化
+      - 
     put:
       consumes:
       - application/json
-      description: 根据知识库ID更新模型和分块配置
+      description: ID
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: kbId
         required: true
         type: string
-      - description: 配置请求
+      - description: 
         in: body
         name: request
         required: true
@@ -2424,31 +2424,31 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "404":
-          description: 知识库不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新知识库配置
+      summary: 
       tags:
-      - 初始化
+      - 
   /initialization/models/embedding/test:
     post:
       consumes:
       - application/json
-      description: 测试Embedding接口是否可用并返回向量维度
+      description: Embedding
       parameters:
-      - description: Embedding测试请求
+      - description: Embedding
         in: body
         name: request
         required: true
@@ -2458,27 +2458,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 测试结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 测试Embedding模型
+      summary: Embedding
       tags:
-      - 初始化
+      - 
   /initialization/models/remote/check:
     post:
       consumes:
       - application/json
-      description: 检查远程API模型连接是否正常
+      description: API
       parameters:
-      - description: 模型检查请求
+      - description: 
         in: body
         name: request
         required: true
@@ -2488,27 +2488,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 检查结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 检查远程模型
+      summary: 
       tags:
-      - 初始化
+      - 
   /initialization/models/rerank/check:
     post:
       consumes:
       - application/json
-      description: 检查Rerank模型连接和功能是否正常
+      description: Rerank
       parameters:
-      - description: Rerank检查请求
+      - description: Rerank
         in: body
         name: request
         required: true
@@ -2518,32 +2518,32 @@ paths:
       - application/json
       responses:
         "200":
-          description: 检查结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 检查Rerank模型
+      summary: Rerank
       tags:
-      - 初始化
+      - 
   /initialization/multimodal/test:
     post:
       consumes:
       - multipart/form-data
-      description: 上传图片测试多模态处理功能
+      description: 
       parameters:
-      - description: 测试图片
+      - description: 
         in: formData
         name: image
         required: true
         type: file
-      - description: VLM模型名称
+      - description: VLM
         in: formData
         name: vlm_model
         required: true
@@ -2557,11 +2557,11 @@ paths:
         in: formData
         name: vlm_api_key
         type: string
-      - description: VLM接口类型
+      - description: VLM
         in: formData
         name: vlm_interface_type
         type: string
-      - description: 存储类型(cos/minio)
+      - description: (cos/minio)
         in: formData
         name: storage_type
         required: true
@@ -2570,27 +2570,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 测试结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 测试多模态功能
+      summary: 
       tags:
-      - 初始化
+      - 
   /initialization/ollama/download/{taskId}:
     get:
       consumes:
       - application/json
-      description: 获取Ollama模型下载任务的进度
+      description: Ollama
       parameters:
-      - description: 任务ID
+      - description: ID
         in: path
         name: taskId
         required: true
@@ -2599,69 +2599,69 @@ paths:
       - application/json
       responses:
         "200":
-          description: 下载进度
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 任务不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取下载进度
+      summary: 
       tags:
-      - 初始化
+      - 
   /initialization/ollama/download/tasks:
     get:
       consumes:
       - application/json
-      description: 列出所有Ollama模型下载任务
+      description: Ollama
       produces:
       - application/json
       responses:
         "200":
-          description: 任务列表
+          description: 
           schema:
             additionalProperties: true
             type: object
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 列出下载任务
+      summary: 
       tags:
-      - 初始化
+      - 
   /initialization/ollama/models:
     get:
       consumes:
       - application/json
-      description: 列出已安装的Ollama模型
+      description: Ollama
       produces:
       - application/json
       responses:
         "200":
-          description: 模型列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "500":
-          description: 服务器错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 列出Ollama模型
+      summary: Ollama
       tags:
-      - 初始化
+      - 
   /initialization/ollama/models/check:
     post:
       consumes:
       - application/json
-      description: 检查指定的Ollama模型是否已安装
+      description: Ollama
       parameters:
-      - description: 模型名称列表
+      - description: 
         in: body
         name: request
         required: true
@@ -2676,27 +2676,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 模型状态
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 检查Ollama模型状态
+      summary: Ollama
       tags:
-      - 初始化
+      - 
   /initialization/ollama/models/download:
     post:
       consumes:
       - application/json
-      description: 异步下载指定的Ollama模型
+      description: Ollama
       parameters:
-      - description: 模型名称
+      - description: 
         in: body
         name: request
         required: true
@@ -2709,95 +2709,95 @@ paths:
       - application/json
       responses:
         "200":
-          description: 下载任务信息
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 下载Ollama模型
+      summary: Ollama
       tags:
-      - 初始化
+      - 
   /initialization/ollama/status:
     get:
       consumes:
       - application/json
-      description: 检查Ollama服务是否可用
+      description: Ollama
       produces:
       - application/json
       responses:
         "200":
-          description: Ollama状态
+          description: Ollama
           schema:
             additionalProperties: true
             type: object
-      summary: 检查Ollama服务状态
+      summary: Ollama
       tags:
-      - 初始化
+      - 
   /knowledge-bases:
     get:
       consumes:
       - application/json
-      description: 获取当前租户的所有知识库
+      description: 
       produces:
       - application/json
       responses:
         "200":
-          description: 知识库列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "500":
-          description: 服务器错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取知识库列表
+      summary: 
       tags:
-      - 知识库
+      - 
     post:
       consumes:
       - application/json
-      description: 创建新的知识库
+      description: 
       parameters:
-      - description: 知识库信息
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.KnowledgeBase'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.KnowledgeBase'
       produces:
       - application/json
       responses:
         "201":
-          description: 创建的知识库
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 创建知识库
+      summary: 
       tags:
-      - 知识库
+      - 
   /knowledge-bases/{id}:
     delete:
       consumes:
       - application/json
-      description: 删除指定的知识库及其所有内容
+      description: 
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -2806,26 +2806,26 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除知识库
+      summary: 
       tags:
-      - 知识库
+      - 
     get:
       consumes:
       - application/json
-      description: 根据ID获取知识库详情
+      description: ID
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -2834,35 +2834,35 @@ paths:
       - application/json
       responses:
         "200":
-          description: 知识库详情
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "404":
-          description: 知识库不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取知识库详情
+      summary: 
       tags:
-      - 知识库
+      - 
     put:
       consumes:
       - application/json
-      description: 更新知识库的名称、描述和配置
+      description: 、
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 更新请求
+      - description: 
         in: body
         name: request
         required: true
@@ -2872,32 +2872,32 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新后的知识库
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新知识库
+      summary: 
       tags:
-      - 知识库
+      - 
   /knowledge-bases/{id}/faq/entries:
     delete:
       consumes:
       - application/json
-      description: 批量删除指定的FAQ条目
+      description: FAQ
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 要删除的FAQ ID列表
+      - description: FAQ ID
         in: body
         name: request
         required: true
@@ -2912,52 +2912,52 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 批量删除FAQ条目
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
     get:
       consumes:
       - application/json
-      description: 获取知识库下的FAQ条目列表，支持分页和筛选
+      description: FAQ，
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 页码
+      - description: 
         in: query
         name: page
         type: integer
-      - description: 每页数量
+      - description: 
         in: query
         name: page_size
         type: integer
-      - description: 标签ID筛选
+      - description: ID
         in: query
         name: tag_id
         type: string
-      - description: 关键词搜索
+      - description: 
         in: query
         name: keyword
         type: string
-      - description: '搜索字段: standard_question(标准问题), similar_questions(相似问法), answers(答案),
-          默认搜索全部'
+      - description: ': standard_question(), similar_questions(), answers(),
+          '
         in: query
         name: search_field
         type: string
-      - description: '排序方式: asc(按更新时间正序), 默认按更新时间倒序'
+      - description: ': asc(), '
         in: query
         name: sort_order
         type: string
@@ -2965,66 +2965,66 @@ paths:
       - application/json
       responses:
         "200":
-          description: FAQ列表
+          description: FAQ
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取FAQ条目列表
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
     post:
       consumes:
       - application/json
-      description: 异步批量更新或插入FAQ条目
+      description: FAQ
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 批量操作请求
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQBatchUpsertPayload'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQBatchUpsertPayload'
       produces:
       - application/json
       responses:
         "200":
-          description: 任务ID
+          description: ID
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 批量更新/插入FAQ条目
+      summary: /FAQ
       tags:
-      - FAQ管理
+      - FAQ
   /knowledge-bases/{id}/faq/entries/{entry_id}:
     get:
       consumes:
       - application/json
-      description: 根据ID获取单个FAQ条目的详情
+      description: IDFAQ
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: FAQ条目ID
+      - description: FAQID
         in: path
         name: entry_id
         required: true
@@ -3033,70 +3033,70 @@ paths:
       - application/json
       responses:
         "200":
-          description: FAQ条目详情
+          description: FAQ
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "404":
-          description: 条目不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取FAQ条目详情
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
     put:
       consumes:
       - application/json
-      description: 更新指定的FAQ条目
+      description: FAQ
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: FAQ条目ID
+      - description: FAQID
         in: path
         name: entry_id
         required: true
         type: string
-      - description: FAQ条目
+      - description: FAQ
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryPayload'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryPayload'
       produces:
       - application/json
       responses:
         "200":
-          description: 更新成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新FAQ条目
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
   /knowledge-bases/{id}/faq/entries/export:
     get:
       consumes:
       - application/json
-      description: 将所有FAQ条目导出为CSV文件
+      description: FAQCSV
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -3105,66 +3105,66 @@ paths:
       - text/csv
       responses:
         "200":
-          description: CSV文件
+          description: CSV
           schema:
             type: file
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 导出FAQ条目
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
   /knowledge-bases/{id}/faq/entries/fields:
     put:
       consumes:
       - application/json
-      description: 批量更新FAQ条目的多个字段（is_enabled, is_recommended, tag_id）
+      description: FAQ（is_enabled, is_recommended, tag_id）
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 字段更新请求
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryFieldsBatchUpdate'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryFieldsBatchUpdate'
       produces:
       - application/json
       responses:
         "200":
-          description: 更新成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 批量更新FAQ字段
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
   /knowledge-bases/{id}/faq/entries/tags:
     put:
       consumes:
       - application/json
-      description: 批量更新FAQ条目的标签
+      description: FAQ
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 标签更新请求
+      - description: 
         in: body
         name: request
         required: true
@@ -3174,153 +3174,153 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 批量更新FAQ标签
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
   /knowledge-bases/{id}/faq/entry:
     post:
       consumes:
       - application/json
-      description: 同步创建单个FAQ条目
+      description: FAQ
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: FAQ条目
+      - description: FAQ
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQEntryPayload'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQEntryPayload'
       produces:
       - application/json
       responses:
         "200":
-          description: 创建的FAQ条目
+          description: FAQ
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 创建单个FAQ条目
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
   /knowledge-bases/{id}/faq/search:
     post:
       consumes:
       - application/json
-      description: 使用混合搜索在FAQ中搜索
+      description: FAQ
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 搜索请求
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.FAQSearchRequest'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.FAQSearchRequest'
       produces:
       - application/json
       responses:
         "200":
-          description: 搜索结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 搜索FAQ
+      summary: FAQ
       tags:
-      - FAQ管理
+      - FAQ
   /knowledge-bases/{id}/hybrid-search:
     get:
       consumes:
       - application/json
-      description: 在知识库中执行向量和关键词混合搜索
+      description: 
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 搜索参数
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.SearchParams'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.SearchParams'
       produces:
       - application/json
       responses:
         "200":
-          description: 搜索结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 混合搜索
+      summary: 
       tags:
-      - 知识库
+      - 
   /knowledge-bases/{id}/knowledge:
     get:
       consumes:
       - application/json
-      description: 获取知识库下的知识列表，支持分页和筛选
+      description: ，
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 页码
+      - description: 
         in: query
         name: page
         type: integer
-      - description: 每页数量
+      - description: 
         in: query
         name: page_size
         type: integer
-      - description: 标签ID筛选
+      - description: ID
         in: query
         name: tag_id
         type: string
-      - description: 关键词搜索
+      - description: 
         in: query
         name: keyword
         type: string
-      - description: 文件类型筛选
+      - description: 
         in: query
         name: file_type
         type: string
@@ -3328,45 +3328,45 @@ paths:
       - application/json
       responses:
         "200":
-          description: 知识列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取知识列表
+      summary: 
       tags:
-      - 知识管理
+      - 
   /knowledge-bases/{id}/knowledge/file:
     post:
       consumes:
       - multipart/form-data
-      description: 上传文件并创建知识条目
+      description: 
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 上传的文件
+      - description: 
         in: formData
         name: file
         required: true
         type: file
-      - description: 自定义文件名
+      - description: 
         in: formData
         name: fileName
         type: string
-      - description: 元数据JSON
+      - description: JSON
         in: formData
         name: metadata
         type: string
-      - description: 启用多模态处理
+      - description: 
         in: formData
         name: enable_multimodel
         type: boolean
@@ -3374,72 +3374,72 @@ paths:
       - application/json
       responses:
         "200":
-          description: 创建的知识
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "409":
-          description: 文件重复
+          description: 
           schema:
             additionalProperties: true
             type: object
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 从文件创建知识
+      summary: 
       tags:
-      - 知识管理
+      - 
   /knowledge-bases/{id}/knowledge/manual:
     post:
       consumes:
       - application/json
-      description: 手工录入Markdown格式的知识内容
+      description: Markdown
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 手工知识内容
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ManualKnowledgePayload'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ManualKnowledgePayload'
       produces:
       - application/json
       responses:
         "200":
-          description: 创建的知识
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 手工创建知识
+      summary: 
       tags:
-      - 知识管理
+      - 
   /knowledge-bases/{id}/knowledge/url:
     post:
       consumes:
       - application/json
-      description: 从指定URL抓取内容并创建知识条目
+      description: URL
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: URL请求
+      - description: URL
         in: body
         name: request
         required: true
@@ -3456,45 +3456,45 @@ paths:
       - application/json
       responses:
         "201":
-          description: 创建的知识
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "409":
-          description: URL重复
+          description: URL
           schema:
             additionalProperties: true
             type: object
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 从URL创建知识
+      summary: URL
       tags:
-      - 知识管理
+      - 
   /knowledge-bases/{id}/tags:
     get:
       consumes:
       - application/json
-      description: 获取知识库下的所有标签及统计信息
+      description: 
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 页码
+      - description: 
         in: query
         name: page
         type: integer
-      - description: 每页数量
+      - description: 
         in: query
         name: page_size
         type: integer
-      - description: 关键词搜索
+      - description: 
         in: query
         name: keyword
         type: string
@@ -3502,31 +3502,31 @@ paths:
       - application/json
       responses:
         "200":
-          description: 标签列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取标签列表
+      summary: 
       tags:
-      - 标签管理
+      - 
     post:
       consumes:
       - application/json
-      description: 在知识库下创建新标签
+      description: 
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 标签信息
+      - description: 
         in: body
         name: request
         required: true
@@ -3543,41 +3543,41 @@ paths:
       - application/json
       responses:
         "200":
-          description: 创建的标签
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 创建标签
+      summary: 
       tags:
-      - 标签管理
+      - 
   /knowledge-bases/{id}/tags/{tag_id}:
     delete:
       consumes:
       - application/json
-      description: 删除标签，可使用force=true强制删除被引用的标签，content_only=true仅删除标签下的内容而保留标签本身
+      description: ，force=true，content_only=true
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 标签ID
+      - description: ID
         in: path
         name: tag_id
         required: true
         type: string
-      - description: 强制删除
+      - description: 
         in: query
         name: force
         type: boolean
-      - description: 仅删除内容，保留标签
+      - description: ，
         in: query
         name: content_only
         type: boolean
@@ -3585,36 +3585,36 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除标签
+      summary: 
       tags:
-      - 标签管理
+      - 
     put:
       consumes:
       - application/json
-      description: 更新标签信息
+      description: 
       parameters:
-      - description: 知识库ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 标签ID
+      - description: ID
         in: path
         name: tag_id
         required: true
         type: string
-      - description: 标签更新信息
+      - description: 
         in: body
         name: request
         required: true
@@ -3624,27 +3624,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新后的标签
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新标签
+      summary: 
       tags:
-      - 标签管理
+      - 
   /knowledge-bases/copy:
     post:
       consumes:
       - application/json
-      description: 将一个知识库的内容复制到另一个知识库（异步任务）
+      description: （）
       parameters:
-      - description: 复制请求
+      - description: 
         in: body
         name: request
         required: true
@@ -3654,27 +3654,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 任务ID
+          description: ID
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 复制知识库
+      summary: 
       tags:
-      - 知识库
+      - 
   /knowledge-bases/copy/progress/{task_id}:
     get:
       consumes:
       - application/json
-      description: 获取知识库复制任务的进度
+      description: 
       parameters:
-      - description: 任务ID
+      - description: ID
         in: path
         name: task_id
         required: true
@@ -3683,27 +3683,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 进度信息
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 任务不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取知识库复制进度
+      summary: 
       tags:
-      - 知识库
+      - 
   /knowledge/{id}:
     delete:
       consumes:
       - application/json
-      description: 根据ID删除知识条目
+      description: ID
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -3712,26 +3712,26 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除知识
+      summary: 
       tags:
-      - 知识管理
+      - 
     get:
       consumes:
       - application/json
-      description: 根据ID获取知识条目详情
+      description: ID
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -3740,65 +3740,65 @@ paths:
       - application/json
       responses:
         "200":
-          description: 知识详情
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "404":
-          description: 知识不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取知识详情
+      summary: 
       tags:
-      - 知识管理
+      - 
     put:
       consumes:
       - application/json
-      description: 更新知识条目信息
+      description: 
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 知识信息
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.Knowledge'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Knowledge'
       produces:
       - application/json
       responses:
         "200":
-          description: 更新成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新知识
+      summary: 
       tags:
-      - 知识管理
+      - 
   /knowledge/{id}/download:
     get:
       consumes:
       - application/json
-      description: 下载知识条目关联的原始文件
+      description: 
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -3807,27 +3807,27 @@ paths:
       - application/octet-stream
       responses:
         "200":
-          description: 文件内容
+          description: 
           schema:
             type: file
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 下载知识文件
+      summary: 
       tags:
-      - 知识管理
+      - 
   /knowledge/batch:
     get:
       consumes:
       - application/json
-      description: 根据ID列表批量获取知识条目
+      description: ID
       parameters:
       - collectionFormat: csv
-        description: 知识ID列表
+        description: ID
         in: query
         items:
           type: string
@@ -3838,37 +3838,37 @@ paths:
       - application/json
       responses:
         "200":
-          description: 知识列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 批量获取知识
+      summary: 
       tags:
-      - 知识管理
+      - 
   /knowledge/image/{id}/{chunk_id}:
     put:
       consumes:
       - application/json
-      description: 更新知识分块的图像信息
+      description: 
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 分块ID
+      - description: ID
         in: path
         name: chunk_id
         required: true
         type: string
-      - description: 图像信息
+      - description: 
         in: body
         name: request
         required: true
@@ -3881,55 +3881,55 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新图像信息
+      summary: 
       tags:
-      - 知识管理
+      - 
   /knowledge/manual/{id}:
     put:
       consumes:
       - application/json
-      description: 更新手工录入的Markdown知识内容
+      description: Markdown
       parameters:
-      - description: 知识ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 手工知识内容
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.ManualKnowledgePayload'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.ManualKnowledgePayload'
       produces:
       - application/json
       responses:
         "200":
-          description: 更新后的知识
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新手工知识
+      summary: 
       tags:
-      - 知识管理
+      - 
   /knowledge/search:
     get:
       consumes:
@@ -3959,7 +3959,7 @@ paths:
         "400":
           description: Invalid request
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
@@ -3970,9 +3970,9 @@ paths:
     put:
       consumes:
       - application/json
-      description: 批量更新知识条目的标签
+      description: 
       parameters:
-      - description: 标签更新请求
+      - description: 
         in: body
         name: request
         required: true
@@ -3982,79 +3982,79 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 批量更新知识标签
+      summary: 
       tags:
-      - 知识管理
+      - 
   /mcp-services:
     get:
       consumes:
       - application/json
-      description: 获取当前租户的所有MCP服务
+      description: MCP
       produces:
       - application/json
       responses:
         "200":
-          description: MCP服务列表
+          description: MCP
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取MCP服务列表
+      summary: MCP
       tags:
-      - MCP服务
+      - MCP
     post:
       consumes:
       - application/json
-      description: 创建新的MCP服务配置
+      description: MCP
       parameters:
-      - description: MCP服务配置
+      - description: MCP
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.MCPService'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.MCPService'
       produces:
       - application/json
       responses:
         "200":
-          description: 创建的MCP服务
+          description: MCP
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 创建MCP服务
+      summary: MCP
       tags:
-      - MCP服务
+      - MCP
   /mcp-services/{id}:
     delete:
       consumes:
       - application/json
-      description: 删除指定的MCP服务
+      description: MCP
       parameters:
-      - description: MCP服务ID
+      - description: MCPID
         in: path
         name: id
         required: true
@@ -4063,26 +4063,26 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "500":
-          description: 服务器错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除MCP服务
+      summary: MCP
       tags:
-      - MCP服务
+      - MCP
     get:
       consumes:
       - application/json
-      description: 根据ID获取MCP服务详情
+      description: IDMCP
       parameters:
-      - description: MCP服务ID
+      - description: MCPID
         in: path
         name: id
         required: true
@@ -4091,31 +4091,31 @@ paths:
       - application/json
       responses:
         "200":
-          description: MCP服务详情
+          description: MCP
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 服务不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取MCP服务详情
+      summary: MCP
       tags:
-      - MCP服务
+      - MCP
     put:
       consumes:
       - application/json
-      description: 更新MCP服务配置
+      description: MCP
       parameters:
-      - description: MCP服务ID
+      - description: MCPID
         in: path
         name: id
         required: true
         type: string
-      - description: 更新字段
+      - description: 
         in: body
         name: request
         required: true
@@ -4125,27 +4125,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新后的MCP服务
+          description: MCP
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新MCP服务
+      summary: MCP
       tags:
-      - MCP服务
+      - MCP
   /mcp-services/{id}/resources:
     get:
       consumes:
       - application/json
-      description: 获取MCP服务提供的资源列表
+      description: MCP
       parameters:
-      - description: MCP服务ID
+      - description: MCPID
         in: path
         name: id
         required: true
@@ -4154,27 +4154,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 资源列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "500":
-          description: 服务器错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取MCP服务资源列表
+      summary: MCP
       tags:
-      - MCP服务
+      - MCP
   /mcp-services/{id}/test:
     post:
       consumes:
       - application/json
-      description: 测试MCP服务是否可以正常连接
+      description: MCP
       parameters:
-      - description: MCP服务ID
+      - description: MCPID
         in: path
         name: id
         required: true
@@ -4183,27 +4183,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 测试结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 测试MCP服务连接
+      summary: MCP
       tags:
-      - MCP服务
+      - MCP
   /mcp-services/{id}/tools:
     get:
       consumes:
       - application/json
-      description: 获取MCP服务提供的工具列表
+      description: MCP
       parameters:
-      - description: MCP服务ID
+      - description: MCPID
         in: path
         name: id
         required: true
@@ -4212,32 +4212,32 @@ paths:
       - application/json
       responses:
         "200":
-          description: 工具列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "500":
-          description: 服务器错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取MCP服务工具列表
+      summary: MCP
       tags:
-      - MCP服务
+      - MCP
   /messages/{session_id}/{id}:
     delete:
       consumes:
       - application/json
-      description: 从会话中删除指定消息
+      description: 
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: session_id
         required: true
         type: string
-      - description: 消息ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -4246,37 +4246,37 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "500":
-          description: 服务器错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除消息
+      summary: 
       tags:
-      - 消息
+      - 
   /messages/{session_id}/load:
     get:
       consumes:
       - application/json
-      description: 加载会话的消息历史，支持分页和时间筛选
+      description: ，
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: session_id
         required: true
         type: string
       - default: 20
-        description: 返回数量
+        description: 
         in: query
         name: limit
         type: integer
-      - description: 在此时间之前的消息（RFC3339Nano格式）
+      - description: （RFC3339Nano）
         in: query
         name: before_time
         type: string
@@ -4284,49 +4284,49 @@ paths:
       - application/json
       responses:
         "200":
-          description: 消息列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 加载消息历史
+      summary: 
       tags:
-      - 消息
+      - 
   /models:
     get:
       consumes:
       - application/json
-      description: 获取当前租户的所有模型
+      description: 
       produces:
       - application/json
       responses:
         "200":
-          description: 模型列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取模型列表
+      summary: 
       tags:
-      - 模型管理
+      - 
     post:
       consumes:
       - application/json
-      description: 创建新的模型配置
+      description: 
       parameters:
-      - description: 模型信息
+      - description: 
         in: body
         name: request
         required: true
@@ -4336,27 +4336,27 @@ paths:
       - application/json
       responses:
         "201":
-          description: 创建的模型
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 创建模型
+      summary: 
       tags:
-      - 模型管理
+      - 
   /models/{id}:
     delete:
       consumes:
       - application/json
-      description: 删除指定的模型
+      description: 
       parameters:
-      - description: 模型ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -4365,26 +4365,26 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 模型不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除模型
+      summary: 
       tags:
-      - 模型管理
+      - 
     get:
       consumes:
       - application/json
-      description: 根据ID获取模型详情
+      description: ID
       parameters:
-      - description: 模型ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -4393,31 +4393,31 @@ paths:
       - application/json
       responses:
         "200":
-          description: 模型详情
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 模型不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取模型详情
+      summary: 
       tags:
-      - 模型管理
+      - 
     put:
       consumes:
       - application/json
-      description: 更新模型配置信息
+      description: 
       parameters:
-      - description: 模型ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 更新信息
+      - description: 
         in: body
         name: request
         required: true
@@ -4427,31 +4427,31 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新后的模型
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 模型不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新模型
+      summary: 
       tags:
-      - 模型管理
+      - 
   /sessions:
     get:
       consumes:
       - application/json
-      description: 获取当前租户的会话列表，支持分页
+      description: ，
       parameters:
-      - description: 页码
+      - description: 
         in: query
         name: page
         type: integer
-      - description: 每页数量
+      - description: 
         in: query
         name: page_size
         type: integer
@@ -4459,26 +4459,26 @@ paths:
       - application/json
       responses:
         "200":
-          description: 会话列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取会话列表
+      summary: 
       tags:
-      - 会话
+      - 
     post:
       consumes:
       - application/json
-      description: 创建新的对话会话
+      description: 
       parameters:
-      - description: 会话创建请求
+      - description: 
         in: body
         name: request
         required: true
@@ -4488,27 +4488,27 @@ paths:
       - application/json
       responses:
         "201":
-          description: 创建的会话
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 创建会话
+      summary: 
       tags:
-      - 会话
+      - 
   /sessions/{id}:
     delete:
       consumes:
       - application/json
-      description: 删除指定的会话
+      description: 
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -4517,26 +4517,26 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 会话不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 删除会话
+      summary: 
       tags:
-      - 会话
+      - 
     get:
       consumes:
       - application/json
-      description: 根据ID获取会话详情
+      description: ID
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -4545,66 +4545,66 @@ paths:
       - application/json
       responses:
         "200":
-          description: 会话详情
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 会话不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取会话详情
+      summary: 
       tags:
-      - 会话
+      - 
     put:
       consumes:
       - application/json
-      description: 更新会话属性
+      description: 
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: id
         required: true
         type: string
-      - description: 会话信息
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.Session'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Session'
       produces:
       - application/json
       responses:
         "200":
-          description: 更新后的会话
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 会话不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新会话
+      summary: 
       tags:
-      - 会话
+      - 
   /sessions/{session_id}/agent-qa:
     post:
       consumes:
       - application/json
-      description: 基于Agent的智能问答，支持多轮对话和SSE流式响应
+      description: Agent，SSE
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: session_id
         required: true
         type: string
-      - description: 问答请求
+      - description: 
         in: body
         name: request
         required: true
@@ -4614,32 +4614,32 @@ paths:
       - text/event-stream
       responses:
         "200":
-          description: 问答结果（SSE流）
+          description: （SSE）
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: Agent问答
+      summary: Agent
       tags:
-      - 问答
+      - 
   /sessions/{session_id}/continue:
     get:
       consumes:
       - application/json
-      description: 继续获取正在进行的流式响应
+      description: 
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: session_id
         required: true
         type: string
-      - description: 消息ID
+      - description: ID
         in: query
         name: message_id
         required: true
@@ -4648,32 +4648,32 @@ paths:
       - text/event-stream
       responses:
         "200":
-          description: 流式响应
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 会话或消息不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 继续流式响应
+      summary: 
       tags:
-      - 问答
+      - 
   /sessions/{session_id}/knowledge-qa:
     post:
       consumes:
       - application/json
-      description: 基于知识库的问答（使用LLM总结），支持SSE流式响应
+      description: （LLM），SSE
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: session_id
         required: true
         type: string
-      - description: 问答请求
+      - description: 
         in: body
         name: request
         required: true
@@ -4683,32 +4683,32 @@ paths:
       - text/event-stream
       responses:
         "200":
-          description: 问答结果（SSE流）
+          description: （SSE）
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 知识问答
+      summary: 
       tags:
-      - 问答
+      - 
   /sessions/{session_id}/stop:
     post:
       consumes:
       - application/json
-      description: 停止当前正在进行的生成任务
+      description: 
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: session_id
         required: true
         type: string
-      - description: 停止请求
+      - description: 
         in: body
         name: request
         required: true
@@ -4718,32 +4718,32 @@ paths:
       - application/json
       responses:
         "200":
-          description: 停止成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "404":
-          description: 会话或消息不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 停止生成
+      summary: 
       tags:
-      - 问答
+      - 
   /sessions/{session_id}/title:
     post:
       consumes:
       - application/json
-      description: 根据消息内容自动生成会话标题
+      description: 
       parameters:
-      - description: 会话ID
+      - description: ID
         in: path
         name: session_id
         required: true
         type: string
-      - description: 生成请求
+      - description: 
         in: body
         name: request
         required: true
@@ -4753,27 +4753,27 @@ paths:
       - application/json
       responses:
         "200":
-          description: 生成的标题
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 生成会话标题
+      summary: 
       tags:
-      - 会话
+      - 
   /sessions/search:
     post:
       consumes:
       - application/json
-      description: 在知识库中搜索（不使用LLM总结）
+      description: （LLM）
       parameters:
-      - description: 搜索请求
+      - description: 
         in: body
         name: request
         required: true
@@ -4783,92 +4783,92 @@ paths:
       - application/json
       responses:
         "200":
-          description: 搜索结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 知识搜索
+      summary: 
       tags:
-      - 问答
+      - 
   /system/info:
     get:
       consumes:
       - application/json
-      description: 获取系统版本、构建信息和引擎配置
+      description: 、
       produces:
       - application/json
       responses:
         "200":
-          description: 系统信息
+          description: 
           schema:
             $ref: '#/definitions/internal_handler.GetSystemInfoResponse'
-      summary: 获取系统信息
+      summary: 
       tags:
-      - 系统
+      - 
   /tenants:
     get:
       consumes:
       - application/json
-      description: 获取当前用户可访问的租户列表
+      description: 
       produces:
       - application/json
       responses:
         "200":
-          description: 租户列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "500":
-          description: 服务器错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
-      summary: 获取租户列表
+      summary: 
       tags:
-      - 租户管理
+      - 
     post:
       consumes:
       - application/json
-      description: 创建新的租户
+      description: 
       parameters:
-      - description: 租户信息
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant'
       produces:
       - application/json
       responses:
         "201":
-          description: 创建的租户
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
-      summary: 创建租户
+      summary: 
       tags:
-      - 租户管理
+      - 
   /tenants/{id}:
     delete:
       consumes:
       - application/json
-      description: 删除指定的租户
+      description: 
       parameters:
-      - description: 租户ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -4877,25 +4877,25 @@ paths:
       - application/json
       responses:
         "200":
-          description: 删除成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
-      summary: 删除租户
+      summary: 
       tags:
-      - 租户管理
+      - 
     get:
       consumes:
       - application/json
-      description: 根据ID获取租户详情
+      description: ID
       parameters:
-      - description: 租户ID
+      - description: ID
         in: path
         name: id
         required: true
@@ -4904,86 +4904,86 @@ paths:
       - application/json
       responses:
         "200":
-          description: 租户详情
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
         "404":
-          description: 租户不存在
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取租户详情
+      summary: 
       tags:
-      - 租户管理
+      - 
     put:
       consumes:
       - application/json
-      description: 更新租户信息
+      description: 
       parameters:
-      - description: 租户ID
+      - description: ID
         in: path
         name: id
         required: true
         type: integer
-      - description: 租户信息
+      - description: 
         in: body
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_Tencent_WeKnora_internal_types.Tenant'
+          $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_types.Tenant'
       produces:
       - application/json
       responses:
         "200":
-          description: 更新后的租户
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
-      summary: 更新租户
+      summary: 
       tags:
-      - 租户管理
+      - 
   /tenants/all:
     get:
       consumes:
       - application/json
-      description: 获取系统中所有租户（需要跨租户访问权限）
+      description: （）
       produces:
       - application/json
       responses:
         "200":
-          description: 所有租户列表
+          description: 
           schema:
             additionalProperties: true
             type: object
         "403":
-          description: 权限不足
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
-      summary: 获取所有租户列表
+      summary: 
       tags:
-      - 租户管理
+      - 
   /tenants/kv/{key}:
     get:
       consumes:
       - application/json
-      description: 获取租户级别的KV配置（支持agent-config、web-search-config、conversation-config）
+      description: KV（agent-config、web-search-config、conversation-config）
       parameters:
-      - description: 配置键名
+      - description: 
         in: path
         name: key
         required: true
@@ -4992,31 +4992,31 @@ paths:
       - application/json
       responses:
         "200":
-          description: 配置值
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 不支持的键
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取租户KV配置
+      summary: KV
       tags:
-      - 租户管理
+      - 
     put:
       consumes:
       - application/json
-      description: 更新租户级别的KV配置（支持agent-config、web-search-config、conversation-config）
+      description: KV（agent-config、web-search-config、conversation-config）
       parameters:
-      - description: 配置键名
+      - description: 
         in: path
         name: key
         required: true
         type: string
-      - description: 配置值
+      - description: 
         in: body
         name: request
         required: true
@@ -5026,110 +5026,110 @@ paths:
       - application/json
       responses:
         "200":
-          description: 更新成功
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 不支持的键
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 更新租户KV配置
+      summary: KV
       tags:
-      - 租户管理
+      - 
   /tenants/kv/agent-config:
     get:
       consumes:
       - application/json
-      description: 获取租户的全局Agent配置（默认应用于所有会话）
+      description: Agent（）
       produces:
       - application/json
       responses:
         "200":
-          description: Agent配置
+          description: Agent
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取租户Agent配置
+      summary: Agent
       tags:
-      - 租户管理
+      - 
   /tenants/kv/conversation-config:
     get:
       consumes:
       - application/json
-      description: 获取租户的全局对话配置（默认应用于普通模式会话）
+      description: （）
       produces:
       - application/json
       responses:
         "200":
-          description: 对话配置
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取租户对话配置
+      summary: 
       tags:
-      - 租户管理
+      - 
   /tenants/kv/web-search-config:
     get:
       consumes:
       - application/json
-      description: 获取租户的网络搜索配置
+      description: 
       produces:
       - application/json
       responses:
         "200":
-          description: 网络搜索配置
+          description: 
           schema:
             additionalProperties: true
             type: object
         "400":
-          description: 请求参数错误
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 获取租户网络搜索配置
+      summary: 
       tags:
-      - 租户管理
+      - 
   /tenants/search:
     get:
       consumes:
       - application/json
-      description: 分页搜索租户（需要跨租户访问权限）
+      description: （）
       parameters:
-      - description: 搜索关键词
+      - description: 
         in: query
         name: keyword
         type: string
-      - description: 租户ID筛选
+      - description: ID
         in: query
         name: tenant_id
         type: integer
       - default: 1
-        description: 页码
+        description: 
         in: query
         name: page
         type: integer
       - default: 20
-        description: 每页数量
+        description: 
         in: query
         name: page_size
         type: integer
@@ -5137,20 +5137,20 @@ paths:
       - application/json
       responses:
         "200":
-          description: 搜索结果
+          description: 
           schema:
             additionalProperties: true
             type: object
         "403":
-          description: 权限不足
+          description: 
           schema:
-            $ref: '#/definitions/github_com_Tencent_WeKnora_internal_errors.AppError'
+            $ref: '#/definitions/github_com_Tencent_OLD-MONKEY_internal_errors.AppError'
       security:
       - Bearer: []
       - ApiKeyAuth: []
-      summary: 搜索租户
+      summary: 
       tags:
-      - 租户管理
+      - 
   /web-search/providers:
     get:
       consumes:
@@ -5172,12 +5172,12 @@ paths:
       - web-search
 securityDefinitions:
   ApiKeyAuth:
-    description: 租户身份认证：输入 sk- 开头的 API Key
+    description: ： sk-  API Key
     in: header
     name: X-API-Key
     type: apiKey
   Bearer:
-    description: 用户登录认证：输入 Bearer {token} 格式的 JWT 令牌
+    description: ： Bearer {token}  JWT 
     in: header
     name: Authorization
     type: apiKey

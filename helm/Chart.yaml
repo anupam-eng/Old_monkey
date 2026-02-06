@@ -1,16 +1,16 @@
 apiVersion: v2
-name: weknora
+name: old-monkey
 description: |
-  WeKnora - AI-powered Knowledge RAG Platform for building intelligent knowledge bases
+  OLD-MONKEY - AI-powered Knowledge RAG Platform for building intelligent knowledge bases
   with document parsing, vector search, and LLM integration.
 type: application
 version: 0.1.0
 appVersion: "v0.2.6"
 kubeVersion: ">=1.25.0-0"
-home: https://github.com/Tencent/WeKnora
-icon: https://raw.githubusercontent.com/Tencent/WeKnora/main/docs/images/logo.png
+home: https://github.com/Tencent/OLD-MONKEY
+icon: https://raw.githubusercontent.com/Tencent/OLD-MONKEY/main/docs/images/logo.png
 sources:
-  - https://github.com/Tencent/WeKnora
+  - https://github.com/Tencent/OLD-MONKEY
 keywords:
   - ai
   - rag
@@ -20,7 +20,7 @@ keywords:
   - vector-search
   - chatbot
 maintainers:
-  - name: WeKnora Community
-    url: https://github.com/Tencent/WeKnora
+  - name: OLD-MONKEY Community
+    url: https://github.com/Tencent/OLD-MONKEY
 annotations:
   artifacthub.io/license: MIT

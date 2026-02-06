@@ -8,14 +8,15 @@ import (
 	"encoding/base64"
 	"encoding/binary"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 )
 
 var apiKeySecret = func() []byte {
@@ -214,7 +215,14 @@ func (r *tenantService) generateApiKey(tenantID uint64) string {
 	binary.LittleEndian.PutUint64(idBytes, uint64(tenantID))
 
 	// 2. Encrypt tenant_id using AES-GCM
-	block, err := aes.NewCipher(apiKeySecret())
+	// Validate AES key length early to provide a clearer error message.
+	key := apiKeySecret()
+	klen := len(key)
+	if klen != 16 && klen != 24 && klen != 32 {
+		panic(fmt.Sprintf("TENANT_AES_KEY must be 16, 24, or 32 bytes long; got %d bytes. Please set TENANT_AES_KEY to a valid length.", klen))
+	}
+
+	block, err := aes.NewCipher(key)
 	if err != nil {
 		panic("Failed to create AES cipher: " + err.Error())
 	}
@@ -325,4 +333,45 @@ func (s *tenantService) GetTenantByIDForUser(ctx context.Context, tenantID uint6
 	}
 
 	return tenant, nil
+}
+
+// UpdateDefaultKBConfig updates the default knowledge base configuration for a tenant
+func (s *tenantService) UpdateDefaultKBConfig(ctx context.Context, tenantID uint64, config *types.DefaultKBConfig) error {
+	logger.Infof(ctx, "Updating default KB config for tenant: %d", tenantID)
+	
+	tenant, err := s.repo.GetTenantByID(ctx, tenantID)
+	if err != nil {
+		logger.ErrorWithFields(ctx, err, map[string]interface{}{
+			"tenant_id": tenantID,
+		})
+		return err
+	}
+	
+	tenant.DefaultKBConfig = config
+	tenant.UpdatedAt = time.Now()
+	
+	if err := s.repo.UpdateTenant(ctx, tenant); err != nil {
+		logger.ErrorWithFields(ctx, err, map[string]interface{}{
+			"tenant_id": tenantID,
+		})
+		return err
+	}
+	
+	logger.Infof(ctx, "Default KB config updated successfully for tenant: %d", tenantID)
+	return nil
+}
+
+// GetDefaultKBConfig retrieves the default KB configuration for a tenant
+func (s *tenantService) GetDefaultKBConfig(ctx context.Context, tenantID uint64) (*types.DefaultKBConfig, error) {
+	logger.Infof(ctx, "Getting default KB config for tenant: %d", tenantID)
+	
+	tenant, err := s.repo.GetTenantByID(ctx, tenantID)
+	if err != nil {
+		logger.ErrorWithFields(ctx, err, map[string]interface{}{
+			"tenant_id": tenantID,
+		})
+		return nil, err
+	}
+	
+	return tenant.DefaultKBConfig, nil
 }

@@ -5,11 +5,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
+	secutils "github.com/Tencent/OLD-MONKEY/internal/utils"
 )
 
 // FAQHandler handles FAQ knowledge base operations.
@@ -23,20 +23,20 @@ func NewFAQHandler(knowledgeService interfaces.KnowledgeService) *FAQHandler {
 }
 
 // ListEntries godoc
-// @Summary      获取FAQ条目列表
-// @Description  获取知识库下的FAQ条目列表，支持分页和筛选
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  FAQ，
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        id           path      string  true   "知识库ID"
-// @Param        page         query     int     false  "页码"
-// @Param        page_size    query     int     false  "每页数量"
-// @Param        tag_id       query     string  false  "标签ID筛选"
-// @Param        keyword      query     string  false  "关键词搜索"
-// @Param        search_field query     string  false  "搜索字段: standard_question(标准问题), similar_questions(相似问法), answers(答案), 默认搜索全部"
-// @Param        sort_order   query     string  false  "排序方式: asc(按更新时间正序), 默认按更新时间倒序"
-// @Success      200        {object}  map[string]interface{}  "FAQ列表"
-// @Failure      400        {object}  errors.AppError         "请求参数错误"
+// @Param        id           path      string  true   "ID"
+// @Param        page         query     int     false  ""
+// @Param        page_size    query     int     false  ""
+// @Param        tag_id       query     string  false  "ID"
+// @Param        keyword      query     string  false  ""
+// @Param        search_field query     string  false  ": standard_question(), similar_questions(), answers(), "
+// @Param        sort_order   query     string  false  ": asc(), "
+// @Success      200        {object}  map[string]interface{}  "FAQ"
+// @Failure      400        {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/entries [get]
@@ -45,7 +45,7 @@ func (h *FAQHandler) ListEntries(c *gin.Context) {
 	var page types.Pagination
 	if err := c.ShouldBindQuery(&page); err != nil {
 		logger.Error(ctx, "Failed to bind pagination query", err)
-		c.Error(errors.NewBadRequestError("分页参数不合法").WithDetails(err.Error()))
+		c.Error(errors.NewBadRequestError("").WithDetails(err.Error()))
 		return
 	}
 
@@ -68,15 +68,15 @@ func (h *FAQHandler) ListEntries(c *gin.Context) {
 }
 
 // UpsertEntries godoc
-// @Summary      批量更新/插入FAQ条目
-// @Description  异步批量更新或插入FAQ条目
-// @Tags         FAQ管理
+// @Summary      /FAQ
+// @Description  FAQ
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string                    true  "知识库ID"
-// @Param        request  body      types.FAQBatchUpsertPayload  true  "批量操作请求"
-// @Success      200      {object}  map[string]interface{}    "任务ID"
-// @Failure      400      {object}  errors.AppError           "请求参数错误"
+// @Param        id       path      string                    true  "ID"
+// @Param        request  body      types.FAQBatchUpsertPayload  true  ""
+// @Success      200      {object}  map[string]interface{}    "ID"
+// @Failure      400      {object}  errors.AppError           ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/entries [post]
@@ -85,7 +85,7 @@ func (h *FAQHandler) UpsertEntries(c *gin.Context) {
 	var req types.FAQBatchUpsertPayload
 	if err := c.ShouldBindJSON(&req); err != nil {
 		logger.Error(ctx, "Failed to bind FAQ upsert payload", err)
-		c.Error(errors.NewBadRequestError("请求参数不合法").WithDetails(err.Error()))
+		c.Error(errors.NewBadRequestError("").WithDetails(err.Error()))
 		return
 	}
 
@@ -105,15 +105,15 @@ func (h *FAQHandler) UpsertEntries(c *gin.Context) {
 }
 
 // CreateEntry godoc
-// @Summary      创建单个FAQ条目
-// @Description  同步创建单个FAQ条目
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  FAQ
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string                true  "知识库ID"
-// @Param        request  body      types.FAQEntryPayload true  "FAQ条目"
-// @Success      200      {object}  map[string]interface{}  "创建的FAQ条目"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        id       path      string                true  "ID"
+// @Param        request  body      types.FAQEntryPayload true  "FAQ"
+// @Success      200      {object}  map[string]interface{}  "FAQ"
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/entry [post]
@@ -122,7 +122,7 @@ func (h *FAQHandler) CreateEntry(c *gin.Context) {
 	var req types.FAQEntryPayload
 	if err := c.ShouldBindJSON(&req); err != nil {
 		logger.Error(ctx, "Failed to bind FAQ entry payload", err)
-		c.Error(errors.NewBadRequestError("请求参数不合法").WithDetails(err.Error()))
+		c.Error(errors.NewBadRequestError("").WithDetails(err.Error()))
 		return
 	}
 
@@ -140,16 +140,16 @@ func (h *FAQHandler) CreateEntry(c *gin.Context) {
 }
 
 // UpdateEntry godoc
-// @Summary      更新FAQ条目
-// @Description  更新指定的FAQ条目
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  FAQ
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        id        path      string                true  "知识库ID"
-// @Param        entry_id  path      string                true  "FAQ条目ID"
-// @Param        request   body      types.FAQEntryPayload true  "FAQ条目"
-// @Success      200       {object}  map[string]interface{}  "更新成功"
-// @Failure      400       {object}  errors.AppError         "请求参数错误"
+// @Param        id        path      string                true  "ID"
+// @Param        entry_id  path      string                true  "FAQID"
+// @Param        request   body      types.FAQEntryPayload true  "FAQ"
+// @Success      200       {object}  map[string]interface{}  ""
+// @Failure      400       {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/entries/{entry_id} [put]
@@ -158,7 +158,7 @@ func (h *FAQHandler) UpdateEntry(c *gin.Context) {
 	var req types.FAQEntryPayload
 	if err := c.ShouldBindJSON(&req); err != nil {
 		logger.Error(ctx, "Failed to bind FAQ entry payload", err)
-		c.Error(errors.NewBadRequestError("请求参数不合法").WithDetails(err.Error()))
+		c.Error(errors.NewBadRequestError("").WithDetails(err.Error()))
 		return
 	}
 
@@ -175,15 +175,15 @@ func (h *FAQHandler) UpdateEntry(c *gin.Context) {
 }
 
 // UpdateEntryTagBatch godoc
-// @Summary      批量更新FAQ标签
-// @Description  批量更新FAQ条目的标签
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  FAQ
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string  true  "知识库ID"
-// @Param        request  body      object  true  "标签更新请求"
-// @Success      200      {object}  map[string]interface{}  "更新成功"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        id       path      string  true  "ID"
+// @Param        request  body      object  true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/entries/tags [put]
@@ -192,7 +192,7 @@ func (h *FAQHandler) UpdateEntryTagBatch(c *gin.Context) {
 	var req faqEntryTagBatchRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		logger.Error(ctx, "Failed to bind FAQ entry tag batch payload", err)
-		c.Error(errors.NewBadRequestError("请求参数不合法").WithDetails(err.Error()))
+		c.Error(errors.NewBadRequestError("").WithDetails(err.Error()))
 		return
 	}
 	if err := h.knowledgeService.UpdateFAQEntryTagBatch(ctx,
@@ -207,15 +207,15 @@ func (h *FAQHandler) UpdateEntryTagBatch(c *gin.Context) {
 }
 
 // UpdateEntryFieldsBatch godoc
-// @Summary      批量更新FAQ字段
-// @Description  批量更新FAQ条目的多个字段（is_enabled, is_recommended, tag_id）
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  FAQ（is_enabled, is_recommended, tag_id）
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string                        true  "知识库ID"
-// @Param        request  body      types.FAQEntryFieldsBatchUpdate  true  "字段更新请求"
-// @Success      200      {object}  map[string]interface{}        "更新成功"
-// @Failure      400      {object}  errors.AppError               "请求参数错误"
+// @Param        id       path      string                        true  "ID"
+// @Param        request  body      types.FAQEntryFieldsBatchUpdate  true  ""
+// @Success      200      {object}  map[string]interface{}        ""
+// @Failure      400      {object}  errors.AppError               ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/entries/fields [put]
@@ -224,7 +224,7 @@ func (h *FAQHandler) UpdateEntryFieldsBatch(c *gin.Context) {
 	var req types.FAQEntryFieldsBatchUpdate
 	if err := c.ShouldBindJSON(&req); err != nil {
 		logger.Error(ctx, "Failed to bind FAQ entry fields batch payload", err)
-		c.Error(errors.NewBadRequestError("请求参数不合法").WithDetails(err.Error()))
+		c.Error(errors.NewBadRequestError("").WithDetails(err.Error()))
 		return
 	}
 	if err := h.knowledgeService.UpdateFAQEntryFieldsBatch(ctx,
@@ -249,15 +249,15 @@ type faqEntryTagBatchRequest struct {
 }
 
 // DeleteEntries godoc
-// @Summary      批量删除FAQ条目
-// @Description  批量删除指定的FAQ条目
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  FAQ
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string  true  "知识库ID"
-// @Param        request  body      object{ids=[]string}  true  "要删除的FAQ ID列表"
-// @Success      200      {object}  map[string]interface{}  "删除成功"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        id       path      string  true  "ID"
+// @Param        request  body      object{ids=[]string}  true  "FAQ ID"
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/entries [delete]
@@ -266,7 +266,7 @@ func (h *FAQHandler) DeleteEntries(c *gin.Context) {
 	var req faqDeleteRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		logger.Errorf(ctx, "Failed to bind FAQ delete payload: %s", secutils.SanitizeForLog(err.Error()))
-		c.Error(errors.NewBadRequestError("请求参数不合法").WithDetails(err.Error()))
+		c.Error(errors.NewBadRequestError("").WithDetails(err.Error()))
 		return
 	}
 
@@ -284,15 +284,15 @@ func (h *FAQHandler) DeleteEntries(c *gin.Context) {
 }
 
 // SearchFAQ godoc
-// @Summary      搜索FAQ
-// @Description  使用混合搜索在FAQ中搜索，支持两级优先级标签召回：first_priority_tag_ids优先级最高，second_priority_tag_ids次之
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  FAQ，：first_priority_tag_ids，second_priority_tag_ids
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string                true  "知识库ID"
-// @Param        request  body      types.FAQSearchRequest  true  "搜索请求"
-// @Success      200      {object}  map[string]interface{}  "搜索结果"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        id       path      string                true  "ID"
+// @Param        request  body      types.FAQSearchRequest  true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/search [post]
@@ -301,7 +301,7 @@ func (h *FAQHandler) SearchFAQ(c *gin.Context) {
 	var req types.FAQSearchRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		logger.Error(ctx, "Failed to bind FAQ search payload", err)
-		c.Error(errors.NewBadRequestError("请求参数不合法").WithDetails(err.Error()))
+		c.Error(errors.NewBadRequestError("").WithDetails(err.Error()))
 		return
 	}
 	req.QueryText = secutils.SanitizeForLog(req.QueryText)
@@ -325,14 +325,14 @@ func (h *FAQHandler) SearchFAQ(c *gin.Context) {
 }
 
 // ExportEntries godoc
-// @Summary      导出FAQ条目
-// @Description  将所有FAQ条目导出为CSV文件
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  FAQCSV
+// @Tags         FAQ
 // @Accept       json
 // @Produce      text/csv
-// @Param        id   path      string  true  "知识库ID"
-// @Success      200  {file}    file    "CSV文件"
-// @Failure      400  {object}  errors.AppError  "请求参数错误"
+// @Param        id   path      string  true  "ID"
+// @Success      200  {file}    file    "CSV"
+// @Failure      400  {object}  errors.AppError  ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/entries/export [get]
@@ -356,16 +356,16 @@ func (h *FAQHandler) ExportEntries(c *gin.Context) {
 }
 
 // GetEntry godoc
-// @Summary      获取FAQ条目详情
-// @Description  根据ID获取单个FAQ条目的详情
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  IDFAQ
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        id        path      string  true  "知识库ID"
-// @Param        entry_id  path      string  true  "FAQ条目ID"
-// @Success      200       {object}  map[string]interface{}  "FAQ条目详情"
-// @Failure      400       {object}  errors.AppError         "请求参数错误"
-// @Failure      404       {object}  errors.AppError         "条目不存在"
+// @Param        id        path      string  true  "ID"
+// @Param        entry_id  path      string  true  "FAQID"
+// @Success      200       {object}  map[string]interface{}  "FAQ"
+// @Failure      400       {object}  errors.AppError         ""
+// @Failure      404       {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /knowledge-bases/{id}/faq/entries/{entry_id} [get]
@@ -388,14 +388,14 @@ func (h *FAQHandler) GetEntry(c *gin.Context) {
 }
 
 // GetImportProgress godoc
-// @Summary      获取FAQ导入进度
-// @Description  获取FAQ导入任务的进度
-// @Tags         FAQ管理
+// @Summary      FAQ
+// @Description  FAQ
+// @Tags         FAQ
 // @Accept       json
 // @Produce      json
-// @Param        task_id  path      string  true  "任务ID"
-// @Success      200      {object}  map[string]interface{}  "导入进度"
-// @Failure      404      {object}  errors.AppError         "任务不存在"
+// @Param        task_id  path      string  true  "ID"
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      404      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /faq/import/progress/{task_id} [get]

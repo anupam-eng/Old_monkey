@@ -18,7 +18,7 @@ const { t } = useI18n()
     align-items: center;
 }
 .drag-txt {
-    color: #07c05f;
+    color: #6366f1;
     font-family: "PingFang SC";
     font-size: 24px;
     font-weight: 600;

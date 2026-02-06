@@ -17,18 +17,18 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/docreader/client"
-	"github.com/Tencent/WeKnora/docreader/proto"
-	"github.com/Tencent/WeKnora/internal/application/service/retriever"
-	"github.com/Tencent/WeKnora/internal/config"
-	werrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/tracing"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/docreader/client"
+	"github.com/Tencent/OLD-MONKEY/docreader/proto"
+	"github.com/Tencent/OLD-MONKEY/internal/application/service/retriever"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	werrors "github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/models/chat"
+	"github.com/Tencent/OLD-MONKEY/internal/models/embedding"
+	"github.com/Tencent/OLD-MONKEY/internal/tracing"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
+	secutils "github.com/Tencent/OLD-MONKEY/internal/utils"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 	"github.com/redis/go-redis/v9"
@@ -53,7 +53,7 @@ var (
 )
 
 // knowledgeService implements the knowledge service interface
-// service 实现知识服务接口
+// service 
 type knowledgeService struct {
 	config          *config.Config
 	retrieveEngine  interfaces.RetrieveEngineRegistry
@@ -75,7 +75,7 @@ type knowledgeService struct {
 const (
 	manualContentMaxLength = 200000
 	manualFileExtension    = ".md"
-	faqImportBatchSize     = 50 // 每批处理的FAQ条目数
+	faqImportBatchSize     = 50 // FAQ
 )
 
 // NewKnowledgeService creates a new knowledge service instance
@@ -163,31 +163,31 @@ func (s *knowledgeService) CreateKnowledgeFromFile(ctx context.Context,
 		return nil, err
 	}
 
-	// 检查多模态配置完整性 - 只在图片文件时校验
-	// 检查是否为图片文件
+	//  - 
+	// 
 	if !IsImageType(getFileType(fileName)) {
 		logger.Info(ctx, "Non-image file with multimodal enabled, skipping COS/VLM validation")
 	} else {
-		// 检查COS配置
+		// COS
 		switch kb.StorageConfig.Provider {
 		case "cos":
 			if kb.StorageConfig.SecretID == "" || kb.StorageConfig.SecretKey == "" ||
 				kb.StorageConfig.Region == "" || kb.StorageConfig.BucketName == "" ||
 				kb.StorageConfig.AppID == "" {
 				logger.Error(ctx, "COS configuration incomplete for image multimodal processing")
-				return nil, werrors.NewBadRequestError("上传图片文件需要完整的对象存储配置信息, 请前往系统设置页面进行补全")
+				return nil, werrors.NewBadRequestError(", ")
 			}
 		case "minio":
 			if kb.StorageConfig.BucketName == "" {
 				logger.Error(ctx, "MinIO configuration incomplete for image multimodal processing")
-				return nil, werrors.NewBadRequestError("上传图片文件需要完整的对象存储配置信息, 请前往系统设置页面进行补全")
+				return nil, werrors.NewBadRequestError(", ")
 			}
 		}
 
-		// 检查VLM配置
+		// VLM
 		if !kb.VLMConfig.Enabled || kb.VLMConfig.ModelID == "" {
 			logger.Error(ctx, "VLM model is not configured")
-			return nil, werrors.NewBadRequestError("上传图片文件需要设置VLM模型")
+			return nil, werrors.NewBadRequestError("VLM")
 		}
 
 		logger.Info(ctx, "Image multimodal configuration validation passed")
@@ -249,11 +249,11 @@ func (s *knowledgeService) CreateKnowledgeFromFile(ctx context.Context,
 		metadataJSON = types.JSON(metadataBytes)
 	}
 
-	// 验证文件名安全性
+	// 
 	safeFilename, isValid := secutils.ValidateInput(fileName)
 	if !isValid {
 		logger.Errorf(ctx, "Invalid filename: %s", fileName)
-		return nil, werrors.NewValidationError("文件名包含非法字符")
+		return nil, werrors.NewValidationError("")
 	}
 
 	// Create knowledge record
@@ -330,7 +330,7 @@ func (s *knowledgeService) CreateKnowledgeFromFile(ctx context.Context,
 	payloadBytes, err := json.Marshal(taskPayload)
 	if err != nil {
 		logger.Errorf(ctx, "Failed to marshal document process task payload: %v", err)
-		// 即使入队失败，也返回knowledge，因为文件已保存
+		// ，knowledge，
 		return knowledge, nil
 	}
 
@@ -338,7 +338,7 @@ func (s *knowledgeService) CreateKnowledgeFromFile(ctx context.Context,
 	info, err := s.task.Enqueue(task)
 	if err != nil {
 		logger.Errorf(ctx, "Failed to enqueue document process task: %v", err)
-		// 即使入队失败，也返回knowledge，因为文件已保存
+		// ，knowledge，
 		return knowledge, nil
 	}
 	logger.Infof(
@@ -503,20 +503,20 @@ func (s *knowledgeService) CreateKnowledgeFromManual(ctx context.Context,
 	logger.Info(ctx, "Start creating manual knowledge entry")
 
 	if payload == nil {
-		return nil, werrors.NewBadRequestError("请求内容不能为空")
+		return nil, werrors.NewBadRequestError("")
 	}
 
 	cleanContent := secutils.CleanMarkdown(payload.Content)
 	if strings.TrimSpace(cleanContent) == "" {
-		return nil, werrors.NewValidationError("内容不能为空")
+		return nil, werrors.NewValidationError("")
 	}
 	if len([]rune(cleanContent)) > manualContentMaxLength {
-		return nil, werrors.NewValidationError(fmt.Sprintf("内容长度超出限制（最多%d个字符）", manualContentMaxLength))
+		return nil, werrors.NewValidationError(fmt.Sprintf("（%d）", manualContentMaxLength))
 	}
 
 	safeTitle, ok := secutils.ValidateInput(payload.Title)
 	if !ok {
-		return nil, werrors.NewValidationError("标题包含非法字符或超出长度限制")
+		return nil, werrors.NewValidationError("")
 	}
 
 	status := strings.ToLower(strings.TrimSpace(payload.Status))
@@ -524,7 +524,7 @@ func (s *knowledgeService) CreateKnowledgeFromManual(ctx context.Context,
 		status = types.ManualKnowledgeStatusDraft
 	}
 	if status != types.ManualKnowledgeStatusDraft && status != types.ManualKnowledgeStatusPublish {
-		return nil, werrors.NewValidationError("状态仅支持 draft 或 publish")
+		return nil, werrors.NewValidationError(" draft  publish")
 	}
 
 	kb, err := s.kbService.GetKnowledgeBaseByID(ctx, kbID)
@@ -593,13 +593,13 @@ func (s *knowledgeService) createKnowledgeFromPassageInternal(ctx context.Contex
 	}
 	logger.Infof(ctx, "Knowledge base ID: %s, passage count: %d", kbID, len(passage))
 
-	// 验证段落内容安全性
+	// 
 	safePassages := make([]string, 0, len(passage))
 	for i, p := range passage {
 		safePassage, isValid := secutils.ValidateInput(p)
 		if !isValid {
 			logger.Errorf(ctx, "Invalid passage content at index %d", i)
-			return nil, werrors.NewValidationError(fmt.Sprintf("段落 %d 包含非法内容", i+1))
+			return nil, werrors.NewValidationError(fmt.Sprintf(" %d ", i+1))
 		}
 		safePassages = append(safePassages, safePassage)
 	}
@@ -662,7 +662,7 @@ func (s *knowledgeService) createKnowledgeFromPassageInternal(ctx context.Contex
 			KnowledgeID:              knowledge.ID,
 			KnowledgeBaseID:          kbID,
 			Passages:                 safePassages,
-			EnableMultimodel:         false, // 文本段落不支持多模态
+			EnableMultimodel:         false, // 
 			EnableQuestionGeneration: enableQuestionGeneration,
 			QuestionCount:            questionCount,
 		}
@@ -670,7 +670,7 @@ func (s *knowledgeService) createKnowledgeFromPassageInternal(ctx context.Contex
 		payloadBytes, err := json.Marshal(taskPayload)
 		if err != nil {
 			logger.Errorf(ctx, "Failed to marshal passage process task payload: %v", err)
-			// 即使入队失败，也返回knowledge
+			// ，knowledge
 			return knowledge, nil
 		}
 
@@ -1054,42 +1054,42 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 		return
 	}
 
-	// 幂等性处理：清理旧的chunks和索引数据，避免重复数据
+	// ：chunks，
 	logger.Infof(ctx, "Cleaning up existing chunks and index data for knowledge: %s", knowledge.ID)
 
-	// 删除旧的chunks
+	// chunks
 	if err := s.chunkService.DeleteChunksByKnowledgeID(ctx, knowledge.ID); err != nil {
 		logger.Warnf(ctx, "Failed to delete existing chunks (may not exist): %v", err)
-		// 不返回错误，继续处理（可能没有旧数据）
+		// ，（）
 	}
 
-	// 删除旧的索引数据
+	// 
 	tenantInfo := ctx.Value(types.TenantInfoContextKey).(*types.Tenant)
 	retrieveEngine, err := retriever.NewCompositeRetrieveEngine(s.retrieveEngine, tenantInfo.GetEffectiveEngines())
 	if err == nil {
 		if err := retrieveEngine.DeleteByKnowledgeIDList(ctx, []string{knowledge.ID}, embeddingModel.GetDimensions(), knowledge.Type); err != nil {
 			logger.Warnf(ctx, "Failed to delete existing index data (may not exist): %v", err)
-			// 不返回错误，继续处理（可能没有旧数据）
+			// ，（）
 		} else {
 			logger.Infof(ctx, "Successfully deleted existing index data for knowledge: %s", knowledge.ID)
 		}
 	}
 
-	// 删除知识图谱数据（如果存在）
+	// （）
 	namespace := types.NameSpace{KnowledgeBase: knowledge.KnowledgeBaseID, Knowledge: knowledge.ID}
 	if err := s.graphEngine.DelGraph(ctx, []types.NameSpace{namespace}); err != nil {
 		logger.Warnf(ctx, "Failed to delete existing graph data (may not exist): %v", err)
-		// 不返回错误，继续处理
+		// ，
 	}
 
 	logger.Infof(ctx, "Cleanup completed, starting to process new chunks")
 
-	// ========== DocReader 解析结果日志 ==========
-	logger.Infof(ctx, "[DocReader] ========== 解析结果概览 ==========")
-	logger.Infof(ctx, "[DocReader] 知识ID: %s, 知识库ID: %s", knowledge.ID, knowledge.KnowledgeBaseID)
-	logger.Infof(ctx, "[DocReader] 总Chunk数量: %d", len(chunks))
+	// ========== DocReader  ==========
+	logger.Infof(ctx, "[DocReader] ==========  ==========")
+	logger.Infof(ctx, "[DocReader] ID: %s, ID: %s", knowledge.ID, knowledge.KnowledgeBaseID)
+	logger.Infof(ctx, "[DocReader] Chunk: %d", len(chunks))
 
-	// 统计图片信息
+	// 
 	totalImages := 0
 	chunksWithImages := 0
 	for _, chunkData := range chunks {
@@ -1098,49 +1098,49 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 			totalImages += len(chunkData.Images)
 		}
 	}
-	logger.Infof(ctx, "[DocReader] 包含图片的Chunk数: %d, 总图片数: %d", chunksWithImages, totalImages)
+	logger.Infof(ctx, "[DocReader] Chunk: %d, : %d", chunksWithImages, totalImages)
 
-	// 打印每个Chunk的详细信息
+	// Chunk
 	for idx, chunkData := range chunks {
 		contentPreview := chunkData.Content
 		if len(contentPreview) > 200 {
 			contentPreview = contentPreview[:200] + "..."
 		}
-		logger.Infof(ctx, "[DocReader] Chunk #%d (seq=%d): 内容长度=%d, 图片数=%d, 范围=[%d-%d]",
+		logger.Infof(ctx, "[DocReader] Chunk #%d (seq=%d): =%d, =%d, =[%d-%d]",
 			idx, chunkData.Seq, len(chunkData.Content), len(chunkData.Images), chunkData.Start, chunkData.End)
-		logger.Debugf(ctx, "[DocReader] Chunk #%d 内容预览: %s", idx, contentPreview)
+		logger.Debugf(ctx, "[DocReader] Chunk #%d : %s", idx, contentPreview)
 
-		// 打印图片详细信息
+		// 
 		for imgIdx, img := range chunkData.Images {
-			logger.Infof(ctx, "[DocReader]   图片 #%d: URL=%s", imgIdx, img.Url)
-			logger.Infof(ctx, "[DocReader]   图片 #%d: OriginalURL=%s", imgIdx, img.OriginalUrl)
+			logger.Infof(ctx, "[DocReader]    #%d: URL=%s", imgIdx, img.Url)
+			logger.Infof(ctx, "[DocReader]    #%d: OriginalURL=%s", imgIdx, img.OriginalUrl)
 			if img.Caption != "" {
 				captionPreview := img.Caption
 				if len(captionPreview) > 100 {
 					captionPreview = captionPreview[:100] + "..."
 				}
-				logger.Infof(ctx, "[DocReader]   图片 #%d: Caption=%s", imgIdx, captionPreview)
+				logger.Infof(ctx, "[DocReader]    #%d: Caption=%s", imgIdx, captionPreview)
 			}
 			if img.OcrText != "" {
 				ocrPreview := img.OcrText
 				if len(ocrPreview) > 100 {
 					ocrPreview = ocrPreview[:100] + "..."
 				}
-				logger.Infof(ctx, "[DocReader]   图片 #%d: OCRText=%s", imgIdx, ocrPreview)
+				logger.Infof(ctx, "[DocReader]    #%d: OCRText=%s", imgIdx, ocrPreview)
 			}
-			logger.Infof(ctx, "[DocReader]   图片 #%d: 位置=[%d-%d]", imgIdx, img.Start, img.End)
+			logger.Infof(ctx, "[DocReader]    #%d: =[%d-%d]", imgIdx, img.Start, img.End)
 		}
 	}
-	logger.Infof(ctx, "[DocReader] ========== 解析结果概览结束 ==========")
+	logger.Infof(ctx, "[DocReader] ==========  ==========")
 
 	// Create chunk objects from proto chunks
 	maxSeq := 0
 
-	// 统计图片相关的子Chunk数量，用于扩展insertChunks的容量
+	// Chunk，insertChunks
 	imageChunkCount := 0
 	for _, chunkData := range chunks {
 		if len(chunkData.Images) > 0 {
-			// 为每个图片的OCR和Caption分别创建一个Chunk
+			// OCRCaptionChunk
 			imageChunkCount += len(chunkData.Images) * 2
 		}
 		if int(chunkData.Seq) > maxSeq {
@@ -1148,7 +1148,7 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 		}
 	}
 
-	// 重新分配容量，考虑图片相关的Chunk
+	// ，Chunk
 	insertChunks := make([]*types.Chunk, 0, len(chunks)+imageChunkCount)
 
 	for _, chunkData := range chunks {
@@ -1156,7 +1156,7 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 			continue
 		}
 
-		// 创建主文本Chunk
+		// Chunk
 		textChunk := &types.Chunk{
 			ID:              uuid.New().String(),
 			TenantID:        knowledge.TenantID,
@@ -1174,12 +1174,12 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 		var chunkImages []types.ImageInfo
 		insertChunks = append(insertChunks, textChunk)
 
-		// 处理图片信息
+		// 
 		if len(chunkData.Images) > 0 {
 			logger.GetLogger(ctx).Infof("Processing %d images in chunk #%d", len(chunkData.Images), chunkData.Seq)
 
 			for i, img := range chunkData.Images {
-				// 保存图片信息到文本Chunk
+				// Chunk
 				imageInfo := types.ImageInfo{
 					URL:         img.Url,
 					OriginalURL: img.OriginalUrl,
@@ -1190,14 +1190,14 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 				}
 				chunkImages = append(chunkImages, imageInfo)
 
-				// 将ImageInfo序列化为JSON
+				// ImageInfoJSON
 				imageInfoJSON, err := json.Marshal([]types.ImageInfo{imageInfo})
 				if err != nil {
 					logger.GetLogger(ctx).WithField("error", err).Errorf("Failed to marshal image info to JSON")
 					continue
 				}
 
-				// 如果有OCR文本，创建OCR Chunk
+				// OCR，OCR Chunk
 				if img.OcrText != "" {
 					ocrChunk := &types.Chunk{
 						ID:              uuid.New().String(),
@@ -1205,7 +1205,7 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 						KnowledgeID:     knowledge.ID,
 						KnowledgeBaseID: knowledge.KnowledgeBaseID,
 						Content:         img.OcrText,
-						ChunkIndex:      maxSeq + i*100 + 1, // 使用不冲突的索引方式
+						ChunkIndex:      maxSeq + i*100 + 1, // 
 						IsEnabled:       true,
 						CreatedAt:       time.Now(),
 						UpdatedAt:       time.Now(),
@@ -1219,7 +1219,7 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 					logger.GetLogger(ctx).Infof("Created OCR chunk for image %d in chunk #%d", i, chunkData.Seq)
 				}
 
-				// 如果有图片描述，创建Caption Chunk
+				// ，Caption Chunk
 				if img.Caption != "" {
 					captionChunk := &types.Chunk{
 						ID:              uuid.New().String(),
@@ -1227,7 +1227,7 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 						KnowledgeID:     knowledge.ID,
 						KnowledgeBaseID: knowledge.KnowledgeBaseID,
 						Content:         img.Caption,
-						ChunkIndex:      maxSeq + i*100 + 2, // 使用不冲突的索引方式
+						ChunkIndex:      maxSeq + i*100 + 2, // 
 						IsEnabled:       true,
 						CreatedAt:       time.Now(),
 						UpdatedAt:       time.Now(),
@@ -1256,7 +1256,7 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 		return insertChunks[i].ChunkIndex < insertChunks[j].ChunkIndex
 	})
 
-	// 仅为文本类型的Chunk设置前后关系
+	// Chunk
 	textChunks := make([]*types.Chunk, 0, len(chunks))
 	for _, chunk := range insertChunks {
 		if chunk.ChunkType == types.ChunkTypeText {
@@ -1264,7 +1264,7 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 		}
 	}
 
-	// 设置文本Chunk之间的前后关系
+	// Chunk
 	for i, chunk := range textChunks {
 		if i > 0 {
 			textChunks[i-1].NextChunkID = chunk.ID
@@ -1307,7 +1307,7 @@ func (s *knowledgeService) processChunks(ctx context.Context,
 		// Check if there's enough storage quota available
 		if tenantInfo.StorageUsed+totalStorageSize > tenantInfo.StorageQuota {
 			knowledge.ParseStatus = types.ParseStatusFailed
-			knowledge.ErrorMessage = "存储空间不足"
+			knowledge.ErrorMessage = ""
 			knowledge.UpdatedAt = time.Now()
 			s.repo.UpdateKnowledge(ctx, knowledge)
 			span.RecordError(errors.New("storage quota exceeded"))
@@ -1479,10 +1479,10 @@ func (s *knowledgeService) getSummary(ctx context.Context,
 		var imageAnnotations string
 		for _, img := range allImageInfos {
 			if img.Caption != "" {
-				imageAnnotations += fmt.Sprintf("\n[图片描述: %s]", img.Caption)
+				imageAnnotations += fmt.Sprintf("\n[: %s]", img.Caption)
 			}
 			if img.OCRText != "" {
-				imageAnnotations += fmt.Sprintf("\n[图片文字: %s]", img.OCRText)
+				imageAnnotations += fmt.Sprintf("\n[: %s]", img.OCRText)
 			}
 		}
 
@@ -1499,15 +1499,15 @@ func (s *knowledgeService) getSummary(ctx context.Context,
 
 	// Add knowledge metadata if available
 	if knowledge != nil {
-		metadataIntro := fmt.Sprintf("文档类型: %s\n文件名称: %s\n", knowledge.FileType, knowledge.FileName)
+		metadataIntro := fmt.Sprintf(": %s\n: %s\n", knowledge.FileType, knowledge.FileName)
 
 		// Add additional metadata if available
 		if knowledge.Type != "" {
-			metadataIntro += fmt.Sprintf("知识类型: %s\n", knowledge.Type)
+			metadataIntro += fmt.Sprintf(": %s\n", knowledge.Type)
 		}
 
 		// Prepend metadata to content
-		contentWithMetadata = metadataIntro + "\n内容:\n" + contentWithMetadata
+		contentWithMetadata = metadataIntro + "\n:\n" + contentWithMetadata
 	}
 
 	// Generate summary using AI model
@@ -1705,7 +1705,7 @@ func (s *knowledgeService) ProcessSummaryGeneration(ctx context.Context, t *asyn
 			TenantID:        knowledge.TenantID,
 			KnowledgeID:     knowledge.ID,
 			KnowledgeBaseID: knowledge.KnowledgeBaseID,
-			Content:         fmt.Sprintf("# 文档名称\n%s\n\n# 摘要\n%s", knowledge.FileName, summary),
+			Content:         fmt.Sprintf("# Document Name\n%s\n\n# Summary\n%s", knowledge.FileName, summary),
 			ChunkIndex:      maxChunkIndex + 1,
 			IsEnabled:       true,
 			CreatedAt:       time.Now(),
@@ -1950,12 +1950,12 @@ func (s *knowledgeService) generateQuestionsWithContext(ctx context.Context,
 	// Build context section
 	var contextSection string
 	if prevContent != "" || nextContent != "" {
-		contextSection = "## 上下文信息（仅供参考，帮助理解主要内容）\n"
+		contextSection = "## Context Information (for reference only, to help understand main content)\n"
 		if prevContent != "" {
-			contextSection += fmt.Sprintf("【前文】%s\n", prevContent)
+			contextSection += fmt.Sprintf("[Previous] %s\n", prevContent)
 		}
 		if nextContent != "" {
-			contextSection += fmt.Sprintf("【后文】%s\n", nextContent)
+			contextSection += fmt.Sprintf("[Following] %s\n", nextContent)
 		}
 		contextSection += "\n"
 	}
@@ -2003,32 +2003,32 @@ func (s *knowledgeService) generateQuestionsWithContext(ctx context.Context,
 }
 
 // Default prompt for question generation with context support
-const defaultQuestionGenerationPrompt = `你是一个专业的问题生成助手。你的任务是根据给定的【主要内容】生成用户可能会问的相关问题。
+const defaultQuestionGenerationPrompt = `You are a professional question generation assistant. Your task is to generate relevant questions that users might ask based on the given [Main Content].
 
 {{context}}
-## 主要内容（请基于此内容生成问题）
-文档名称：{{doc_name}}
-文档内容：
+## Main Content (please generate questions based on this content)
+Document Name: {{doc_name}}
+Document Content:
 {{content}}
 
-## 核心要求
-- 生成的问题必须与【主要内容】直接相关
-- 问题中禁止使用任何代词或指代词（如"它"、"这个"、"该文档"、"本文"、"文中"、"其"等），必须用具体名称替代
-- 问题必须是完整独立的，脱离上下文也能被理解
-- 问题应该是用户在实际场景中可能会提出的自然问题
-- 问题应该多样化，覆盖内容的不同方面
-- 每个问题应该简洁明了，长度控制在30字以内
-- 生成的问题数量为 {{question_count}} 个
+## Core Requirements
+- Generated questions must be directly related to the [Main Content]
+- Questions must NOT use any pronouns or referential words (such as "it", "this", "the document", "this article", "herein", "its", etc.), use specific names instead
+- Questions must be complete and independent, understandable without context
+- Questions should be natural questions that users might ask in real scenarios
+- Questions should be diverse, covering different aspects of the content
+- Each question should be concise and clear, within 50 words
+- Generate {{question_count}} questions
 
-## 问题类型建议
-- 定义类：什么是...？...是什么？
-- 原因类：为什么...？...的原因是什么？
-- 方法类：如何...？怎样...？
-- 比较类：...和...有什么区别？
-- 应用类：...可以用于什么场景？
+## Suggested Question Types
+- Definition: What is...? What does... mean?
+- Reason: Why...? What is the reason for...?
+- Method: How to...? How can...?
+- Comparison: What is the difference between... and...?
+- Application: What scenarios can... be used for?
 
-## 输出格式
-直接输出问题列表，每行一个问题，不要有序号或其他前缀。`
+## Output Format
+Output the question list directly, one question per line, without numbering or other prefixes.`
 
 // GetKnowledgeFile retrieves the physical file associated with a knowledge entry
 func (s *knowledgeService) GetKnowledgeFile(ctx context.Context, id string) (io.ReadCloser, string, error) {
@@ -2074,20 +2074,20 @@ func (s *knowledgeService) UpdateManualKnowledge(ctx context.Context,
 ) (*types.Knowledge, error) {
 	logger.Info(ctx, "Start updating manual knowledge entry")
 	if payload == nil {
-		return nil, werrors.NewBadRequestError("请求内容不能为空")
+		return nil, werrors.NewBadRequestError("Request content cannot be empty")
 	}
 
 	cleanContent := secutils.CleanMarkdown(payload.Content)
 	if strings.TrimSpace(cleanContent) == "" {
-		return nil, werrors.NewValidationError("内容不能为空")
+		return nil, werrors.NewValidationError("Content cannot be empty")
 	}
 	if len([]rune(cleanContent)) > manualContentMaxLength {
-		return nil, werrors.NewValidationError(fmt.Sprintf("内容长度超出限制（最多%d个字符）", manualContentMaxLength))
+		return nil, werrors.NewValidationError(fmt.Sprintf("Content exceeds limit (maximum %d characters)", manualContentMaxLength))
 	}
 
 	safeTitle, ok := secutils.ValidateInput(payload.Title)
 	if !ok {
-		return nil, werrors.NewValidationError("标题包含非法字符或超出长度限制")
+		return nil, werrors.NewValidationError("Title contains illegal characters or exceeds length limit")
 	}
 
 	status := strings.ToLower(strings.TrimSpace(payload.Status))
@@ -2095,7 +2095,7 @@ func (s *knowledgeService) UpdateManualKnowledge(ctx context.Context,
 		status = types.ManualKnowledgeStatusDraft
 	}
 	if status != types.ManualKnowledgeStatusDraft && status != types.ManualKnowledgeStatusPublish {
-		return nil, werrors.NewValidationError("状态仅支持 draft 或 publish")
+		return nil, werrors.NewValidationError("Status only supports 'draft' or 'publish'")
 	}
 
 	tenantID := ctx.Value(types.TenantIDContextKey).(uint64)
@@ -2105,7 +2105,7 @@ func (s *knowledgeService) UpdateManualKnowledge(ctx context.Context,
 		return nil, err
 	}
 	if !existing.IsManual() {
-		return nil, werrors.NewBadRequestError("仅支持手工知识的在线编辑")
+		return nil, werrors.NewBadRequestError("Only manual knowledge supports online editing")
 	}
 
 	kb, err := s.kbService.GetKnowledgeBaseByID(ctx, existing.KnowledgeBaseID)
@@ -2130,7 +2130,7 @@ func (s *knowledgeService) UpdateManualKnowledge(ctx context.Context,
 	if safeTitle != "" {
 		existing.Title = safeTitle
 	} else if existing.Title == "" {
-		existing.Title = fmt.Sprintf("手工知识-%s", time.Now().Format("20060102-150405"))
+		existing.Title = fmt.Sprintf("Manual-Knowledge-%s", time.Now().Format("20060102-150405"))
 	}
 	existing.FileName = ensureManualFileName(existing.Title)
 	existing.FileType = types.KnowledgeTypeManual
@@ -2194,7 +2194,6 @@ func getFileType(filename string) string {
 }
 
 // isValidURL verifies if a URL is valid
-// isValidURL 检查URL是否有效
 func isValidURL(url string) bool {
 	if strings.HasPrefix(url, "http://") || strings.HasPrefix(url, "https://") {
 		return true
@@ -2266,7 +2265,7 @@ func (s *knowledgeService) CloneKnowledgeBase(ctx context.Context, srcID, dstID 
 		g.Go(func() error {
 			err := s.DeleteKnowledgeList(gctx, ids)
 			if err != nil {
-				logger.Errorf(gctx, "delete partial knowledge %v: %w", ids, err)
+				logger.Errorf(gctx, "delete partial knowledge %v: %v", ids, err)
 				return err
 			}
 			return nil
@@ -2285,12 +2284,12 @@ func (s *knowledgeService) CloneKnowledgeBase(ctx context.Context, srcID, dstID 
 		g.Go(func() error {
 			srcKn, err := s.repo.GetKnowledgeByID(gctx, srcKB.TenantID, knowledge)
 			if err != nil {
-				logger.Errorf(gctx, "get knowledge %s: %w", knowledge, err)
+				logger.Errorf(gctx, "get knowledge %s: %v", knowledge, err)
 				return err
 			}
 			err = s.cloneKnowledge(gctx, srcKn, dstKB)
 			if err != nil {
-				logger.Errorf(gctx, "clone knowledge %s: %w", knowledge, err)
+				logger.Errorf(gctx, "clone knowledge %s: %v", knowledge, err)
 				return err
 			}
 			return nil
@@ -2719,16 +2718,16 @@ func (s *knowledgeService) UpsertFAQEntries(ctx context.Context,
 	kbID string, payload *types.FAQBatchUpsertPayload,
 ) (string, error) {
 	if payload == nil || len(payload.Entries) == 0 {
-		return "", werrors.NewBadRequestError("FAQ 条目不能为空")
+		return "", werrors.NewBadRequestError("FAQ ")
 	}
 	if payload.Mode == "" {
 		payload.Mode = types.FAQBatchModeAppend
 	}
 	if payload.Mode != types.FAQBatchModeAppend && payload.Mode != types.FAQBatchModeReplace {
-		return "", werrors.NewBadRequestError("模式仅支持 append 或 replace")
+		return "", werrors.NewBadRequestError(" append  replace")
 	}
 
-	// 验证知识库是否存在且有效
+	// 
 	kb, err := s.validateFAQKnowledgeBase(ctx, kbID)
 	if err != nil {
 		return "", err
@@ -2736,14 +2735,14 @@ func (s *knowledgeService) UpsertFAQEntries(ctx context.Context,
 
 	tenantID := ctx.Value(types.TenantIDContextKey).(uint64)
 
-	// 检查是否有正在进行的导入任务（通过Redis）
+	// （Redis）
 	runningTaskID, err := s.getRunningFAQImportTaskID(ctx, kbID)
 	if err != nil {
 		logger.Errorf(ctx, "Failed to check running import task: %v", err)
-		// 检查失败不影响导入，继续执行
+		// ，
 	} else if runningTaskID != "" {
 		logger.Warnf(ctx, "Import task already running for KB %s: %s", kbID, runningTaskID)
-		return "", werrors.NewBadRequestError(fmt.Sprintf("该知识库已有导入任务正在进行中（任务ID: %s），请等待完成后再试", runningTaskID))
+		return "", werrors.NewBadRequestError(fmt.Sprintf("（ID: %s），", runningTaskID))
 	}
 
 	faqKnowledge, err := s.ensureFAQKnowledge(ctx, tenantID, kb)
@@ -2751,10 +2750,10 @@ func (s *knowledgeService) UpsertFAQEntries(ctx context.Context,
 		return "", fmt.Errorf("failed to ensure FAQ knowledge: %w", err)
 	}
 
-	// 生成UUID作为任务ID
+	// UUIDID
 	taskID := uuid.New().String()
 
-	// 初始化导入任务状态到Redis
+	// Redis
 	progress := &types.FAQImportProgress{
 		TaskID:      taskID,
 		KBID:        kbID,
@@ -2763,7 +2762,7 @@ func (s *knowledgeService) UpsertFAQEntries(ctx context.Context,
 		Progress:    0,
 		Total:       len(payload.Entries),
 		Processed:   0,
-		Message:     "任务已创建，等待处理",
+		Message:     "，",
 		CreatedAt:   time.Now().Unix(),
 		UpdatedAt:   time.Now().Unix(),
 	}
@@ -2772,10 +2771,10 @@ func (s *knowledgeService) UpsertFAQEntries(ctx context.Context,
 		return "", fmt.Errorf("failed to initialize task: %w", err)
 	}
 
-	// 设置 KB 的运行中任务 ID
+	//  KB  ID
 	if err := s.setRunningFAQImportTaskID(ctx, kbID, taskID); err != nil {
 		logger.Errorf(ctx, "Failed to set running FAQ import task ID: %v", err)
-		// 不影响任务执行，继续
+		// ，
 	}
 
 	logger.Infof(ctx, "FAQ import task initialized: %s, kb_id: %s, total entries: %d", taskID, kbID, len(payload.Entries))
@@ -2808,8 +2807,8 @@ func (s *knowledgeService) UpsertFAQEntries(ctx context.Context,
 	return taskID, nil
 }
 
-// calculateAppendOperations 计算Append模式下需要处理的条目，跳过已存在且内容相同的条目
-// 同时过滤掉标准问或相似问与同批次或已有知识库中重复的条目
+// calculateAppendOperations Append，
+// 
 func (s *knowledgeService) calculateAppendOperations(ctx context.Context,
 	tenantID uint64, kbID string, entries []types.FAQEntryPayload,
 ) ([]types.FAQEntryPayload, int, error) {
@@ -2817,24 +2816,24 @@ func (s *knowledgeService) calculateAppendOperations(ctx context.Context,
 		return []types.FAQEntryPayload{}, 0, nil
 	}
 
-	// 1. 查询知识库中已有的所有FAQ chunks的metadata
+	// 1. FAQ chunksmetadata
 	existingChunks, err := s.chunkRepo.ListAllFAQChunksWithMetadataByKnowledgeBaseID(ctx, tenantID, kbID)
 	if err != nil {
 		return nil, 0, fmt.Errorf("failed to list existing FAQ chunks: %w", err)
 	}
 
-	// 2. 构建已存在的标准问和相似问集合
+	// 2. 
 	existingQuestions := make(map[string]bool)
 	for _, chunk := range existingChunks {
 		meta, err := chunk.FAQMetadata()
 		if err != nil || meta == nil {
 			continue
 		}
-		// 添加标准问
+		// 
 		if meta.StandardQuestion != "" {
 			existingQuestions[meta.StandardQuestion] = true
 		}
-		// 添加相似问
+		// 
 		for _, q := range meta.SimilarQuestions {
 			if q != "" {
 				existingQuestions[q] = true
@@ -2842,7 +2841,7 @@ func (s *knowledgeService) calculateAppendOperations(ctx context.Context,
 		}
 	}
 
-	// 3. 构建当前批次的标准问和相似问集合（用于批次内去重）
+	// 3. （）
 	batchQuestions := make(map[string]bool)
 	entriesToProcess := make([]types.FAQEntryPayload, 0, len(entries))
 	skippedCount := 0
@@ -2850,20 +2849,20 @@ func (s *knowledgeService) calculateAppendOperations(ctx context.Context,
 	for _, entry := range entries {
 		meta, err := sanitizeFAQEntryPayload(&entry)
 		if err != nil {
-			// 跳过无效条目
+			// 
 			skippedCount++
 			logger.Warnf(ctx, "Skipping invalid FAQ entry: %v", err)
 			continue
 		}
 
-		// 检查标准问是否重复（与已有或同批次）
+		// （）
 		if existingQuestions[meta.StandardQuestion] || batchQuestions[meta.StandardQuestion] {
 			skippedCount++
 			logger.Infof(ctx, "Skipping FAQ entry with duplicate standard question: %s", meta.StandardQuestion)
 			continue
 		}
 
-		// 检查相似问是否有重复（与已有或同批次）
+		// （）
 		hasDuplicateSimilar := false
 		for _, q := range meta.SimilarQuestions {
 			if existingQuestions[q] || batchQuestions[q] {
@@ -2877,7 +2876,7 @@ func (s *knowledgeService) calculateAppendOperations(ctx context.Context,
 			continue
 		}
 
-		// 将当前条目的标准问和相似问加入批次集合
+		// 
 		batchQuestions[meta.StandardQuestion] = true
 		for _, q := range meta.SimilarQuestions {
 			batchQuestions[q] = true
@@ -2889,12 +2888,12 @@ func (s *knowledgeService) calculateAppendOperations(ctx context.Context,
 	return entriesToProcess, skippedCount, nil
 }
 
-// calculateReplaceOperations 计算Replace模式下需要删除、创建、更新的条目
-// 同时过滤掉同批次内标准问或相似问重复的条目
+// calculateReplaceOperations Replace、、
+// 
 func (s *knowledgeService) calculateReplaceOperations(ctx context.Context,
 	tenantID uint64, knowledgeID string, newEntries []types.FAQEntryPayload,
 ) ([]types.FAQEntryPayload, []*types.Chunk, int, error) {
-	// 计算所有新条目的 content hash，并同时构建 hash 到 entry 的映射
+	//  content hash， hash  entry 
 	type entryWithHash struct {
 		entry types.FAQEntryPayload
 		hash  string
@@ -2902,7 +2901,7 @@ func (s *knowledgeService) calculateReplaceOperations(ctx context.Context,
 	}
 	entriesWithHash := make([]entryWithHash, 0, len(newEntries))
 	newHashSet := make(map[string]bool)
-	// 用于批次内标准问和相似问去重
+	// 
 	batchQuestions := make(map[string]bool)
 	batchSkippedCount := 0
 
@@ -2914,14 +2913,14 @@ func (s *knowledgeService) calculateReplaceOperations(ctx context.Context,
 			continue
 		}
 
-		// 检查标准问是否在同批次中重复
+		// 
 		if batchQuestions[meta.StandardQuestion] {
 			batchSkippedCount++
 			logger.Infof(ctx, "Skipping FAQ entry with duplicate standard question in batch: %s", meta.StandardQuestion)
 			continue
 		}
 
-		// 检查相似问是否在同批次中重复
+		// 
 		hasDuplicateSimilar := false
 		for _, q := range meta.SimilarQuestions {
 			if batchQuestions[q] {
@@ -2935,7 +2934,7 @@ func (s *knowledgeService) calculateReplaceOperations(ctx context.Context,
 			continue
 		}
 
-		// 将当前条目的标准问和相似问加入批次集合
+		// 
 		batchQuestions[meta.StandardQuestion] = true
 		for _, q := range meta.SimilarQuestions {
 			batchQuestions[q] = true
@@ -2948,13 +2947,13 @@ func (s *knowledgeService) calculateReplaceOperations(ctx context.Context,
 		}
 	}
 
-	// 查询所有已存在的chunks
+	// chunks
 	allExistingChunks, err := s.chunkRepo.ListAllFAQChunksByKnowledgeID(ctx, tenantID, knowledgeID)
 	if err != nil {
 		return nil, nil, 0, fmt.Errorf("failed to list existing chunks: %w", err)
 	}
 
-	// 在内存中过滤出匹配新条目hash的chunks，并构建map
+	// hashchunks，map
 	existingHashMap := make(map[string]*types.Chunk)
 	for _, chunk := range allExistingChunks {
 		if chunk.ContentHash != "" && newHashSet[chunk.ContentHash] {
@@ -2962,48 +2961,48 @@ func (s *knowledgeService) calculateReplaceOperations(ctx context.Context,
 		}
 	}
 
-	// 计算需要删除的chunks（数据库中有但新批次中没有的，或hash不匹配的）
+	// chunks（，hash）
 	chunksToDelete := make([]*types.Chunk, 0)
 	for _, chunk := range allExistingChunks {
 		if chunk.ContentHash == "" {
-			// 如果没有hash，需要删除（可能是旧数据）
+			// hash，（）
 			chunksToDelete = append(chunksToDelete, chunk)
 		} else if !newHashSet[chunk.ContentHash] {
-			// hash不在新条目中，需要删除
+			// hash，
 			chunksToDelete = append(chunksToDelete, chunk)
 		}
 	}
 
-	// 计算需要创建的条目（利用已经计算好的hash，避免重复计算）
+	// （hash，）
 	entriesToProcess := make([]types.FAQEntryPayload, 0, len(entriesWithHash))
 	skippedCount := batchSkippedCount
 
 	for _, ewh := range entriesWithHash {
 		if existingHashMap[ewh.hash] != nil {
-			// hash匹配，说明内容完全相同，跳过（不需要删除和创建）
+			// hash，，（）
 			skippedCount++
 			continue
 		}
 
-		// hash不匹配或不存在，需要创建
+		// hash，
 		entriesToProcess = append(entriesToProcess, ewh.entry)
 	}
 
 	return entriesToProcess, chunksToDelete, skippedCount, nil
 }
 
-// executeFAQImport 执行实际的FAQ导入逻辑
+// executeFAQImport FAQ
 func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, kbID string,
 	payload *types.FAQBatchUpsertPayload, tenantID uint64, processedCount int,
 ) (err error) {
-	// 保存知识库和embedding模型信息，用于清理索引
+	// embedding，
 	var kb *types.KnowledgeBase
 	var embeddingModel embedding.Embedder
 	totalEntries := len(payload.Entries) + processedCount
 
-	// Recovery机制：如果发生任何错误或panic，回滚所有已创建的chunks和索引数据
+	// Recovery：panic，chunks
 	defer func() {
-		// 捕获panic
+		// panic
 		if r := recover(); r != nil {
 			buf := make([]byte, 8192)
 			n := runtime.Stack(buf, false)
@@ -3020,7 +3019,7 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 
 	kb.EnsureDefaults()
 
-	// 获取embedding模型，用于后续清理索引
+	// embedding，
 	embeddingModel, err = s.modelService.GetEmbeddingModel(ctx, kb.EmbeddingModelID)
 	if err != nil {
 		return fmt.Errorf("failed to get embedding model: %w", err)
@@ -3030,19 +3029,19 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 		return err
 	}
 
-	// 获取索引模式
+	// 
 	indexMode := types.FAQIndexModeQuestionOnly
 	if kb.FAQConfig != nil && kb.FAQConfig.IndexMode != "" {
 		indexMode = kb.FAQConfig.IndexMode
 	}
 
-	// 增量更新逻辑：计算需要处理的条目
+	// ：
 	var entriesToProcess []types.FAQEntryPayload
 	var chunksToDelete []*types.Chunk
 	var skippedCount int
 
 	if payload.Mode == types.FAQBatchModeReplace {
-		// Replace模式：计算需要删除、创建、更新的条目
+		// Replace：、、
 		entriesToProcess, chunksToDelete, skippedCount, err = s.calculateReplaceOperations(
 			ctx,
 			tenantID,
@@ -3053,7 +3052,7 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 			return fmt.Errorf("failed to calculate replace operations: %w", err)
 		}
 
-		// 删除需要删除的chunks（包括需要更新的旧chunks）
+		// chunks（chunks）
 		if len(chunksToDelete) > 0 {
 			chunkIDsToDelete := make([]string, 0, len(chunksToDelete))
 			for _, chunk := range chunksToDelete {
@@ -3062,13 +3061,13 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 			if err := s.chunkRepo.DeleteChunks(ctx, tenantID, chunkIDsToDelete); err != nil {
 				return fmt.Errorf("failed to delete chunks: %w", err)
 			}
-			// 删除索引
+			// 
 			if err := s.deleteFAQChunkVectors(ctx, kb, faqKnowledge, chunksToDelete); err != nil {
 				return fmt.Errorf("failed to delete chunk vectors: %w", err)
 			}
 			logger.Infof(ctx, "FAQ import task %s: deleted %d chunks (including updates)", taskID, len(chunksToDelete))
 
-			// 清理不再被引用的Tag
+			// Tag
 			deletedTags, err := s.tagRepo.DeleteUnusedTags(ctx, tenantID, kb.ID)
 			if err != nil {
 				logger.Warnf(ctx, "FAQ import task %s: failed to cleanup unused tags: %v", taskID, err)
@@ -3077,7 +3076,7 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 			}
 		}
 	} else {
-		// Append模式：查询已存在的条目，跳过未变化的
+		// Append：，
 		entriesToProcess, skippedCount, err = s.calculateAppendOperations(ctx, tenantID, kb.ID, payload.Entries)
 		if err != nil {
 			return fmt.Errorf("failed to calculate append operations: %w", err)
@@ -3093,13 +3092,13 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 		skippedCount,
 	)
 
-	// 如果没有需要处理的条目，直接返回
+	// ，
 	if len(entriesToProcess) == 0 {
 		logger.Infof(ctx, "FAQ import task %s: no entries to process, all skipped", taskID)
 		return nil
 	}
 
-	// 分批处理需要创建的条目
+	// 
 	remainingEntries := len(entriesToProcess)
 	totalStartTime := time.Now()
 	actualProcessed := skippedCount + processedCount
@@ -3123,7 +3122,7 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 		batch := entriesToProcess[i:end]
 		logger.Infof(ctx, "FAQ import task %s: processing batch %d-%d (%d entries)", taskID, i+1, end, len(batch))
 
-		// 构建chunks
+		// chunks
 		buildStartTime := time.Now()
 		chunks := make([]*types.Chunk, 0, len(batch))
 		chunkIds := make([]string, 0, len(batch))
@@ -3137,7 +3136,7 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 				return fmt.Errorf("failed to sanitize entry at index %d: %w", i+idx, err)
 			}
 
-			// 解析 TagID
+			//  TagID
 			tagID, err := s.resolveTagID(ctx, kbID, &entry)
 			if err != nil {
 				logger.ErrorWithFields(ctx, err, map[string]interface{}{
@@ -3151,7 +3150,7 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 			if entry.IsEnabled != nil {
 				isEnabled = *entry.IsEnabled
 			}
-			// ChunkIndex计算：startChunkIndex + (i+idx) + initialProcessed
+			// ChunkIndex：startChunkIndex + (i+idx) + initialProcessed
 			chunk := &types.Chunk{
 				ID:              uuid.New().String(),
 				TenantID:        tenantID,
@@ -3161,7 +3160,7 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 				// ChunkIndex:      0,
 				IsEnabled: isEnabled,
 				ChunkType: types.ChunkTypeFAQ,
-				TagID:     tagID,                        // 使用解析后的 TagID
+				TagID:     tagID,                        //  TagID
 				Status:    int(types.ChunkStatusStored), // store but not indexed
 			}
 			if err := chunk.SetFAQMetadata(meta); err != nil {
@@ -3173,7 +3172,7 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 		buildDuration := time.Since(buildStartTime)
 		logger.Debugf(ctx, "FAQ import task %s: batch %d-%d built %d chunks in %v, chunk IDs: %v",
 			taskID, i+1, end, len(chunks), buildDuration, chunkIds)
-		// 创建chunks
+		// chunks
 		createStartTime := time.Now()
 		if err := s.chunkService.CreateChunks(ctx, chunks); err != nil {
 			return fmt.Errorf("failed to create chunks: %w", err)
@@ -3189,9 +3188,9 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 			createDuration,
 		)
 
-		// 索引chunks
+		// chunks
 		indexStartTime := time.Now()
-		// 注意：如果索引失败，defer中的recovery机制会自动回滚已创建的chunks和索引数据
+		// ：，deferrecoverychunks
 		if err := s.indexFAQChunks(ctx, kb, faqKnowledge, chunks, embeddingModel, true, false); err != nil {
 			return fmt.Errorf("failed to index chunks: %w", err)
 		}
@@ -3206,7 +3205,7 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 			indexDuration,
 		)
 
-		// 更新chunks的Status为已索引
+		// chunksStatus
 		chunksToUpdate := make([]*types.Chunk, 0, len(chunks))
 		for _, chunk := range chunks {
 			chunk.Status = int(types.ChunkStatusIndexed) // indexed
@@ -3217,9 +3216,9 @@ func (s *knowledgeService) executeFAQImport(ctx context.Context, taskID string, 
 		}
 
 		actualProcessed += len(batch)
-		// 更新任务进度
+		// 
 		progress := int(float64(actualProcessed) / float64(totalEntries) * 100)
-		if err := s.updateFAQImportProgressStatus(ctx, taskID, types.FAQImportStatusProcessing, progress, totalEntries, actualProcessed, fmt.Sprintf("正在处理第 %d/%d 条", actualProcessed, totalEntries), ""); err != nil {
+		if err := s.updateFAQImportProgressStatus(ctx, taskID, types.FAQImportStatusProcessing, progress, totalEntries, actualProcessed, fmt.Sprintf(" %d/%d ", actualProcessed, totalEntries), ""); err != nil {
 			logger.Errorf(ctx, "Failed to update task progress: %v", err)
 		}
 
@@ -3259,7 +3258,7 @@ func (s *knowledgeService) CreateFAQEntry(ctx context.Context,
 	kbID string, payload *types.FAQEntryPayload,
 ) (*types.FAQEntry, error) {
 	if payload == nil {
-		return nil, werrors.NewBadRequestError("请求体不能为空")
+		return nil, werrors.NewBadRequestError("")
 	}
 
 	kb, err := s.validateFAQKnowledgeBase(ctx, kbID)
@@ -3270,47 +3269,47 @@ func (s *knowledgeService) CreateFAQEntry(ctx context.Context,
 
 	tenantID := ctx.Value(types.TenantIDContextKey).(uint64)
 
-	// 验证并清理输入
+	// 
 	meta, err := sanitizeFAQEntryPayload(payload)
 	if err != nil {
 		return nil, err
 	}
 
-	// 解析 TagID
+	//  TagID
 	tagID, err := s.resolveTagID(ctx, kbID, payload)
 	if err != nil {
 		return nil, err
 	}
 
-	// 检查标准问和相似问是否与其他条目重复
+	// 
 	if err := s.checkFAQQuestionDuplicate(ctx, tenantID, kb.ID, "", meta); err != nil {
 		return nil, err
 	}
 
-	// 确保FAQ Knowledge存在
+	// FAQ Knowledge
 	faqKnowledge, err := s.ensureFAQKnowledge(ctx, tenantID, kb)
 	if err != nil {
 		return nil, fmt.Errorf("failed to ensure FAQ knowledge: %w", err)
 	}
 
-	// 获取索引模式
+	// 
 	indexMode := types.FAQIndexModeQuestionOnly
 	if kb.FAQConfig != nil && kb.FAQConfig.IndexMode != "" {
 		indexMode = kb.FAQConfig.IndexMode
 	}
 
-	// 获取embedding模型
+	// embedding
 	embeddingModel, err := s.modelService.GetEmbeddingModel(ctx, kb.EmbeddingModelID)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get embedding model: %w", err)
 	}
 
-	// 创建chunk
+	// chunk
 	isEnabled := true
 	if payload.IsEnabled != nil {
 		isEnabled = *payload.IsEnabled
 	}
-	// 默认可推荐
+	// 
 	flags := types.ChunkFlagRecommended
 	if payload.IsRecommended != nil && !*payload.IsRecommended {
 		flags = 0
@@ -3325,7 +3324,7 @@ func (s *knowledgeService) CreateFAQEntry(ctx context.Context,
 		IsEnabled:       isEnabled,
 		Flags:           flags,
 		ChunkType:       types.ChunkTypeFAQ,
-		TagID:           tagID, // 使用解析后的 TagID
+		TagID:           tagID, //  TagID
 		Status:          int(types.ChunkStatusStored),
 	}
 
@@ -3333,31 +3332,31 @@ func (s *knowledgeService) CreateFAQEntry(ctx context.Context,
 		return nil, fmt.Errorf("failed to set FAQ metadata: %w", err)
 	}
 
-	// 保存chunk
+	// chunk
 	if err := s.chunkService.CreateChunks(ctx, []*types.Chunk{chunk}); err != nil {
 		return nil, fmt.Errorf("failed to create chunk: %w", err)
 	}
 
-	// 索引chunk
+	// chunk
 	if err := s.indexFAQChunks(ctx, kb, faqKnowledge, []*types.Chunk{chunk}, embeddingModel, true, false); err != nil {
-		// 如果索引失败，删除已创建的chunk
+		// ，chunk
 		_ = s.chunkService.DeleteChunk(ctx, chunk.ID)
 		return nil, fmt.Errorf("failed to index chunk: %w", err)
 	}
 
-	// 更新chunk状态为已索引
+	// chunk
 	chunk.Status = int(types.ChunkStatusIndexed)
 	if err := s.chunkService.UpdateChunk(ctx, chunk); err != nil {
 		return nil, fmt.Errorf("failed to update chunk status: %w", err)
 	}
 
-	// 转换为FAQEntry返回
+	// FAQEntry
 	entry, err := s.chunkToFAQEntry(chunk, kb)
 	if err != nil {
 		return nil, err
 	}
 
-	// 查询TagName
+	// TagName
 	if entry.TagID != "" {
 		tag, tagErr := s.tagRepo.GetByID(ctx, tenantID, entry.TagID)
 		if tagErr == nil && tag != nil {
@@ -3373,7 +3372,7 @@ func (s *knowledgeService) GetFAQEntry(ctx context.Context,
 	kbID string, entryID string,
 ) (*types.FAQEntry, error) {
 	if entryID == "" {
-		return nil, werrors.NewBadRequestError("条目ID不能为空")
+		return nil, werrors.NewBadRequestError("ID")
 	}
 
 	kb, err := s.validateFAQKnowledgeBase(ctx, kbID)
@@ -3384,29 +3383,29 @@ func (s *knowledgeService) GetFAQEntry(ctx context.Context,
 
 	tenantID := ctx.Value(types.TenantIDContextKey).(uint64)
 
-	// 获取chunk
+	// chunk
 	chunk, err := s.chunkService.GetChunkByID(ctx, entryID)
 	if err != nil {
 		return nil, err
 	}
 
-	// 验证chunk属于当前知识库
+	// chunk
 	if chunk.KnowledgeBaseID != kb.ID || chunk.TenantID != tenantID {
-		return nil, werrors.NewNotFoundError("FAQ条目不存在")
+		return nil, werrors.NewNotFoundError("FAQ")
 	}
 
-	// 验证是FAQ类型
+	// FAQ
 	if chunk.ChunkType != types.ChunkTypeFAQ {
-		return nil, werrors.NewNotFoundError("FAQ条目不存在")
+		return nil, werrors.NewNotFoundError("FAQ")
 	}
 
-	// 转换为FAQEntry返回
+	// FAQEntry
 	entry, err := s.chunkToFAQEntry(chunk, kb)
 	if err != nil {
 		return nil, err
 	}
 
-	// 查询TagName
+	// TagName
 	if entry.TagID != "" {
 		tag, tagErr := s.tagRepo.GetByID(ctx, tenantID, entry.TagID)
 		if tagErr == nil && tag != nil {
@@ -3422,7 +3421,7 @@ func (s *knowledgeService) UpdateFAQEntry(ctx context.Context,
 	kbID string, entryID string, payload *types.FAQEntryPayload,
 ) error {
 	if payload == nil {
-		return werrors.NewBadRequestError("请求体不能为空")
+		return werrors.NewBadRequestError("")
 	}
 	kb, err := s.validateFAQKnowledgeBase(ctx, kbID)
 	if err != nil {
@@ -3435,17 +3434,17 @@ func (s *knowledgeService) UpdateFAQEntry(ctx context.Context,
 		return err
 	}
 	if chunk.KnowledgeBaseID != kb.ID {
-		return werrors.NewForbiddenError("无权操作该 FAQ 条目")
+		return werrors.NewForbiddenError(" FAQ ")
 	}
 	if chunk.ChunkType != types.ChunkTypeFAQ {
-		return werrors.NewBadRequestError("仅支持更新 FAQ 条目")
+		return werrors.NewBadRequestError(" FAQ ")
 	}
 	meta, err := sanitizeFAQEntryPayload(payload)
 	if err != nil {
 		return err
 	}
 
-	// 检查标准问和相似问是否与其他条目重复
+	// 
 	if err := s.checkFAQQuestionDuplicate(ctx, tenantID, kb.ID, entryID, meta); err != nil {
 		return err
 	}
@@ -3456,7 +3455,7 @@ func (s *knowledgeService) UpdateFAQEntry(ctx context.Context,
 	if err := chunk.SetFAQMetadata(meta); err != nil {
 		return err
 	}
-	// 获取索引模式
+	// 
 	indexMode := types.FAQIndexModeQuestionOnly
 	if kb.FAQConfig != nil && kb.FAQConfig.IndexMode != "" {
 		indexMode = kb.FAQConfig.IndexMode
@@ -3469,7 +3468,7 @@ func (s *knowledgeService) UpdateFAQEntry(ctx context.Context,
 		chunk.IsEnabled = *payload.IsEnabled
 		isEnabledUpdated = (oldEnabled != chunk.IsEnabled)
 	}
-	// 处理推荐状态
+	// 
 	if payload.IsRecommended != nil {
 		if *payload.IsRecommended {
 			chunk.Flags = chunk.Flags.SetFlag(types.ChunkFlagRecommended)
@@ -3523,7 +3522,7 @@ func (s *knowledgeService) UpdateFAQEntryStatus(ctx context.Context,
 		return err
 	}
 	if chunk.KnowledgeBaseID != kb.ID || chunk.ChunkType != types.ChunkTypeFAQ {
-		return werrors.NewBadRequestError("仅支持更新 FAQ 条目")
+		return werrors.NewBadRequestError(" FAQ ")
 	}
 	if chunk.IsEnabled == isEnabled {
 		return nil
@@ -3726,7 +3725,7 @@ func (s *knowledgeService) UpdateKnowledgeTag(ctx context.Context, knowledgeID s
 			return err
 		}
 		if tag.KnowledgeBaseID != knowledge.KnowledgeBaseID {
-			return werrors.NewBadRequestError("标签不属于当前知识库")
+			return werrors.NewBadRequestError("")
 		}
 		resolvedTagID = tag.ID
 	}
@@ -3788,10 +3787,10 @@ func (s *knowledgeService) UpdateKnowledgeTagBatch(ctx context.Context, updates 
 		if tagID != nil && *tagID != "" {
 			tag, ok := tagMap[*tagID]
 			if !ok {
-				return werrors.NewBadRequestError(fmt.Sprintf("标签 %s 不存在", *tagID))
+				return werrors.NewBadRequestError(fmt.Sprintf(" %s ", *tagID))
 			}
 			if tag.KnowledgeBaseID != knowledge.KnowledgeBaseID {
-				return werrors.NewBadRequestError(fmt.Sprintf("标签 %s 不属于知识库 %s", *tagID, knowledge.KnowledgeBaseID))
+				return werrors.NewBadRequestError(fmt.Sprintf(" %s  %s", *tagID, knowledge.KnowledgeBaseID))
 			}
 			resolvedTagID = tag.ID
 		}
@@ -3819,7 +3818,7 @@ func (s *knowledgeService) UpdateFAQEntryTag(ctx context.Context, kbID string, e
 		return err
 	}
 	if chunk.KnowledgeBaseID != kb.ID || chunk.ChunkType != types.ChunkTypeFAQ {
-		return werrors.NewBadRequestError("仅支持更新 FAQ 条目标签")
+		return werrors.NewBadRequestError(" FAQ ")
 	}
 
 	var resolvedTagID string
@@ -3829,7 +3828,7 @@ func (s *knowledgeService) UpdateFAQEntryTag(ctx context.Context, kbID string, e
 			return err
 		}
 		if tag.KnowledgeBaseID != kb.ID {
-			return werrors.NewBadRequestError("标签不属于当前知识库")
+			return werrors.NewBadRequestError("")
 		}
 		resolvedTagID = tag.ID
 	}
@@ -3899,7 +3898,7 @@ func (s *knowledgeService) UpdateFAQEntryTagBatch(ctx context.Context, kbID stri
 				return err
 			}
 			if tag.KnowledgeBaseID != kb.ID {
-				return werrors.NewBadRequestError(fmt.Sprintf("标签 %s 不属于当前知识库", tagID))
+				return werrors.NewBadRequestError(fmt.Sprintf(" %s ", tagID))
 			}
 			tagMap[tagID] = tag
 		}
@@ -3920,7 +3919,7 @@ func (s *knowledgeService) UpdateFAQEntryTagBatch(ctx context.Context, kbID stri
 		if tagID != nil && *tagID != "" {
 			tag, ok := tagMap[*tagID]
 			if !ok {
-				return werrors.NewBadRequestError(fmt.Sprintf("标签 %s 不存在", *tagID))
+				return werrors.NewBadRequestError(fmt.Sprintf(" %s ", *tagID))
 			}
 			resolvedTagID = tag.ID
 		}
@@ -4182,7 +4181,7 @@ func (s *knowledgeService) DeleteFAQEntries(ctx context.Context,
 	kbID string, entryIDs []string,
 ) error {
 	if len(entryIDs) == 0 {
-		return werrors.NewBadRequestError("请选择需要删除的 FAQ 条目")
+		return werrors.NewBadRequestError(" FAQ ")
 	}
 	kb, err := s.validateFAQKnowledgeBase(ctx, kbID)
 	if err != nil {
@@ -4201,7 +4200,7 @@ func (s *knowledgeService) DeleteFAQEntries(ctx context.Context,
 			return err
 		}
 		if chunk.KnowledgeBaseID != kb.ID || chunk.ChunkType != types.ChunkTypeFAQ {
-			return werrors.NewBadRequestError("包含无效的 FAQ 条目")
+			return werrors.NewBadRequestError(" FAQ ")
 		}
 		if err := s.chunkService.DeleteChunk(ctx, id); err != nil {
 			return err
@@ -4224,9 +4223,9 @@ func (s *knowledgeService) DeleteFAQEntries(ctx context.Context,
 
 // ExportFAQEntries exports all FAQ entries for a knowledge base as CSV data.
 // The CSV format matches the import example format with 8 columns:
-// 分类(必填), 问题(必填), 相似问题(选填-多个用##分隔), 反例问题(选填-多个用##分隔),
-// 机器人回答(必填-多个用##分隔), 是否全部回复(选填-默认FALSE), 是否停用(选填-默认FALSE),
-// 是否禁止被推荐(选填-默认False 可被推荐)
+// (), (), (-##), (-##),
+// (-##), (-FALSE), (-FALSE),
+// (-False )
 func (s *knowledgeService) ExportFAQEntries(ctx context.Context, kbID string) ([]byte, error) {
 	kb, err := s.validateFAQKnowledgeBase(ctx, kbID)
 	if err != nil {
@@ -4282,14 +4281,14 @@ func (s *knowledgeService) buildFAQCSV(chunks []*types.Chunk, tagMap map[string]
 
 	// Write CSV header (matching import example format)
 	headers := []string{
-		"分类(必填)",
-		"问题(必填)",
-		"相似问题(选填-多个用##分隔)",
-		"反例问题(选填-多个用##分隔)",
-		"机器人回答(必填-多个用##分隔)",
-		"是否全部回复(选填-默认FALSE)",
-		"是否停用(选填-默认FALSE)",
-		"是否禁止被推荐(选填-默认False 可被推荐)",
+		"()",
+		"()",
+		"(-##)",
+		"(-##)",
+		"(-##)",
+		"(-FALSE)",
+		"(-FALSE)",
+		"(-False )",
 	}
 	buf.WriteString(strings.Join(headers, ","))
 	buf.WriteString("\n")
@@ -4317,8 +4316,8 @@ func (s *knowledgeService) buildFAQCSV(chunks []*types.Chunk, tagMap map[string]
 			escapeCSVField(strings.Join(meta.NegativeQuestions, "##")),
 			escapeCSVField(strings.Join(meta.Answers, "##")),
 			boolToCSV(meta.AnswerStrategy == types.AnswerStrategyAll),
-			boolToCSV(!chunk.IsEnabled),                                 // 是否停用：取反
-			boolToCSV(!chunk.Flags.HasFlag(types.ChunkFlagRecommended)), // 是否禁止被推荐：取反
+			boolToCSV(!chunk.IsEnabled),                                 // ：
+			boolToCSV(!chunk.Flags.HasFlag(types.ChunkFlagRecommended)), // ：
 		}
 		buf.WriteString(strings.Join(row, ","))
 		buf.WriteString("\n")
@@ -4346,7 +4345,7 @@ func boolToCSV(b bool) string {
 
 func (s *knowledgeService) validateFAQKnowledgeBase(ctx context.Context, kbID string) (*types.KnowledgeBase, error) {
 	if kbID == "" {
-		return nil, werrors.NewBadRequestError("知识库 ID 不能为空")
+		return nil, werrors.NewBadRequestError(" ID ")
 	}
 	kb, err := s.kbService.GetKnowledgeBaseByID(ctx, kbID)
 	if err != nil {
@@ -4354,7 +4353,7 @@ func (s *knowledgeService) validateFAQKnowledgeBase(ctx context.Context, kbID st
 	}
 	kb.EnsureDefaults()
 	if kb.Type != types.KnowledgeBaseTypeFAQ {
-		return nil, werrors.NewBadRequestError("仅 FAQ 知识库支持该操作")
+		return nil, werrors.NewBadRequestError(" FAQ ")
 	}
 	return kb, nil
 }
@@ -4393,7 +4392,7 @@ func (s *knowledgeService) ensureFAQKnowledge(
 		KnowledgeBaseID:  kb.ID,
 		Type:             types.KnowledgeTypeFAQ,
 		Title:            fmt.Sprintf("%s - FAQ", kb.Name),
-		Description:      "FAQ 条目容器",
+		Description:      "FAQ ",
 		Source:           types.KnowledgeTypeFAQ,
 		ParseStatus:      "completed",
 		EnableStatus:     "enabled",
@@ -4438,7 +4437,7 @@ func (s *knowledgeService) updateFAQImportProgressStatus(
 		existingProgress.Error = ""
 	}
 
-	// 任务完成或失败时，清除 running key
+	// ， running key
 	if status == types.FAQImportStatusCompleted || status == types.FAQImportStatusFailed {
 		if existingProgress.KBID != "" {
 			if clearErr := s.clearRunningFAQImportTaskID(ctx, existingProgress.KBID); clearErr != nil {
@@ -4484,7 +4483,7 @@ func (s *knowledgeService) chunkToFAQEntry(chunk *types.Chunk, kb *types.Knowled
 	if meta == nil {
 		meta = &types.FAQChunkMetadata{StandardQuestion: chunk.Content}
 	}
-	// 默认使用 all 策略
+	//  all 
 	answerStrategy := meta.AnswerStrategy
 	if answerStrategy == "" {
 		answerStrategy = types.AnswerStrategyAll
@@ -4519,8 +4518,8 @@ func buildFAQChunkContent(meta *types.FAQChunkMetadata, mode types.FAQIndexMode)
 			builder.WriteString(fmt.Sprintf("- %s\n", q))
 		}
 	}
-	// 负例不应该包含在 Content 中，因为它们不应该被索引
-	// 答案根据索引模式决定是否包含
+	//  Content ，
+	// 
 	if mode == types.FAQIndexModeQuestionAnswer && len(meta.Answers) > 0 {
 		builder.WriteString("Answers:\n")
 		for _, ans := range meta.Answers {
@@ -4530,8 +4529,8 @@ func buildFAQChunkContent(meta *types.FAQChunkMetadata, mode types.FAQIndexMode)
 	return builder.String()
 }
 
-// checkFAQQuestionDuplicate 检查标准问和相似问是否与知识库中其他条目重复
-// excludeChunkID 用于排除当前正在编辑的条目（更新时使用）
+// checkFAQQuestionDuplicate 
+// excludeChunkID （）
 func (s *knowledgeService) checkFAQQuestionDuplicate(
 	ctx context.Context,
 	tenantID uint64,
@@ -4539,15 +4538,15 @@ func (s *knowledgeService) checkFAQQuestionDuplicate(
 	excludeChunkID string,
 	meta *types.FAQChunkMetadata,
 ) error {
-	// 查询知识库中已有的所有FAQ chunks的metadata
+	// FAQ chunksmetadata
 	existingChunks, err := s.chunkRepo.ListAllFAQChunksWithMetadataByKnowledgeBaseID(ctx, tenantID, kbID)
 	if err != nil {
 		return fmt.Errorf("failed to list existing FAQ chunks: %w", err)
 	}
 
-	// 构建已存在的标准问和相似问集合
+	// 
 	for _, chunk := range existingChunks {
-		// 排除当前正在编辑的条目
+		// 
 		if chunk.ID == excludeChunkID {
 			continue
 		}
@@ -4557,30 +4556,30 @@ func (s *knowledgeService) checkFAQQuestionDuplicate(
 			continue
 		}
 
-		// 检查标准问是否重复
+		// 
 		if existingMeta.StandardQuestion == meta.StandardQuestion {
-			return werrors.NewBadRequestError(fmt.Sprintf("标准问「%s」已存在", meta.StandardQuestion))
+			return werrors.NewBadRequestError(fmt.Sprintf("「%s」", meta.StandardQuestion))
 		}
 
-		// 检查当前标准问是否与已有相似问重复
+		// 
 		for _, q := range existingMeta.SimilarQuestions {
 			if q == meta.StandardQuestion {
-				return werrors.NewBadRequestError(fmt.Sprintf("标准问「%s」与已有相似问重复", meta.StandardQuestion))
+				return werrors.NewBadRequestError(fmt.Sprintf("「%s」", meta.StandardQuestion))
 			}
 		}
 
-		// 检查当前相似问是否与已有标准问重复
+		// 
 		for _, q := range meta.SimilarQuestions {
 			if q == existingMeta.StandardQuestion {
-				return werrors.NewBadRequestError(fmt.Sprintf("相似问「%s」与已有标准问重复", q))
+				return werrors.NewBadRequestError(fmt.Sprintf("「%s」", q))
 			}
 		}
 
-		// 检查当前相似问是否与已有相似问重复
+		// 
 		for _, q := range meta.SimilarQuestions {
 			for _, existingQ := range existingMeta.SimilarQuestions {
 				if q == existingQ {
-					return werrors.NewBadRequestError(fmt.Sprintf("相似问「%s」已存在", q))
+					return werrors.NewBadRequestError(fmt.Sprintf("「%s」", q))
 				}
 			}
 		}
@@ -4591,13 +4590,13 @@ func (s *knowledgeService) checkFAQQuestionDuplicate(
 
 // resolveTagID resolves tag ID from payload, prioritizing tag_id over tag_name
 func (s *knowledgeService) resolveTagID(ctx context.Context, kbID string, payload *types.FAQEntryPayload) (string, error) {
-	// 如果提供了 tag_id，优先使用 tag_id
+	//  tag_id， tag_id
 	if payload.TagID != "" {
 		return payload.TagID, nil
 	}
 
-	// 如果提供了 tag_name，查找或创建标签
-	if payload.TagName != "" && payload.TagName != "未分类" {
+	//  tag_name，
+	if payload.TagName != "" && payload.TagName != "" {
 		tag, err := s.tagService.FindOrCreateTagByName(ctx, kbID, payload.TagName)
 		if err != nil {
 			return "", fmt.Errorf("failed to resolve tag by name '%s': %w", payload.TagName, err)
@@ -4605,19 +4604,19 @@ func (s *knowledgeService) resolveTagID(ctx context.Context, kbID string, payloa
 		return tag.ID, nil
 	}
 
-	// 都没有提供，返回空字符串
+	// ，
 	return "", nil
 }
 
 func sanitizeFAQEntryPayload(payload *types.FAQEntryPayload) (*types.FAQChunkMetadata, error) {
-	// 处理 AnswerStrategy，默认为 all
+	//  AnswerStrategy， all
 	answerStrategy := types.AnswerStrategyAll
 	if payload.AnswerStrategy != nil && *payload.AnswerStrategy != "" {
 		switch *payload.AnswerStrategy {
 		case types.AnswerStrategyAll, types.AnswerStrategyRandom:
 			answerStrategy = *payload.AnswerStrategy
 		default:
-			return nil, werrors.NewBadRequestError("answer_strategy 必须是 'all' 或 'random'")
+			return nil, werrors.NewBadRequestError("answer_strategy  'all'  'random'")
 		}
 	}
 	meta := &types.FAQChunkMetadata{
@@ -4631,10 +4630,10 @@ func sanitizeFAQEntryPayload(payload *types.FAQEntryPayload) (*types.FAQChunkMet
 	}
 	meta.Normalize()
 	if meta.StandardQuestion == "" {
-		return nil, werrors.NewBadRequestError("标准问不能为空")
+		return nil, werrors.NewBadRequestError("")
 	}
 	if len(meta.Answers) == 0 {
-		return nil, werrors.NewBadRequestError("至少提供一个答案")
+		return nil, werrors.NewBadRequestError("")
 	}
 	return meta, nil
 }
@@ -4655,7 +4654,7 @@ func buildFAQIndexContent(meta *types.FAQChunkMetadata, mode types.FAQIndexMode)
 	return builder.String()
 }
 
-// buildFAQIndexInfoList 构建FAQ索引信息列表，支持分别索引模式
+// buildFAQIndexInfoList FAQ，
 func (s *knowledgeService) buildFAQIndexInfoList(
 	ctx context.Context,
 	kb *types.KnowledgeBase,
@@ -4680,7 +4679,7 @@ func (s *knowledgeService) buildFAQIndexInfoList(
 		meta = &types.FAQChunkMetadata{StandardQuestion: chunk.Content}
 	}
 
-	// 如果是一起索引模式，使用原有逻辑
+	// ，
 	if questionIndexMode == types.FAQQuestionIndexModeCombined {
 		content := buildFAQIndexContent(meta, indexMode)
 		return []*types.IndexInfo{
@@ -4698,10 +4697,10 @@ func (s *knowledgeService) buildFAQIndexInfoList(
 		}, nil
 	}
 
-	// 分别索引模式：为每个问题创建独立的索引项
+	// ：
 	indexInfoList := make([]*types.IndexInfo, 0)
 
-	// 标准问索引项
+	// 
 	standardContent := meta.StandardQuestion
 	if indexMode == types.FAQIndexModeQuestionAnswer && len(meta.Answers) > 0 {
 		var builder strings.Builder
@@ -4724,7 +4723,7 @@ func (s *knowledgeService) buildFAQIndexInfoList(
 		IsEnabled:       chunk.IsEnabled,
 	})
 
-	// 每个相似问创建一个索引项
+	// 
 	for i, similarQ := range meta.SimilarQuestions {
 		similarContent := similarQ
 		if indexMode == types.FAQIndexModeQuestionAnswer && len(meta.Answers) > 0 {
@@ -4770,7 +4769,7 @@ func (s *knowledgeService) indexFAQChunks(ctx context.Context,
 		return err
 	}
 
-	// 构建索引信息
+	// 
 	buildIndexInfoStartTime := time.Now()
 	indexInfo := make([]*types.IndexInfo, 0)
 	chunkIDs := make([]string, 0, len(chunks))
@@ -4802,7 +4801,7 @@ func (s *knowledgeService) indexFAQChunks(ctx context.Context,
 		}
 	}
 
-	// 删除旧向量
+	// 
 	var deleteDuration time.Duration
 	if needDelete {
 		deleteStartTime := time.Now()
@@ -4815,7 +4814,7 @@ func (s *knowledgeService) indexFAQChunks(ctx context.Context,
 		}
 	}
 
-	// 批量索引（这里可能是性能瓶颈）
+	// （）
 	batchIndexStartTime := time.Now()
 	if err := retrieveEngine.BatchIndex(ctx, embeddingModel, indexInfo); err != nil {
 		return err
@@ -4928,12 +4927,12 @@ func (s *knowledgeService) triggerManualProcessing(ctx context.Context,
 		return
 	}
 
-	// 使用 docreader 按照 MD 格式处理，并使用知识库配置的分隔符
+	//  docreader  MD ，
 	contentBytes := []byte(clean)
 	fileName := ensureManualFileName(knowledge.Title)
 	fileType := "md"
 
-	// 检查是否需要启用多模态（对于手动内容通常不需要，但保持一致性）
+	// （，）
 	enableMultimodel := kb.IsMultimodalEnabled() && kb.StorageConfig.Provider != ""
 
 	var vlmConfig *proto.VLMConfig
@@ -4955,7 +4954,7 @@ func (s *knowledgeService) triggerManualProcessing(ctx context.Context,
 		vlmConfig = cfg
 	}
 
-	// 调用 docreader 解析 markdown 内容
+	//  docreader  markdown 
 	resp, err := s.docReaderClient.ReadFromFile(ctx, &proto.ReadFromFileRequest{
 		FileContent: contentBytes,
 		FileName:    fileName,
@@ -5062,7 +5061,7 @@ func (s *knowledgeService) getVLMProtoConfig(ctx context.Context, kb *types.Know
 	if kb == nil {
 		return nil, nil
 	}
-	// 兼容老版本：直接使用 ModelName 和 BaseURL
+	// ： ModelName  BaseURL
 	if kb.VLMConfig.ModelName != "" && kb.VLMConfig.BaseURL != "" {
 		return &proto.VLMConfig{
 			ModelName:     kb.VLMConfig.ModelName,
@@ -5072,7 +5071,7 @@ func (s *knowledgeService) getVLMProtoConfig(ctx context.Context, kb *types.Know
 		}, nil
 	}
 
-	// 新版本：未启用或无模型ID时返回nil
+	// ：IDnil
 	if !kb.VLMConfig.Enabled || kb.VLMConfig.ModelID == "" {
 		return nil, nil
 	}
@@ -5116,7 +5115,7 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 	ctx = logger.WithField(ctx, "document_process", payload.KnowledgeID)
 	ctx = context.WithValue(ctx, types.TenantIDContextKey, payload.TenantID)
 
-	// 获取任务重试信息，用于判断是否是最后一次重试
+	// ，
 	retryCount, _ := asynq.GetRetryCount(ctx)
 	maxRetry, _ := asynq.GetMaxRetry(ctx)
 	isLastRetry := retryCount >= maxRetry
@@ -5131,7 +5130,7 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 	logger.Infof(ctx, "Processing document task: knowledge_id=%s, file_path=%s, retry=%d/%d",
 		payload.KnowledgeID, payload.FilePath, retryCount, maxRetry)
 
-	// 幂等性检查：获取knowledge记录
+	// ：knowledge
 	knowledge, err := s.repo.GetKnowledgeByID(ctx, payload.TenantID, payload.KnowledgeID)
 	if err != nil {
 		logger.Errorf(ctx, "failed to get knowledge: %v", err)
@@ -5142,38 +5141,38 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 		return nil
 	}
 
-	// 检查是否正在删除 - 如果是则直接退出，避免与删除操作冲突
+	//  - ，
 	if knowledge.ParseStatus == types.ParseStatusDeleting {
 		logger.Infof(ctx, "Knowledge is being deleted, aborting processing: %s", payload.KnowledgeID)
 		return nil
 	}
 
-	// 检查任务状态 - 幂等性处理
+	//  - 
 	if knowledge.ParseStatus == types.ParseStatusCompleted {
 		logger.Infof(ctx, "Document already completed, skipping: %s", payload.KnowledgeID)
-		return nil // 幂等：已完成的任务直接返回
+		return nil // ：
 	}
 
 	if knowledge.ParseStatus == types.ParseStatusFailed {
-		// 检查是否可恢复（例如：超时、临时错误等）
-		// 对于不可恢复的错误，直接返回
+		// （：、）
+		// ，
 		logger.Warnf(
 			ctx,
 			"Document processing previously failed: %s, error: %s",
 			payload.KnowledgeID,
 			knowledge.ErrorMessage,
 		)
-		// 这里可以根据错误类型判断是否可恢复，暂时允许重试
+		// ，
 	}
 
-	// 检查是否有部分处理（有chunks但状态不是completed）
+	// （chunkscompleted）
 	if knowledge.ParseStatus != "completed" && knowledge.ParseStatus != "pending" &&
 		knowledge.ParseStatus != "processing" {
-		// 状态异常，记录日志但继续处理
+		// ，
 		logger.Warnf(ctx, "Unexpected parse status: %s for knowledge: %s", knowledge.ParseStatus, payload.KnowledgeID)
 	}
 
-	// 获取知识库信息
+	// 
 	kb, err := s.kbService.GetKnowledgeBaseByID(ctx, payload.KnowledgeBaseID)
 	if err != nil {
 		logger.Errorf(ctx, "failed to get knowledge base: %v", err)
@@ -5191,7 +5190,7 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 		return nil
 	}
 
-	// 构建VLM配置（如果需要）
+	// VLM（）
 	var vlmConfig *proto.VLMConfig
 	if payload.EnableMultimodel {
 		vlmConfig, err = s.getVLMProtoConfig(ctx, kb)
@@ -5205,7 +5204,7 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 		}
 	}
 
-	// 检查多模态配置（仅对文件导入）
+	// （）
 	if payload.FilePath != "" && !payload.EnableMultimodel && IsImageType(payload.FileType) {
 		logger.GetLogger(ctx).WithField("knowledge_id", knowledge.ID).
 			WithField("error", ErrImageNotParse).Errorf("processDocument image without enable multimodel")
@@ -5216,10 +5215,10 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 		return nil
 	}
 
-	// 处理不同类型的导入：文件、URL、文本段落
+	// ：、URL、
 	var chunks []*proto.Chunk
 	if payload.URL != "" {
-		// URL导入
+		// URL
 		urlResp, err := s.docReaderClient.ReadFromURL(ctx, &proto.ReadFromURLRequest{
 			Url:   payload.URL,
 			Title: knowledge.Title,
@@ -5244,7 +5243,7 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 			RequestId: payload.RequestId,
 		})
 		if err != nil {
-			// 如果是最后一次重试，更新状态为失败
+			// ，
 			if isLastRetry {
 				knowledge.ParseStatus = "failed"
 				knowledge.ErrorMessage = err.Error()
@@ -5255,7 +5254,7 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 		}
 		chunks = urlResp.Chunks
 	} else if len(payload.Passages) > 0 {
-		// 文本段落导入
+		// 
 		chunks := make([]*proto.Chunk, 0, len(payload.Passages))
 		start, end := 0, 0
 		for i, p := range payload.Passages {
@@ -5272,16 +5271,16 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 			start = end
 			chunks = append(chunks, chunk)
 		}
-		// 直接处理chunks，不需要调用docReader
+		// chunks，docReader
 		s.processChunks(ctx, kb, knowledge, chunks)
 		return nil
 	} else {
-		// 文件导入
+		// 
 		fileReader, err := s.fileSvc.GetFile(ctx, payload.FilePath)
 		if err != nil {
 			logger.GetLogger(ctx).WithField("knowledge_id", knowledge.ID).
 				WithField("error", err).Errorf("processDocument get file failed")
-			// 如果是最后一次重试，更新状态为失败
+			// ，
 			if isLastRetry {
 				knowledge.ParseStatus = "failed"
 				knowledge.ErrorMessage = err.Error()
@@ -5292,10 +5291,10 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 		}
 		defer fileReader.Close()
 
-		// 读取文件内容
+		// 
 		contentBytes, err := io.ReadAll(fileReader)
 		if err != nil {
-			// 如果是最后一次重试，更新状态为失败
+			// ，
 			if isLastRetry {
 				knowledge.ParseStatus = "failed"
 				knowledge.ErrorMessage = err.Error()
@@ -5305,7 +5304,7 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 			return fmt.Errorf("failed to read file: %w", err)
 		}
 
-		// 调用docReader处理文件
+		// docReader
 		fileResp, err := s.docReaderClient.ReadFromFile(ctx, &proto.ReadFromFileRequest{
 			FileContent: contentBytes,
 			FileName:    payload.FileName,
@@ -5331,7 +5330,7 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 		if err != nil {
 			logger.GetLogger(ctx).WithField("knowledge_id", knowledge.ID).
 				WithField("error", err).Errorf("processDocument read file failed")
-			// 如果是最后一次重试，更新状态为失败
+			// ，
 			if isLastRetry {
 				knowledge.ParseStatus = "failed"
 				knowledge.ErrorMessage = err.Error()
@@ -5343,7 +5342,7 @@ func (s *knowledgeService) ProcessDocument(ctx context.Context, t *asynq.Task) e
 		chunks = fileResp.Chunks
 	}
 
-	// 处理chunks（这会更新状态为completed）
+	// chunks（completed）
 	s.processChunks(ctx, kb, knowledge, chunks, ProcessChunksOptions{
 		EnableQuestionGeneration: payload.EnableQuestionGeneration,
 		QuestionCount:            payload.QuestionCount,
@@ -5364,7 +5363,7 @@ func (s *knowledgeService) ProcessFAQImport(ctx context.Context, t *asynq.Task) 
 	ctx = logger.WithField(ctx, "faq_import", payload.TaskID)
 	ctx = context.WithValue(ctx, types.TenantIDContextKey, payload.TenantID)
 
-	// 获取任务重试信息，用于判断是否是最后一次重试
+	// ，
 	retryCount, _ := asynq.GetRetryCount(ctx)
 	maxRetry, _ := asynq.GetMaxRetry(ctx)
 	isLastRetry := retryCount >= maxRetry
@@ -5379,7 +5378,7 @@ func (s *knowledgeService) ProcessFAQImport(ctx context.Context, t *asynq.Task) 
 	logger.Infof(ctx, "Processing FAQ import task: task_id=%s, kb_id=%s, total_entries=%d, retry=%d/%d",
 		payload.TaskID, payload.KBID, len(payload.Entries), retryCount, maxRetry)
 
-	// 幂等性检查：获取knowledge记录（FAQ任务使用knowledge ID作为taskID）
+	// ：knowledge（FAQknowledge IDtaskID）
 	knowledge, err := s.repo.GetKnowledgeByID(ctx, payload.TenantID, payload.KnowledgeID)
 	if err != nil {
 		logger.Errorf(ctx, "failed to get FAQ knowledge: %v", err)
@@ -5393,39 +5392,39 @@ func (s *knowledgeService) ProcessFAQImport(ctx context.Context, t *asynq.Task) 
 	kb, err := s.kbService.GetKnowledgeBaseByID(ctx, payload.KBID)
 	if err != nil {
 		logger.Errorf(ctx, "Failed to get knowledge base: %v", err)
-		// 如果是最后一次重试，更新状态为失败
+		// ，
 		if isLastRetry {
-			if updateErr := s.updateFAQImportProgressStatus(ctx, payload.TaskID, types.FAQImportStatusFailed, 0, len(payload.Entries), 0, "获取知识库失败", err.Error()); updateErr != nil {
+			if updateErr := s.updateFAQImportProgressStatus(ctx, payload.TaskID, types.FAQImportStatusFailed, 0, len(payload.Entries), 0, "", err.Error()); updateErr != nil {
 				logger.Errorf(ctx, "Failed to update task status to failed: %v", updateErr)
 			}
 		}
 		return fmt.Errorf("failed to get knowledge base: %w", err)
 	}
 
-	// 检查任务状态 - 幂等性处理（先检查Redis中的进度）
+	//  - （Redis）
 	existingProgress, _ := s.GetFAQImportProgress(ctx, payload.TaskID)
 	var processedCount int
 	if existingProgress != nil {
 		if existingProgress.Status == types.FAQImportStatusCompleted {
 			logger.Infof(ctx, "FAQ import already completed, skipping: %s", payload.TaskID)
-			return nil // 幂等：已完成的任务直接返回
+			return nil // ：
 		}
 		processedCount = existingProgress.Processed
 		logger.Infof(ctx, "Resuming FAQ import from progress: %d/%d", processedCount, len(payload.Entries))
 	}
 
-	// 保存原始总数量（在截断payload.Entries之前）
+	// （payload.Entries）
 	originalTotalEntries := len(payload.Entries)
 
-	// 如果已经处理了一部分，需要从该位置继续
+	// ，
 	if processedCount < originalTotalEntries {
-		// 幂等性处理：清理可能已部分处理的chunks和索引数据
+		// ：chunks
 		chunksDeleted, err := s.chunkRepo.DeleteUnindexedChunks(ctx, payload.TenantID, payload.KnowledgeID)
 		if err != nil {
 			logger.Errorf(ctx, "Failed to delete unindexed chunks: %v", err)
-			// 如果是最后一次重试，更新状态为失败
+			// ，
 			if isLastRetry {
-				if updateErr := s.updateFAQImportProgressStatus(ctx, payload.TaskID, types.FAQImportStatusFailed, 0, originalTotalEntries, processedCount, "清理未索引数据失败", err.Error()); updateErr != nil {
+				if updateErr := s.updateFAQImportProgressStatus(ctx, payload.TaskID, types.FAQImportStatusFailed, 0, originalTotalEntries, processedCount, "", err.Error()); updateErr != nil {
 					logger.Errorf(ctx, "Failed to update task status to failed: %v", updateErr)
 				}
 			}
@@ -5433,7 +5432,7 @@ func (s *knowledgeService) ProcessFAQImport(ctx context.Context, t *asynq.Task) 
 		}
 		logger.Infof(ctx, "Deleted unindexed chunks: %d", len(chunksDeleted))
 
-		// 删除索引数据
+		// 
 		embeddingModel, err := s.modelService.GetEmbeddingModel(ctx, kb.EmbeddingModelID)
 		if err == nil {
 			retrieveEngine, err := retriever.NewCompositeRetrieveEngine(
@@ -5453,11 +5452,11 @@ func (s *knowledgeService) ProcessFAQImport(ctx context.Context, t *asynq.Task) 
 			}
 		}
 
-		// Append模式从已处理的位置继续
+		// Append
 		if payload.Mode == types.FAQBatchModeAppend {
 			payload.Entries = payload.Entries[processedCount:]
 		}
-		// Replace 模式使用hash去重，不截断payload.Entries
+		// Replace hash，payload.Entries
 		logger.Infof(
 			ctx,
 			"Continuing FAQ import from entry %d, remaining: %d entries",
@@ -5466,39 +5465,39 @@ func (s *knowledgeService) ProcessFAQImport(ctx context.Context, t *asynq.Task) 
 		)
 	}
 
-	// 更新任务状态为运行中
+	// 
 	if err := s.updateFAQImportProgressStatus(ctx, payload.TaskID, types.FAQImportStatusProcessing, 0,
-		originalTotalEntries, processedCount, "开始处理导入任务", ""); err != nil {
+		originalTotalEntries, processedCount, "", ""); err != nil {
 		logger.Errorf(ctx, "Failed to update task status to running: %v", err)
 	}
 
-	// 构建FAQBatchUpsertPayload
+	// FAQBatchUpsertPayload
 	faqPayload := &types.FAQBatchUpsertPayload{
 		Entries: payload.Entries,
 		Mode:    payload.Mode,
 	}
 
-	// 执行FAQ导入
+	// FAQ
 	if err := s.executeFAQImport(ctx, payload.TaskID, payload.KBID, faqPayload, payload.TenantID, originalTotalEntries-len(payload.Entries)); err != nil {
 		logger.Errorf(ctx, "FAQ import task failed: %s, error: %v", payload.TaskID, err)
-		// 如果是最后一次重试，更新状态为失败
+		// ，
 		if isLastRetry {
-			// 获取当前已处理的进度
+			// 
 			currentProgress, _ := s.GetFAQImportProgress(ctx, payload.TaskID)
 			currentProcessed := 0
 			if currentProgress != nil {
 				currentProcessed = currentProgress.Processed
 			}
-			if updateErr := s.updateFAQImportProgressStatus(ctx, payload.TaskID, types.FAQImportStatusFailed, 0, originalTotalEntries, currentProcessed, "导入失败", err.Error()); updateErr != nil {
+			if updateErr := s.updateFAQImportProgressStatus(ctx, payload.TaskID, types.FAQImportStatusFailed, 0, originalTotalEntries, currentProcessed, "", err.Error()); updateErr != nil {
 				logger.Errorf(ctx, "Failed to update task status to failed: %v", updateErr)
 			}
 		}
 		return fmt.Errorf("FAQ import failed: %w", err)
 	}
 
-	// 任务成功完成
+	// 
 	logger.Infof(ctx, "FAQ import task completed: %s", payload.TaskID)
-	if err := s.updateFAQImportProgressStatus(ctx, payload.TaskID, types.FAQImportStatusCompleted, 100, originalTotalEntries, originalTotalEntries, "导入完成", ""); err != nil {
+	if err := s.updateFAQImportProgressStatus(ctx, payload.TaskID, types.FAQImportStatusCompleted, 100, originalTotalEntries, originalTotalEntries, "", ""); err != nil {
 		logger.Errorf(ctx, "Failed to update task status to success: %v", err)
 	}
 

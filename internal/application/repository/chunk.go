@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/common"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/common"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 	"gorm.io/gorm"
 )
 
@@ -107,7 +107,7 @@ func (r *chunkRepository) ListPagedChunksByKnowledgeID(
 			}
 
 			// FAQ type: search based on searchField
-			// 根据数据库类型使用不同的 JSON 查询语法
+			//  JSON 
 			isPostgres := db.Dialector.Name() == "postgres"
 
 			switch searchField {
@@ -117,7 +117,7 @@ func (r *chunkRepository) ListPagedChunksByKnowledgeID(
 					db = db.Where("metadata->>'standard_question' ILIKE ?", like)
 				} else {
 					// MySQL: metadata->>'$.standard_question' (MySQL 5.7.13+)
-					// 也可以用 JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.standard_question'))
+					//  JSON_UNQUOTE(JSON_EXTRACT(metadata, '$.standard_question'))
 					db = db.Where("metadata->>'$.standard_question' LIKE ?", like)
 				}
 			case "similar_questions":
@@ -420,7 +420,7 @@ func (r *chunkRepository) ListAllFAQChunksByKnowledgeID(
 	tenantID uint64,
 	knowledgeID string,
 ) ([]*types.Chunk, error) {
-	const batchSize = 1000 // 每批查询1000条
+	const batchSize = 1000 // 1000
 	var allChunks []*types.Chunk
 	offset := 0
 
@@ -435,14 +435,14 @@ func (r *chunkRepository) ListAllFAQChunksByKnowledgeID(
 			return nil, err
 		}
 
-		// 如果没有查询到数据，说明已经查询完毕
+		// ，
 		if len(batchChunks) == 0 {
 			break
 		}
 
 		allChunks = append(allChunks, batchChunks...)
 
-		// 如果返回的数据少于批次大小，说明已经是最后一批
+		// ，
 		if len(batchChunks) < batchSize {
 			break
 		}
@@ -461,7 +461,7 @@ func (r *chunkRepository) ListAllFAQChunksWithMetadataByKnowledgeBaseID(
 	tenantID uint64,
 	kbID string,
 ) ([]*types.Chunk, error) {
-	const batchSize = 1000 // 每批查询1000条
+	const batchSize = 1000 // 1000
 	var allChunks []*types.Chunk
 	offset := 0
 
@@ -477,14 +477,14 @@ func (r *chunkRepository) ListAllFAQChunksWithMetadataByKnowledgeBaseID(
 			return nil, err
 		}
 
-		// 如果没有查询到数据，说明已经查询完毕
+		// ，
 		if len(batchChunks) == 0 {
 			break
 		}
 
 		allChunks = append(allChunks, batchChunks...)
 
-		// 如果返回的数据少于批次大小，说明已经是最后一批
+		// ，
 		if len(batchChunks) < batchSize {
 			break
 		}
@@ -502,7 +502,7 @@ func (r *chunkRepository) ListAllFAQChunksForExport(
 	tenantID uint64,
 	knowledgeID string,
 ) ([]*types.Chunk, error) {
-	const batchSize = 1000 // 每批查询1000条
+	const batchSize = 1000 // 1000
 	var allChunks []*types.Chunk
 	offset := 0
 
@@ -519,14 +519,14 @@ func (r *chunkRepository) ListAllFAQChunksForExport(
 			return nil, err
 		}
 
-		// 如果没有查询到数据，说明已经查询完毕
+		// ，
 		if len(batchChunks) == 0 {
 			break
 		}
 
 		allChunks = append(allChunks, batchChunks...)
 
-		// 如果返回的数据少于批次大小，说明已经是最后一批
+		// ，
 		if len(batchChunks) < batchSize {
 			break
 		}

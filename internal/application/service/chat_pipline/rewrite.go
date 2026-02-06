@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/models/chat"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 )
 
 // PluginRewrite is a plugin for rewriting user queries
@@ -218,9 +218,9 @@ func formatConversationHistory(historyList []*types.History) string {
 	var builder strings.Builder
 	for _, h := range historyList {
 		builder.WriteString("------BEGIN------\n")
-		builder.WriteString("用户的问题是：")
+		builder.WriteString("：")
 		builder.WriteString(h.Query)
-		builder.WriteString("\n助手的回答是：")
+		builder.WriteString("\n：")
 		builder.WriteString(h.Answer)
 		builder.WriteString("\n------END------\n")
 	}

@@ -442,7 +442,7 @@ export default {
   },
   initialization: {
     title: "초기화",
-    welcome: "WeKnora에 오신 것을 환영합니다",
+    welcome: "OLD-MONKEY에 오신 것을 환영합니다",
     description: "사용을 시작하려면 먼저 시스템을 구성하세요",
     step1: "1단계: LLM 모델 구성",
     step2: "2단계: 임베딩 모델 구성",
@@ -1067,7 +1067,7 @@ export default {
     },
   },
   language: {
-    zhCN: "简体中文",
+    zhCN: "",
     enUS: "English",
     ruRU: "Русский",
     koKR: "한국어",

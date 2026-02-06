@@ -3,13 +3,13 @@ package handler
 import (
 	"net/http"
 
-	"github.com/Tencent/WeKnora/internal/application/service"
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/provider"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/application/service"
+	"github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/models/provider"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
+	secutils "github.com/Tencent/OLD-MONKEY/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -70,14 +70,14 @@ type CreateModelRequest struct {
 }
 
 // CreateModel godoc
-// @Summary      创建模型
-// @Description  创建新的模型配置
-// @Tags         模型管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      CreateModelRequest  true  "模型信息"
-// @Success      201      {object}  map[string]interface{}  "创建的模型"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        request  body      CreateModelRequest  true  ""
+// @Success      201      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /models [post]
@@ -134,14 +134,14 @@ func (h *ModelHandler) CreateModel(c *gin.Context) {
 }
 
 // GetModel godoc
-// @Summary      获取模型详情
-// @Description  根据ID获取模型详情
-// @Tags         模型管理
+// @Summary      
+// @Description  ID
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id   path      string  true  "模型ID"
-// @Success      200  {object}  map[string]interface{}  "模型详情"
-// @Failure      404  {object}  errors.AppError         "模型不存在"
+// @Param        id   path      string  true  "ID"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      404  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /models/{id} [get]
@@ -185,13 +185,13 @@ func (h *ModelHandler) GetModel(c *gin.Context) {
 }
 
 // ListModels godoc
-// @Summary      获取模型列表
-// @Description  获取当前租户的所有模型
-// @Tags         模型管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Success      200  {object}  map[string]interface{}  "模型列表"
-// @Failure      400  {object}  errors.AppError         "请求参数错误"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      400  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /models [get]
@@ -242,15 +242,15 @@ type UpdateModelRequest struct {
 }
 
 // UpdateModel godoc
-// @Summary      更新模型
-// @Description  更新模型配置信息
-// @Tags         模型管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string              true  "模型ID"
-// @Param        request  body      UpdateModelRequest  true  "更新信息"
-// @Success      200      {object}  map[string]interface{}  "更新后的模型"
-// @Failure      404      {object}  errors.AppError         "模型不存在"
+// @Param        id       path      string              true  "ID"
+// @Param        request  body      UpdateModelRequest  true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      404      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /models/{id} [put]
@@ -317,14 +317,14 @@ func (h *ModelHandler) UpdateModel(c *gin.Context) {
 }
 
 // DeleteModel godoc
-// @Summary      删除模型
-// @Description  删除指定的模型
-// @Tags         模型管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id   path      string  true  "模型ID"
-// @Success      200  {object}  map[string]interface{}  "删除成功"
-// @Failure      404  {object}  errors.AppError         "模型不存在"
+// @Param        id   path      string  true  "ID"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      404  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /models/{id} [delete]
@@ -359,16 +359,16 @@ func (h *ModelHandler) DeleteModel(c *gin.Context) {
 	})
 }
 
-// ModelProviderDTO 模型厂商信息 DTO
+// ModelProviderDTO  DTO
 type ModelProviderDTO struct {
-	Value       string            `json:"value"`       // provider 标识符
-	Label       string            `json:"label"`       // 显示名称
-	Description string            `json:"description"` // 描述
-	DefaultURLs map[string]string `json:"defaultUrls"` // 按模型类型区分的默认 URL
-	ModelTypes  []string          `json:"modelTypes"`  // 支持的模型类型
+	Value       string            `json:"value"`       // provider 
+	Label       string            `json:"label"`       // 
+	Description string            `json:"description"` // 
+	DefaultURLs map[string]string `json:"defaultUrls"` //  URL
+	ModelTypes  []string          `json:"modelTypes"`  // 
 }
 
-// modelTypeToFrontend 将后端 ModelType 转换为前端兼容的字符串
+// modelTypeToFrontend  ModelType 
 // KnowledgeQA -> chat, Embedding -> embedding, Rerank -> rerank, VLLM -> vllm
 func modelTypeToFrontend(mt types.ModelType) string {
 	switch mt {
@@ -386,13 +386,13 @@ func modelTypeToFrontend(mt types.ModelType) string {
 }
 
 // ListModelProviders godoc
-// @Summary      获取模型厂商列表
-// @Description  根据模型类型获取支持的厂商列表及配置信息
-// @Tags         模型管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        model_type  query     string  false  "模型类型 (chat, embedding, rerank, vllm)"
-// @Success      200         {object}  map[string]interface{}  "厂商列表"
+// @Param        model_type  query     string  false  " (chat, embedding, rerank, vllm)"
+// @Success      200         {object}  map[string]interface{}  ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /models/providers [get]
@@ -402,9 +402,9 @@ func (h *ModelHandler) ListModelProviders(c *gin.Context) {
 	modelType := c.Query("model_type")
 	logger.Infof(ctx, "Listing model providers for type: %s", secutils.SanitizeForLog(modelType))
 
-	// 将前端类型映射到后端类型
-	// 前端: chat, embedding, rerank, vllm
-	// 后端: KnowledgeQA, Embedding, Rerank, VLLM
+	// 
+	// : chat, embedding, rerank, vllm
+	// : KnowledgeQA, Embedding, Rerank, VLLM
 	var backendModelType types.ModelType
 	switch modelType {
 	case "chat":
@@ -421,25 +421,25 @@ func (h *ModelHandler) ListModelProviders(c *gin.Context) {
 
 	var providers []provider.ProviderInfo
 	if modelType != "" {
-		// 按模型类型过滤
+		// 
 		providers = provider.ListByModelType(backendModelType)
 	} else {
-		// 返回所有 provider
+		//  provider
 		providers = provider.List()
 	}
 
-	// 转换为 DTO
+	//  DTO
 	result := make([]ModelProviderDTO, 0, len(providers))
 	for _, p := range providers {
-		// 转换 DefaultURLs map[types.ModelType]string -> map[string]string
-		// 使用前端兼容的 key (chat 而不是 KnowledgeQA)
+		//  DefaultURLs map[types.ModelType]string -> map[string]string
+		//  key (chat  KnowledgeQA)
 		defaultURLs := make(map[string]string)
 		for mt, url := range p.DefaultURLs {
 			frontendType := modelTypeToFrontend(mt)
 			defaultURLs[frontendType] = url
 		}
 
-		// 转换 ModelTypes 为前端兼容格式
+		//  ModelTypes 
 		modelTypes := make([]string, 0, len(p.ModelTypes))
 		for _, mt := range p.ModelTypes {
 			modelTypes = append(modelTypes, modelTypeToFrontend(mt))

@@ -9,11 +9,11 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/models/chat"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 )
 
 // PluginExtractEntity is a plugin for extracting entities from user queries
@@ -468,7 +468,7 @@ func (f *Formater) rebuildGraph(ctx context.Context, graph *types.GraphData) {
 	for _, node := range graph.Node {
 		if prenode, ok := nodeMap[node.Name]; ok {
 			logger.Infof(ctx, "Duplicate node ID: %s, merge attribute", node.Name)
-			// 修复panic：检查Attributes是否为nil
+			// panic：Attributesnil
 			if node.Attributes == nil {
 				node.Attributes = make([]string, 0)
 			}

@@ -30,7 +30,7 @@ const showAgentModeSelector = ref(false);
 const agentModeButtonRef = ref<HTMLElement>();
 const agentModeDropdownStyle = ref<Record<string, string>>({});
 
-// 智能体相关状态
+// 
 const agents = ref<CustomAgent[]>([]);
 const selectedAgentId = computed({
   get: () => settingsStore.selectedAgentId || BUILTIN_QUICK_ANSWER_ID,
@@ -45,16 +45,16 @@ const selectedAgent = computed(() => {
   } as CustomAgent;
 });
 
-// 判断是否为自定义智能体（非内置）
+// （）
 const isCustomAgent = computed(() => {
   const agent = selectedAgent.value;
   return agent && !agent.is_builtin;
 });
 
-// 判断是否有智能体配置（包括内置智能体）
+// （）
 const hasAgentConfig = computed(() => {
   const agent = selectedAgent.value;
-  // 内置智能体需要从 agents 列表中获取实际配置
+  //  agents 
   if (agent?.is_builtin) {
     const builtinAgent = agents.value.find(a => a.id === agent.id);
     return !!builtinAgent?.config;
@@ -62,7 +62,7 @@ const hasAgentConfig = computed(() => {
   return !!agent?.config;
 });
 
-// 获取当前智能体的实际配置（内置智能体从 agents 列表获取）
+// （ agents ）
 const currentAgentConfig = computed(() => {
   const agent = selectedAgent.value;
   if (agent?.is_builtin) {
@@ -72,17 +72,17 @@ const currentAgentConfig = computed(() => {
   return agent?.config || {};
 });
 
-// 智能体预配置的知识库 IDs
+//  IDs
 const agentKnowledgeBases = computed(() => {
   if (!hasAgentConfig.value) return [];
   return currentAgentConfig.value?.knowledge_bases || [];
 });
 
-// 当智能体改变时，将智能体配置的知识库同步到 store
-// 这样用户可以移除这些知识库
+// ， store
+// 
 watch([selectedAgentId, agentKnowledgeBases], ([newAgentId, newAgentKbs], [oldAgentId]) => {
   if (newAgentId !== oldAgentId && newAgentKbs && newAgentKbs.length > 0) {
-    // 智能体切换了，将新智能体配置的知识库添加到 store
+    // ， store
     const currentSelected = settingsStore.settings.selectedKnowledgeBases || [];
     const toAdd = newAgentKbs.filter((id: string) => !currentSelected.includes(id));
     if (toAdd.length > 0) {
@@ -91,51 +91,51 @@ watch([selectedAgentId, agentKnowledgeBases], ([newAgentId, newAgentKbs], [oldAg
   }
 }, { immediate: true });
 
-// 智能体的知识库选择模式
+// 
 const agentKBSelectionMode = computed(() => {
-  if (!hasAgentConfig.value) return null; // null 表示不受智能体控制
+  if (!hasAgentConfig.value) return null; // null 
   return currentAgentConfig.value?.kb_selection_mode || 'all';
 });
 
-// 智能体是否启用了网络搜索
+// 
 const agentWebSearchEnabled = computed(() => {
-  if (!hasAgentConfig.value) return null; // null 表示不受智能体控制
+  if (!hasAgentConfig.value) return null; // null 
   return currentAgentConfig.value?.web_search_enabled ?? true;
 });
 
-// 网络搜索是否被智能体禁用（只读状态）- 只有明确设置为 false 时才禁用
+// （）-  false 
 const isWebSearchDisabledByAgent = computed(() => {
   return hasAgentConfig.value && agentWebSearchEnabled.value === false;
 });
 
-// 知识库选择是否被智能体锁定
-// 1. 如果智能体配置了 kb_selection_mode = 'none' → 完全禁用知识库
-// 其他情况用户都可以在允许的范围内通过 @ 选择知识库
+// 
+// 1.  kb_selection_mode = 'none' → 
+//  @ 
 const isKnowledgeBaseLockedByAgent = computed(() => {
   if (!hasAgentConfig.value) return false;
-  // 只有禁用了知识库才锁定
+  // 
   return agentKBSelectionMode.value === 'none';
 });
 
-// 知识库是否被智能体完全禁用（kb_selection_mode = 'none'）
+// （kb_selection_mode = 'none'）
 const isKnowledgeBaseDisabledByAgent = computed(() => {
   if (!hasAgentConfig.value) return false;
   return agentKBSelectionMode.value === 'none';
 });
 
-// 智能体配置的模型 ID
+//  ID
 const agentModelId = computed(() => {
   if (!hasAgentConfig.value) return null;
   return currentAgentConfig.value?.model_id || null;
 });
 
-// 智能体支持的文件类型（空数组表示支持所有类型）
+// （）
 const agentSupportedFileTypes = computed(() => {
   if (!hasAgentConfig.value) return [];
   return currentAgentConfig.value?.supported_file_types || [];
 });
 
-// 模型选择是否被智能体锁定 - 已移除锁定逻辑，允许用户自由切换模型
+//  - ，
 const isModelLockedByAgent = computed(() => {
   return false;
 });
@@ -176,7 +176,7 @@ const selectedKbIds = computed(() => settingsStore.settings.selectedKnowledgeBas
 const selectedFileIds = computed(() => settingsStore.settings.selectedFiles || []);
 const isWebSearchConfigured = ref(false);
 
-// 获取已选择的知识库信息
+// 
 const knowledgeBases = ref<Array<{ id: string; name: string; type?: 'document' | 'faq'; knowledge_count?: number; chunk_count?: number }>>([]);
 const fileList = ref<Array<{ id: string; name: string }>>([]);
 
@@ -193,13 +193,13 @@ const selectedFiles = computed(() => {
   });
 });
 
-  // 合并所有选中项（用于输入框内显示）
-  // 现在智能体配置的知识库也在 store 中，统一从 selectedKbs 获取
+  // （）
+  //  store ， selectedKbs 
   const allSelectedItems = computed(() => {
-    // 获取智能体预配置的知识库 IDs（用于标记和排序）
+    //  IDs（）
     const agentKbIds = agentKnowledgeBases.value;
     
-    // 所有选中的知识库，标记是否为智能体配置
+    // ，
     const allKbs = selectedKbs.value.map(kb => ({ 
       ...kb, 
       type: 'kb' as const,
@@ -207,21 +207,21 @@ const selectedFiles = computed(() => {
       isAgentConfigured: agentKbIds.includes(kb.id)
     }));
     
-    // 用户选择的文件
+    // 
     const files = selectedFiles.value.map((f: { id: string; name: string }) => ({ 
       ...f, 
       type: 'file' as const,
       isAgentConfigured: false
     }));
     
-    // 智能体配置的放在前面
+    // 
     const agentConfiguredKbs = allKbs.filter(kb => kb.isAgentConfigured);
     const userSelectedKbs = allKbs.filter(kb => !kb.isAgentConfigured);
     
     return [...agentConfiguredKbs, ...userSelectedKbs, ...files];
   });
 
-// 移除选中项（智能体配置的项也可以移除）
+// （）
 const removeSelectedItem = (item: { id: string; type: 'kb' | 'file'; isAgentConfigured?: boolean }) => {
   if (item.type === 'kb') {
     settingsStore.removeKnowledgeBase(item.id);
@@ -230,9 +230,9 @@ const removeSelectedItem = (item: { id: string; type: 'kb' | 'file'; isAgentConf
   }
 };
 
-// 模型相关状态
+// 
 const availableModels = ref<ModelConfig[]>([]);
-// 使用 computed 从 store 读取，并通过 setter 同步回 store
+//  computed  store ， setter  store
 const selectedModelId = computed({
   get: () => settingsStore.conversationModels.selectedChatModelId || '',
   set: (val: string) => settingsStore.updateConversationModels({ selectedChatModelId: val })
@@ -243,15 +243,15 @@ const showModelSelector = ref(false);
 const modelButtonRef = ref<HTMLElement>();
 const modelDropdownStyle = ref<Record<string, string>>({});
 
-// 显示的知识库标签（最多显示2个）
+// （2）
 const displayedKbs = computed(() => selectedKbs.value.slice(0, 2));
 const remainingCount = computed(() => Math.max(0, selectedKbs.value.length - 2));
 
-// 根据不同状态组合计算输入框的 placeholder
+//  placeholder
 const inputPlaceholder = computed(() => {
-  // 如果选择了自定义智能体
+  // 
   if (isCustomAgent.value && selectedAgent.value) {
-    // 有描述时显示描述，否则显示"向 [名称] 提问"
+    // ，" [] "
     if (selectedAgent.value.description) {
       return selectedAgent.value.description;
     }
@@ -262,21 +262,21 @@ const inputPlaceholder = computed(() => {
   const hasWebSearch = isWebSearchEnabled.value && isWebSearchConfigured.value;
   
   if (hasKnowledge && hasWebSearch) {
-    // 有知识库 + 有网络搜索
+    //  + 
     return t('input.placeholderKbAndWeb');
   } else if (hasKnowledge) {
-    // 有知识库 + 无网络搜索
+    //  + 
     return t('input.placeholderWithContext');
   } else if (hasWebSearch) {
-    // 无知识库 + 有网络搜索
+    //  + 
     return t('input.placeholderWebOnly');
   } else {
-    // 无知识库 + 无网络搜索（纯模型对话）
+    //  + （）
     return t('input.placeholder');
   }
 });
 
-// 加载知识库列表
+// 
 const loadKnowledgeBases = async () => {
   try {
     const response: any = await listKnowledgeBases();
@@ -287,12 +287,12 @@ const loadKnowledgeBases = async () => {
       );
       knowledgeBases.value = validKbs;
       
-      // 清理无效的知识库ID（已删除或不存在于有效知识库列表中的）
+      // ID（）
       const validKbIds = new Set(validKbs.map((kb: any) => kb.id));
       const currentSelectedIds = settingsStore.settings.selectedKnowledgeBases || [];
       const validSelectedIds = currentSelectedIds.filter((id: string) => validKbIds.has(id));
       
-      // 如果有无效的ID，更新store
+      // ID，store
       if (validSelectedIds.length !== currentSelectedIds.length) {
         settingsStore.selectKnowledgeBases(validSelectedIds);
       }
@@ -346,7 +346,7 @@ const loadWebSearchConfig = async () => {
   }
 };
 
-// 加载智能体列表
+// 
 const loadAgents = async () => {
   try {
     const response = await listAgents();
@@ -362,11 +362,11 @@ const loadConversationConfig = async () => {
     conversationConfig.value = response.data;
     const modelId = response.data?.summary_model_id || '';
     
-    // 保留当前已选择的模型（如果有），避免覆盖从其他页面传递的模型选择
+    // （），
     const currentSelectedModel = settingsStore.conversationModels.selectedChatModelId;
     settingsStore.updateConversationModels({
       summaryModelId: modelId,
-      selectedChatModelId: currentSelectedModel || modelId,  // 优先保留当前选择
+      selectedChatModelId: currentSelectedModel || modelId,  // 
       rerankModelId: response.data?.rerank_model_id || '',
     });
     if (!selectedModelId.value) {
@@ -431,7 +431,7 @@ const handleModelChange = async (value: string | number | Array<string | number>
     return;
   }
   
-  // 保存到后端
+  // 
   try {
     if (conversationConfig.value) {
       const updatedConfig = {
@@ -440,12 +440,12 @@ const handleModelChange = async (value: string | number | Array<string | number>
       };
       const response = await updateConversationConfig(updatedConfig);
       
-      // 更新本地状态
+      // 
       conversationConfig.value = response.data;
       selectedModelId.value = val;
       showModelSelector.value = false;
       
-      // 同步到 store
+      //  store
       settingsStore.updateConversationModels({
         summaryModelId: val,
         selectedChatModelId: val,
@@ -455,9 +455,9 @@ const handleModelChange = async (value: string | number | Array<string | number>
       MessagePlugin.success(t('conversationSettings.toasts.chatModelSaved'));
     }
   } catch (error) {
-    console.error('保存模型配置失败:', error);
+    console.error(':', error);
     MessagePlugin.error(t('conversationSettings.toasts.saveFailed'));
-    // 恢复到之前的值
+    // 
     selectedModelId.value = conversationConfig.value?.summary_model_id || '';
   }
 };
@@ -478,7 +478,7 @@ const updateModelDropdownPosition = () => {
     return;
   }
   
-  // 获取按钮相对于视口的位置
+  // 
   const rect = anchor.getBoundingClientRect();
   console.log('[Model Dropdown] Button rect:', {
     top: rect.top,
@@ -494,22 +494,22 @@ const updateModelDropdownPosition = () => {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   
-  // 左对齐到触发元素的左边缘
-  // 使用 Math.floor 而不是 Math.round，避免像素对齐问题
+  // 
+  //  Math.floor  Math.round，
   let left = Math.floor(rect.left);
   
-  // 边界处理：不超出视口左右（留 16px margin）
+  // ：（ 16px margin）
   const minLeft = 16;
   const maxLeft = Math.max(16, vw - dropdownWidth - 16);
   left = Math.max(minLeft, Math.min(maxLeft, left));
 
-  // 垂直定位：紧贴按钮，使用合理的高度避免空白
-  const preferredDropdownHeight = 280; // 优选高度（紧凑且够用）
-  const maxDropdownHeight = 360; // 最大高度
-  const minDropdownHeight = 200; // 最小高度
-  const topMargin = 20; // 顶部留白
-  const spaceBelow = vh - rect.bottom; // 下方剩余空间
-  const spaceAbove = rect.top; // 上方剩余空间
+  // ：，
+  const preferredDropdownHeight = 280; // （）
+  const maxDropdownHeight = 360; // 
+  const minDropdownHeight = 200; // 
+  const topMargin = 20; // 
+  const spaceBelow = vh - rect.bottom; // 
+  const spaceAbove = rect.top; // 
   
   console.log('[Model Dropdown] Space check:', {
     spaceBelow,
@@ -520,29 +520,29 @@ const updateModelDropdownPosition = () => {
   let actualHeight: number;
   let shouldOpenBelow: boolean;
   
-  // 优先考虑下方空间
+  // 
   if (spaceBelow >= minDropdownHeight + offsetY) {
-    // 下方有足够空间，向下弹出
+    // ，
     actualHeight = Math.min(preferredDropdownHeight, spaceBelow - offsetY - 16);
     shouldOpenBelow = true;
     console.log('[Model Dropdown] Position: below button', { actualHeight });
   } else {
-    // 向上弹出，优先使用 preferredHeight，必要时才扩展到 maxHeight
+    // ， preferredHeight， maxHeight
     const availableHeight = spaceAbove - offsetY - topMargin;
     if (availableHeight >= preferredDropdownHeight) {
-      // 有足够空间显示优选高度
+      // 
       actualHeight = preferredDropdownHeight;
     } else {
-      // 空间不够，使用可用空间（但不小于最小高度）
+      // ，（）
       actualHeight = Math.max(minDropdownHeight, availableHeight);
     }
     shouldOpenBelow = false;
     console.log('[Model Dropdown] Position: above button', { actualHeight });
   }
   
-  // 根据弹出方向使用不同的定位方式
+  // 
   if (shouldOpenBelow) {
-    // 向下弹出：使用 top 定位，左对齐
+    // ： top ，
     const top = Math.floor(rect.bottom + offsetY);
     console.log('[Model Dropdown] Opening below, top:', top);
     modelDropdownStyle.value = {
@@ -556,7 +556,7 @@ const updateModelDropdownPosition = () => {
       padding: '0 !important'
     };
   } else {
-    // 向上弹出：使用 bottom 定位，左对齐
+    // ： bottom ，
     const bottom = vh - rect.top + offsetY;
     console.log('[Model Dropdown] Opening above, bottom:', bottom);
     modelDropdownStyle.value = {
@@ -583,27 +583,27 @@ const loadMentionItems = async (q: string, resetIndex = true, append = false) =>
     mentionOffset.value = 0;
   }
   
-  // 根据智能体的 kb_selection_mode 过滤知识库
+  //  kb_selection_mode 
   let kbItems: any[] = [];
   if (!append) {
-    // 获取可选的知识库列表
+    // 
     let availableKbs = knowledgeBases.value;
     
-    // 如果智能体有配置，根据 kb_selection_mode 过滤
+    // ， kb_selection_mode 
     if (hasAgentConfig.value) {
       const kbMode = agentKBSelectionMode.value;
       if (kbMode === 'none') {
-        // 不使用知识库，不显示任何知识库
+        // ，
         availableKbs = [];
       } else if (kbMode === 'selected') {
-        // 仅显示智能体配置的知识库
+        // 
         const configuredKbIds = agentKnowledgeBases.value;
         availableKbs = knowledgeBases.value.filter(kb => configuredKbIds.includes(kb.id));
       }
-      // kbMode === 'all' 时显示全部知识库
+      // kbMode === 'all' 
     }
     
-    // 按查询过滤
+    // 
     const kbs = availableKbs.filter(kb => 
       !q || kb.name.toLowerCase().includes(q.toLowerCase())
     );
@@ -617,21 +617,21 @@ const loadMentionItems = async (q: string, resetIndex = true, append = false) =>
   }
   
   // Fetch Files from API
-  // 如果智能体禁用了知识库，也不显示文件
+  // ，
   let fileItems: any[] = [];
   const shouldLoadFiles = !hasAgentConfig.value || agentKBSelectionMode.value !== 'none';
   
   if (shouldLoadFiles) {
     mentionLoading.value = true;
     try {
-      // 将文件类型过滤传递给后端
+      // 
       const fileTypesParam = agentSupportedFileTypes.value.length > 0 ? agentSupportedFileTypes.value : undefined;
       const res: any = await searchKnowledge(q || '', mentionOffset.value, MENTION_PAGE_SIZE, fileTypesParam);
       console.log('[Mention] searchKnowledge response:', res);
       if (res.data && Array.isArray(res.data)) {
         let files = res.data;
         
-        // 如果智能体配置了 kb_selection_mode === 'selected'，只显示指定知识库中的文件
+        //  kb_selection_mode === 'selected'，
         if (hasAgentConfig.value && agentKBSelectionMode.value === 'selected') {
           const configuredKbIds = agentKnowledgeBases.value;
           files = files.filter((f: any) => configuredKbIds.includes(f.knowledge_base_id));
@@ -693,7 +693,7 @@ const getTextareaEl = () => {
 };
 
 const onInput = (val: string | InputEvent) => {
-  // 如果正在输入法组合中，不处理搜索逻辑，等待 compositionend
+  // ，， compositionend
   if (isComposing.value) return;
 
   // TDesign t-textarea passes the value directly, not an event
@@ -711,7 +711,7 @@ const onInput = (val: string | InputEvent) => {
   console.log('[Mention] onInput called', { inputVal, cursor, textBeforeCursor, showMention: showMention.value });
   
   if (showMention.value) {
-    // 如果不是按钮触发的，检查 @ 符号
+    // ， @ 
     if (!isMentionTriggeredByButton.value) {
       if (!inputVal || inputVal.length <= mentionStartPos.value || inputVal.charAt(mentionStartPos.value) !== '@') {
         showMention.value = false;
@@ -719,15 +719,15 @@ const onInput = (val: string | InputEvent) => {
       }
     }
 
-    // 如果是按钮触发的，mentionStartPos 指向的是光标位置（即虚拟的 @ 位置前），所以实际上不应该往左删
-    // 但如果用户删除了前面的内容导致长度变短，也需要处理
+    // ，mentionStartPos （ @ ），
+    // ，
     if (cursor < mentionStartPos.value) {
       showMention.value = false;
       return;
     }
     
     // Get query
-    // 如果是按钮触发，mentionStartPos 是起始位置，不需要 +1 跳过 @
+    // ，mentionStartPos ， +1  @
     const start = isMentionTriggeredByButton.value ? mentionStartPos.value : mentionStartPos.value + 1;
     const q = inputVal.slice(start, cursor);
     
@@ -742,11 +742,11 @@ const onInput = (val: string | InputEvent) => {
     }
   } else {
     if (textBeforeCursor.endsWith('@')) {
-      // 如果智能体禁用了知识库，不触发 @ 菜单
+      // ， @ 
       if (isKnowledgeBaseDisabledByAgent.value) {
         return;
       }
-      // 如果智能体锁定了知识库且不允许用户选择，也不触发 @ 菜单
+      // ， @ 
       if (isKnowledgeBaseLockedByAgent.value) {
         return;
       }
@@ -760,7 +760,7 @@ const onInput = (val: string | InputEvent) => {
       const coords = getCaretCoordinates(textarea, cursor);
       const rect = textarea.getBoundingClientRect();
       const scrollTop = textarea.scrollTop;
-      const menuHeight = 320; // 预估最大高度
+      const menuHeight = 320; // 
       
       let left = rect.left + coords.left;
       // Prevent menu from going off-screen horizontally
@@ -768,9 +768,9 @@ const onInput = (val: string | InputEvent) => {
         left = window.innerWidth - 300 - 10;
       }
       
-      // 光标相对于视口的实际 top 位置
+      //  top 
       const cursorAbsoluteTop = rect.top + coords.top - scrollTop;
-      const lineHeight = coords.height; // 光标高度
+      const lineHeight = coords.height; // 
 
       // Check vertical space below cursor
       const spaceBelow = window.innerHeight - (cursorAbsoluteTop + lineHeight);
@@ -805,16 +805,16 @@ const onCompositionStart = () => {
 
 const onCompositionEnd = (e: CompositionEvent) => {
   isComposing.value = false;
-  // 手动触发 onInput 逻辑
-  // 注意：在 compositionend 时，v-model 可能还没更新，或者已经更新但我们需要用最新值
-  // TDesign textarea 可能需要 nextTick
+  //  onInput 
+  // ： compositionend ，v-model ，
+  // TDesign textarea  nextTick
   nextTick(() => {
     onInput(query.value);
   });
 };
 
 const triggerMention = () => {
-  // 如果智能体锁定或禁用了知识库，不允许打开选择器
+  // ，
   if (isKnowledgeBaseLockedByAgent.value) {
     const msgKey = isKnowledgeBaseDisabledByAgent.value ? 'input.kbDisabledByAgent' : 'input.kbLockedByAgent';
     MessagePlugin.warning(t(msgKey));
@@ -824,13 +824,13 @@ const triggerMention = () => {
   const textarea = getTextareaEl();
   if (!textarea) return;
   
-  // 关闭其他选择器
+  // 
   showAgentModeSelector.value = false;
   showModelSelector.value = false;
 
   textarea.focus();
   
-  // 直接显示菜单，不插入 @
+  // ， @
   showMention.value = true;
   isMentionTriggeredByButton.value = true;
   mentionQuery.value = "";
@@ -839,11 +839,11 @@ const triggerMention = () => {
   const rect = textarea.getBoundingClientRect();
   const menuHeight = 320;
   
-  // 判断输入框上方空间
+  // 
   const spaceAbove = rect.top;
   const spaceBelow = window.innerHeight - rect.bottom;
   
-  // 优先显示在上方，除非上方空间不足且下方空间充足
+  // ，
   if (spaceAbove > menuHeight || spaceAbove > spaceBelow) {
     // Show above textarea
     mentionStyle.value = {
@@ -876,7 +876,7 @@ const onMentionSelect = (item: any) => {
   
   const textarea = getTextareaEl();
   if (textarea) {
-    // 如果是通过输入 @ 触发的，需要删除 @ 和后面的查询文字
+    //  @ ， @ 
     if (!isMentionTriggeredByButton.value) {
       const cursor = textarea.selectionStart;
       const textBeforeAt = query.value.slice(0, mentionStartPos.value);
@@ -888,7 +888,7 @@ const onMentionSelect = (item: any) => {
         textarea.focus();
       });
     } else {
-      // 通过按钮触发的，如果用户输入了查询词，需要删除查询词
+      // ，，
       const cursor = textarea.selectionStart;
       if (cursor > mentionStartPos.value) {
          const textBeforeStart = query.value.slice(0, mentionStartPos.value);
@@ -900,7 +900,7 @@ const onMentionSelect = (item: any) => {
            textarea.focus();
          });
       } else {
-         // 直接聚焦
+         // 
          textarea.focus();
       }
     }
@@ -914,13 +914,13 @@ const removeFile = (id: string) => {
 };
 
 const toggleModelSelector = () => {
-  // 如果智能体锁定了模型，不允许打开选择器
+  // ，
   if (isModelLockedByAgent.value) {
     MessagePlugin.warning(t('input.modelLockedByAgent'));
     return;
   }
   
-  // 互斥：关闭其他
+  // ：
   showMention.value = false;
   showAgentModeSelector.value = false;
 
@@ -929,7 +929,7 @@ const toggleModelSelector = () => {
     if (!availableModels.value.length) {
       loadChatModels();
     }
-    // 多次更新位置确保准确
+    // 
     nextTick(() => {
       updateModelDropdownPosition();
       requestAnimationFrame(() => {
@@ -946,21 +946,21 @@ const closeModelSelector = () => {
   showModelSelector.value = false;
 };
 
-// 关闭 Agent 模式选择器（点击外部）
+//  Agent （）
 const closeAgentModeSelector = () => {
   showAgentModeSelector.value = false;
 };
 
 const closeMentionSelector = (e: MouseEvent) => {
   const target = e.target as HTMLElement;
-  // 如果点击的是输入框区域，不关闭 Mention 列表（由光标逻辑控制）
+  // ， Mention （）
   if (target.closest('.rich-input-container')) {
     return;
   }
   showMention.value = false;
 };
 
-// 窗口事件处理器
+// 
 let resizeHandler: (() => void) | null = null;
 let scrollHandler: (() => void) | null = null;
 
@@ -971,18 +971,18 @@ onMounted(() => {
   loadChatModels();
   loadAgents();
   
-  // 如果从知识库内部进入，自动选中该知识库
+  // ，
   const kbId = (route.params as any)?.kbId as string;
   if (kbId && !selectedKbIds.value.includes(kbId)) {
     settingsStore.addKnowledgeBase(kbId);
   }
 
-  // 监听点击外部关闭下拉菜单
+  // 
   document.addEventListener('click', closeAgentModeSelector);
   document.addEventListener('click', closeModelSelector);
   document.addEventListener('click', closeMentionSelector);
   
-  // 监听窗口大小变化和滚动，重新计算位置
+  // ，
   resizeHandler = () => {
     if (showModelSelector.value) {
       updateModelDropdownPosition();
@@ -1016,7 +1016,7 @@ onUnmounted(() => {
   }
 });
 
-// 监听路由变化
+// 
 watch(() => route.params.kbId, (newKbId) => {
   if (newKbId && typeof newKbId === 'string' && !selectedKbIds.value.includes(newKbId)) {
     settingsStore.addKnowledgeBase(newKbId);
@@ -1045,7 +1045,7 @@ const createSession = (val: string) => {
   if (props.isReplying) {
     return MessagePlugin.error(t('input.messages.replying'));
   }
-  // 获取@提及的知识库和文件信息
+  // @
   const mentionedItems = allSelectedItems.value.map(item => ({
     id: item.id,
     name: item.name,
@@ -1075,14 +1075,14 @@ const updateAgentModeDropdownPosition = () => {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   
-  // 水平位置：左对齐
+  // ：
   let left = Math.floor(rect.left);
   const minLeft = 16;
   const maxLeft = Math.max(16, vw - dropdownWidth - 16);
   left = Math.max(minLeft, Math.min(maxLeft, left));
   
-  // 垂直位置：紧贴按钮，使用合理的高度避免空白
-  const preferredDropdownHeight = 140; // Agent 模式选择器内容较少，用更小的优选高度
+  // ：，
+  const preferredDropdownHeight = 140; // Agent ，
   const maxDropdownHeight = 150;
   const minDropdownHeight = 100;
   const topMargin = 20;
@@ -1097,9 +1097,9 @@ const updateAgentModeDropdownPosition = () => {
   
   let actualHeight: number;
   
-  // 优先考虑下方空间
+  // 
   if (spaceBelow >= minDropdownHeight + offsetY) {
-    // 下方有足够空间，向下弹出
+    // ，
     actualHeight = Math.min(preferredDropdownHeight, spaceBelow - offsetY - 16);
     const top = Math.floor(rect.bottom + offsetY);
     
@@ -1115,7 +1115,7 @@ const updateAgentModeDropdownPosition = () => {
     };
     console.log('[Agent Dropdown] Position: below button', { actualHeight });
   } else {
-    // 向上弹出，使用 bottom 定位确保紧贴按钮
+    // ， bottom 
     const availableHeight = spaceAbove - offsetY - topMargin;
     if (availableHeight >= preferredDropdownHeight) {
       actualHeight = preferredDropdownHeight;
@@ -1129,7 +1129,7 @@ const updateAgentModeDropdownPosition = () => {
       position: 'fixed !important',
       width: `${dropdownWidth}px`,
       left: `${left}px`,
-      bottom: `${bottom}px`, // 使用 bottom 定位，确保紧贴按钮
+      bottom: `${bottom}px`, //  bottom ，
       maxHeight: `${actualHeight}px`,
       transform: 'none !important',
       margin: '0 !important',
@@ -1140,15 +1140,15 @@ const updateAgentModeDropdownPosition = () => {
 };
 
 const toggleAgentModeSelector = () => {
-  // 互斥
+  // 
   showMention.value = false;
   showModelSelector.value = false;
 
   showAgentModeSelector.value = !showAgentModeSelector.value;
   if (showAgentModeSelector.value) {
-    // 重新加载智能体列表
+    // 
     loadAgents();
-    // 多次更新位置确保准确
+    // 
     nextTick(() => {
       updateAgentModeDropdownPosition();
       requestAnimationFrame(() => {
@@ -1177,19 +1177,19 @@ const selectAgentMode = (mode: 'quick-answer' | 'smart-reasoning') => {
   const shouldEnableAgent = mode === 'smart-reasoning';
   if (shouldEnableAgent !== isAgentEnabled.value) {
     settingsStore.toggleAgent(shouldEnableAgent);
-    // 同时更新选中的智能体
+    // 
     settingsStore.selectAgent(shouldEnableAgent ? BUILTIN_SMART_REASONING_ID : BUILTIN_QUICK_ANSWER_ID);
     MessagePlugin.success(shouldEnableAgent ? t('input.messages.agentSwitchedOn') : t('input.messages.agentSwitchedOff'));
   }
   showAgentModeSelector.value = false;
 }
 
-// 选择智能体（新版）
+// （）
 const handleSelectAgent = (agent: CustomAgent) => {
-  // 根据智能体的 agent_mode 判断是否为 Agent 模式
+  //  agent_mode  Agent 
   const isAgentType = agent.config?.agent_mode === 'smart-reasoning';
   
-  // 统一检查智能体是否就绪（内置和自定义智能体使用相同逻辑）
+  // （）
   const actualAgent = agent.is_builtin 
     ? (agents.value.find(a => a.id === agent.id) || agent)
     : agent;
@@ -1206,24 +1206,24 @@ const handleSelectAgent = (agent: CustomAgent) => {
   selectedAgentId.value = agent.id;
   settingsStore.toggleAgent(!!isAgentType);
   
-  // 同步智能体的配置状态（包括内置和自定义智能体）
-  // 1. 同步网络搜索状态
+  // （）
+  // 1. 
   const agentWebSearch = agent.config?.web_search_enabled;
   if (agentWebSearch !== undefined) {
-    // 智能体配置了网络搜索设置，同步到 store
+    // ， store
     settingsStore.toggleWebSearch(agentWebSearch);
   } else if (agent.is_builtin) {
-    // 如果是内置智能体且未配置网络搜索，不强制修改，保留当前用户设置
-    // 或者可以考虑恢复默认值，视需求而定
+    // ，，
+    // ，
   }
   
-  // 2. 同步模型
+  // 2. 
   const agentModel = agent.config?.model_id;
   if (agentModel) {
     selectedModelId.value = agentModel;
   } else if (agent.is_builtin) {
-    // 如果是内置智能体且未配置特定模型，恢复为系统默认模型
-    // 这样可以确保从专用模型切换回普通模式时，模型也切回通用模型
+    // ，
+    // ，
     if (conversationConfig.value?.summary_model_id) {
       selectedModelId.value = conversationConfig.value.summary_model_id;
     }
@@ -1266,7 +1266,7 @@ const onKeydown = (val: string, event: { e: { preventDefault(): unknown; keyCode
     }
   }
 
-  // 退格键：当输入框为空且有选中项时，删除最后一个选中项
+  // ：，
   if (event.e.keyCode === 8) { // Backspace
     const textarea = getTextareaEl();
     if (textarea && textarea.selectionStart === 0 && textarea.selectionEnd === 0 && query.value === '') {
@@ -1297,7 +1297,7 @@ const handleGoToWebSearchSettings = () => {
 };
 
 const handleGoToAgentSettings = (section?: string) => {
-  // 跳转到智能体列表页并打开编辑弹窗
+  // 
   if (selectedAgent.value && !selectedAgent.value.is_builtin) {
     const query: Record<string, string> = { edit: selectedAgent.value.id };
     if (section) {
@@ -1309,24 +1309,24 @@ const handleGoToAgentSettings = (section?: string) => {
   }
 };
 
-// 获取内置智能体不就绪的原因
+// 
 const getBuiltinAgentNotReadyReasons = (agent: CustomAgent, isAgentMode: boolean): string[] => {
   const reasons: string[] = []
   const config = agent.config || {}
   
-  // 检查对话模型（Summary Model）
+  // （Summary Model）
   if (!config.model_id || config.model_id.trim() === '') {
     reasons.push(t('input.customAgentMissingSummaryModel'))
   }
   
-  // 检查重排模型（Rerank Model）- 如果使用知识库则需要
+  // （Rerank Model）- 
   if (config.kb_selection_mode !== 'none') {
     if (!config.rerank_model_id || config.rerank_model_id.trim() === '') {
       reasons.push(t('input.customAgentMissingRerankModel'))
     }
   }
   
-  // Agent 模式还需要检查允许的工具
+  // Agent 
   if (isAgentMode) {
     if (!config.allowed_tools || config.allowed_tools.length === 0) {
       reasons.push(t('input.agentMissingAllowedTools'))
@@ -1336,16 +1336,16 @@ const getBuiltinAgentNotReadyReasons = (agent: CustomAgent, isAgentMode: boolean
   return reasons
 }
 
-// 获取自定义智能体不就绪的原因（非 Agent 模式，快速回答）
+// （ Agent ，）
 const getCustomAgentNotReadyReasons = (agent: CustomAgent): string[] => {
   const reasons: string[] = []
   const config = agent.config || {}
   
-  // 检查对话模型（Summary Model）
+  // （Summary Model）
   if (!config.model_id || config.model_id.trim() === '') {
     reasons.push(t('input.customAgentMissingSummaryModel'))
   }
-  // 检查重排模型（Rerank Model）- 如果使用知识库则需要
+  // （Rerank Model）- 
   if (config.kb_selection_mode !== 'none') {
     if (!config.rerank_model_id || config.rerank_model_id.trim() === '') {
       reasons.push(t('input.customAgentMissingRerankModel'))
@@ -1355,7 +1355,7 @@ const getCustomAgentNotReadyReasons = (agent: CustomAgent): string[] => {
   return reasons
 }
 
-// 显示智能体未就绪的消息（统一处理内置和自定义智能体）
+// （）
 const showAgentNotReadyMessage = (agent: CustomAgent, reasons: string[]) => {
   const reasonsText = reasons.join('、')
   
@@ -1367,7 +1367,7 @@ const showAgentNotReadyMessage = (agent: CustomAgent, reasons: string[]) => {
         e.preventDefault();
         router.push(`/platform/agents?edit=${agent.id}`);
       },
-      style: 'color: #07C05F; text-decoration: none; font-weight: 500; cursor: pointer; align-self: flex-start;',
+      style: 'color: #6366f1; text-decoration: none; font-weight: 500; cursor: pointer; align-self: flex-start;',
       onMouseenter: (e: Event) => {
         (e.target as HTMLElement).style.textDecoration = 'underline';
       },
@@ -1384,12 +1384,12 @@ const showAgentNotReadyMessage = (agent: CustomAgent, reasons: string[]) => {
 }
 
 const toggleWebSearch = () => {
-  // 互斥：虽然不是弹出层，但操作时关闭其他弹出层体验更好
+  // ：，
   showMention.value = false;
   showModelSelector.value = false;
   showAgentModeSelector.value = false;
 
-  // 如果智能体禁用了网络搜索，不允许开启
+  // ，
   if (isWebSearchDisabledByAgent.value) {
     MessagePlugin.warning(t('input.webSearchDisabledByAgent'));
     return;
@@ -1404,7 +1404,7 @@ const toggleWebSearch = () => {
           e.preventDefault();
           handleGoToWebSearchSettings();
         },
-        style: 'color: #07C05F; text-decoration: none; font-weight: 500; cursor: pointer; align-self: flex-start;',
+        style: 'color: #6366f1; text-decoration: none; font-weight: 500; cursor: pointer; align-self: flex-start;',
         onMouseenter: (e: Event) => {
           (e.target as HTMLElement).style.textDecoration = 'underline';
         },
@@ -1448,7 +1448,7 @@ const handleStop = async () => {
   
   console.log('[Stop] Stopping generation for message:', props.assistantMessageId);
   
-  // 发送 stop 事件，通知父组件立即清除 loading 状态
+  //  stop ， loading 
   emit('stop-generation');
   
   try {
@@ -1468,9 +1468,9 @@ onBeforeRouteUpdate((to, from, next) => {
 </script>
 <template>
   <div class="answers-input">
-    <!-- 富文本输入框容器 -->
+    <!--  -->
     <div class="rich-input-container">
-        <!-- 选中的知识库和文件标签（显示在输入框内顶部） -->
+        <!-- （） -->
       <div v-if="allSelectedItems.length > 0" class="selected-tags-inline">
         <span 
           v-for="item in allSelectedItems" 
@@ -1490,7 +1490,7 @@ onBeforeRouteUpdate((to, from, next) => {
         </span>
       </div>
       
-      <!-- 实际输入框 -->
+      <!--  -->
       <t-textarea 
         ref="textareaRef"
         v-model="query" 
@@ -1518,11 +1518,11 @@ onBeforeRouteUpdate((to, from, next) => {
       />
     </Teleport>
     
-    <!-- 控制栏 -->
+    <!--  -->
     <div class="control-bar">
-      <!-- 左侧控制按钮 -->
+      <!--  -->
       <div class="control-left">
-        <!-- Agent 模式切换按钮 -->
+        <!-- Agent  -->
         <div 
           ref="agentModeButtonRef"
           class="control-btn agent-mode-btn"
@@ -1548,7 +1548,7 @@ onBeforeRouteUpdate((to, from, next) => {
           </svg>
         </div>
 
-        <!-- Agent 选择器下拉菜单 -->
+        <!-- Agent  -->
         <AgentSelector
           :visible="showAgentModeSelector"
           :anchorEl="agentModeButtonRef"
@@ -1557,7 +1557,7 @@ onBeforeRouteUpdate((to, from, next) => {
           @select="handleSelectAgent"
         />
 
-        <!-- WebSearch 开关按钮 -->
+        <!-- WebSearch  -->
         <t-tooltip placement="top" theme="light" :popupProps="{ overlayClassName: 'input-field-tooltip' }">
           <template #content>
             <div v-if="isWebSearchDisabledByAgent" class="tooltip-with-link">
@@ -1596,7 +1596,7 @@ onBeforeRouteUpdate((to, from, next) => {
           </div>
         </t-tooltip>
 
-        <!-- @ 知识库/文件选择按钮 -->
+        <!-- @ / -->
         <t-tooltip placement="top" theme="light" :popupProps="{ overlayClassName: 'input-field-tooltip' }">
           <template #content>
             <div v-if="isKnowledgeBaseDisabledByAgent" class="tooltip-with-link">
@@ -1620,7 +1620,7 @@ onBeforeRouteUpdate((to, from, next) => {
           </div>
         </t-tooltip>
 
-        <!-- 模型显示 -->
+        <!--  -->
         <t-tooltip :content="isModelLockedByAgent ? $t('input.modelLockedByAgent') : ''" :disabled="!isModelLockedByAgent">
           <div class="model-display" :class="{ 'agent-controlled': isModelLockedByAgent }">
             <div
@@ -1683,9 +1683,9 @@ onBeforeRouteUpdate((to, from, next) => {
         </div>
       </Teleport>
 
-      <!-- 右侧控制按钮组 -->
+      <!--  -->
       <div class="control-right">
-        <!-- 停止按钮（仅在回复中时显示） -->
+        <!-- （） -->
         <t-tooltip 
           v-if="isReplying"
           :content="$t('input.stopGeneration')"
@@ -1701,7 +1701,7 @@ onBeforeRouteUpdate((to, from, next) => {
           </div>
         </t-tooltip>
 
-        <!-- 发送按钮 -->
+        <!--  -->
       <div 
           v-if="!isReplying"
         @click="createSession(query)" 
@@ -1713,7 +1713,7 @@ onBeforeRouteUpdate((to, from, next) => {
       </div>
     </div>
 
-    <!-- 知识库选择下拉（使用 Teleport 传送到 body，避免父容器定位影响） -->
+    <!-- （ Teleport  body，） -->
     <Teleport to="body">
     <KnowledgeBaseSelector
       v-model:visible="showKbSelector"
@@ -1737,7 +1737,7 @@ const getImgSrc = (url: string) => {
   transform: translateX(-400px);
 }
 
-/* 富文本输入框容器 */
+/*  */
 .rich-input-container {
   position: relative;
   width: 800px;
@@ -1747,11 +1747,11 @@ const getImgSrc = (url: string) => {
   box-shadow: 0 6px 6px 0 rgba(0, 0, 0, 0.04), 0 12px 12px -1px rgba(0, 0, 0, 0.08);
   
   &:focus-within {
-    border-color: var(--td-brand-color, #07C05F);
+    border-color: var(--td-brand-color, #6366f1);
   }
 }
 
-/* 选中的标签（输入框内顶部） */
+/* （） */
 .selected-tags-inline {
   display: flex;
   flex-wrap: wrap;
@@ -1777,10 +1777,10 @@ const getImgSrc = (url: string) => {
   /* KB - Document (Greenish tint) */
   &.kb-tag {
     background: rgba(16, 185, 129, 0.08);
-    color: #059669;
+    color: #4f46e5;
     
     .tag-icon {
-      color: #10b981;
+      color: #818cf8;
     }
   }
 
@@ -1839,7 +1839,7 @@ const getImgSrc = (url: string) => {
     }
   }
   
-  // 智能体配置的标签样式（用虚线边框区分，不显示锁图标）
+  // （，）
   &.agent-configured {
     border-style: dashed;
     opacity: 0.9;
@@ -1877,13 +1877,13 @@ const getImgSrc = (url: string) => {
   }
 }
 
-/* 当没有选中标签时，textarea 样式 */
+/* ，textarea  */
 .rich-input-container:not(:has(.selected-tags-inline)) :deep(.t-textarea__inner) {
   border-radius: 12px;
   padding-top: 16px;
 }
 
-/* 控制栏 */
+/*  */
 .control-bar {
   position: absolute;
   bottom: 12px;
@@ -1946,18 +1946,18 @@ const getImgSrc = (url: string) => {
   transition: background 0.12s, border-color 0.12s;
   position: relative;
   
-  // 内置普通模式 - 绿色
+  //  - 
   &.is-normal {
     background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.08) 100%);
     border-color: rgba(16, 185, 129, 0.35);
     
     .agent-mode-text {
-      color: #059669;
+      color: #4f46e5;
       font-weight: 600;
     }
     
     .dropdown-arrow {
-      color: #059669;
+      color: #4f46e5;
     }
     
     &:hover {
@@ -1966,7 +1966,7 @@ const getImgSrc = (url: string) => {
     }
   }
   
-  // 内置 Agent 模式 - 紫色
+  //  Agent  - 
   &.is-agent {
     background: linear-gradient(135deg, rgba(124, 77, 255, 0.12) 0%, rgba(124, 77, 255, 0.08) 100%);
     border-color: rgba(124, 77, 255, 0.35);
@@ -1986,7 +1986,7 @@ const getImgSrc = (url: string) => {
     }
   }
   
-  // 自定义智能体 - 蓝色
+  //  - 
   &.is-custom {
     background: linear-gradient(135deg, rgba(59, 130, 246, 0.12) 0%, rgba(59, 130, 246, 0.08) 100%);
     border-color: rgba(59, 130, 246, 0.35);
@@ -2024,7 +2024,7 @@ const getImgSrc = (url: string) => {
   
   &.normal {
     background: rgba(7, 192, 95, 0.12);
-    color: #059669;
+    color: #4f46e5;
   }
   
   &.agent {
@@ -2054,7 +2054,7 @@ const getImgSrc = (url: string) => {
   
   &.active {
     background: rgba(16, 185, 129, 0.1);
-    color: #07C05F;
+    color: #6366f1;
     
     &:hover {
       background: rgba(16, 185, 129, 0.15);
@@ -2082,7 +2082,7 @@ const getImgSrc = (url: string) => {
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  background: #07C05F;
+  background: #6366f1;
   color: white;
   font-size: 10px;
   font-weight: 600;
@@ -2100,7 +2100,7 @@ const getImgSrc = (url: string) => {
 }
 
 .kb-btn.active .kb-btn-text {
-  color: #07C05F;
+  color: #6366f1;
 }
 
 .websearch-btn {
@@ -2117,7 +2117,7 @@ const getImgSrc = (url: string) => {
     background: rgba(16, 185, 129, 0.1);
     
     .websearch-icon {
-      color: #07C05F;
+      color: #6366f1;
     }
     
     &:hover {
@@ -2170,7 +2170,7 @@ const getImgSrc = (url: string) => {
 }
 
 :global(.tooltip-with-link a) {
-  color: #07C05F;
+  color: #6366f1;
   font-weight: 500;
   text-decoration: none;
 }
@@ -2206,7 +2206,7 @@ const getImgSrc = (url: string) => {
   height: 28px;
   padding: 0;
   background: rgba(16, 185, 129, 0.08);
-  color: #07C05F;
+  color: #6366f1;
   border: 1.5px solid rgba(16, 185, 129, 0.2);
   position: relative;
   display: flex;
@@ -2215,7 +2215,7 @@ const getImgSrc = (url: string) => {
   
   &:hover {
     background: rgba(16, 185, 129, 0.12);
-    border-color: #07C05F;
+    border-color: #6366f1;
   }
   
   &:active {
@@ -2230,7 +2230,7 @@ const getImgSrc = (url: string) => {
     content: '';
     width: 12px;
     height: 12px;
-    background: #07C05F;
+    background: #6366f1;
     border-radius: 50%;
     display: block;
   }
@@ -2240,10 +2240,10 @@ const getImgSrc = (url: string) => {
   width: 28px;
   height: 28px;
   padding: 0;
-  background-color: #07C05F;
+  background-color: #6366f1;
   
   &:hover:not(.disabled) {
-    background-color: #059669;
+    background-color: #4f46e5;
   }
   
   &.disabled {
@@ -2256,7 +2256,7 @@ const getImgSrc = (url: string) => {
   }
 }
 
-/* 模型显示样式 */
+/*  */
 .model-display {
   display: flex;
   align-items: center;
@@ -2309,7 +2309,7 @@ const getImgSrc = (url: string) => {
   flex: 1;
   font-size: 12px;
   font-weight: 600;
-  color: #07C05F;
+  color: #6366f1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2318,7 +2318,7 @@ const getImgSrc = (url: string) => {
 .model-dropdown-arrow {
   width: 10px;
   height: 10px;
-  color: #07C05F;
+  color: #6366f1;
   flex-shrink: 0;
   transition: transform 0.12s;
   
@@ -2383,7 +2383,7 @@ const getImgSrc = (url: string) => {
   border-radius: 4px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--td-brand-color, #07c05f);
+  color: var(--td-brand-color, #6366f1);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -2396,7 +2396,7 @@ const getImgSrc = (url: string) => {
   }
   
   &:hover {
-    color: var(--td-brand-color-hover, #05a04f);
+    color: var(--td-brand-color-hover, #4338ca);
     background: var(--td-bg-color-secondarycontainer, #f3f3f3);
   }
 }
@@ -2420,7 +2420,7 @@ const getImgSrc = (url: string) => {
     background: var(--td-brand-color-light, #eefdf5);
     
     .model-option-name {
-      color: #10b981;
+      color: #818cf8;
       font-weight: 600;
     }
   }
@@ -2475,7 +2475,7 @@ const getImgSrc = (url: string) => {
 
 .model-badge-remote {
   background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
+  color: #818cf8;
 }
 
 .model-badge-local {
@@ -2483,7 +2483,7 @@ const getImgSrc = (url: string) => {
   color: #52575a;
 }
 
-/* Agent 模式选择下拉菜单 */
+/* Agent  */
 .agent-mode-selector-overlay {
   position: fixed;
   inset: 0;
@@ -2537,7 +2537,7 @@ const getImgSrc = (url: string) => {
     background: var(--td-brand-color-light, #eefdf5);
     
     .agent-mode-option-name {
-      color: #10b981;
+      color: #818cf8;
       font-weight: 700;
     }
   }
@@ -2568,7 +2568,7 @@ const getImgSrc = (url: string) => {
 .check-icon {
   width: 14px;
   height: 14px;
-  color: #10b981;
+  color: #818cf8;
   flex-shrink: 0;
   margin-left: 6px;
 }
@@ -2592,7 +2592,7 @@ const getImgSrc = (url: string) => {
 }
 
 .agent-mode-link {
-  color: #10b981;
+  color: #818cf8;
   text-decoration: none;
   font-size: 11px;
   font-weight: 500;
@@ -2602,7 +2602,7 @@ const getImgSrc = (url: string) => {
   transition: all 0.12s;
   
   &:hover {
-    color: #059669;
+    color: #4f46e5;
     text-decoration: underline;
   }
 }

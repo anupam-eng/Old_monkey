@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 // BaseTool provides common functionality for tools
@@ -52,13 +52,13 @@ type ToolExecutor interface {
 func GetRelevanceLevel(score float64) string {
 	switch {
 	case score >= 0.8:
-		return "高相关"
+		return ""
 	case score >= 0.6:
-		return "中相关"
+		return ""
 	case score >= 0.4:
-		return "低相关"
+		return ""
 	default:
-		return "弱相关"
+		return ""
 	}
 }
 
@@ -66,20 +66,20 @@ func GetRelevanceLevel(score float64) string {
 func FormatMatchType(mt types.MatchType) string {
 	switch mt {
 	case types.MatchTypeEmbedding:
-		return "向量匹配"
+		return ""
 	case types.MatchTypeKeywords:
-		return "关键词匹配"
+		return ""
 	case types.MatchTypeNearByChunk:
-		return "相邻块匹配"
+		return ""
 	case types.MatchTypeHistory:
-		return "历史匹配"
+		return ""
 	case types.MatchTypeParentChunk:
-		return "父块匹配"
+		return ""
 	case types.MatchTypeRelationChunk:
-		return "关系块匹配"
+		return ""
 	case types.MatchTypeGraph:
-		return "图谱匹配"
+		return ""
 	default:
-		return fmt.Sprintf("未知类型(%d)", mt)
+		return fmt.Sprintf("(%d)", mt)
 	}
 }

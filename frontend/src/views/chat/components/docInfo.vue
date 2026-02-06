@@ -44,7 +44,7 @@ import { onMounted, defineProps, computed, ref, reactive } from "vue";
 import { sanitizeHTML } from '@/utils/security';
 import ContentPopup from './tool-results/ContentPopup.vue';
 const props = defineProps({
-    // 必填项
+    // 
     content: {
         type: String,
         required: false
@@ -59,17 +59,17 @@ const referBoxSwitch = () => {
     showReferBox.value = !showReferBox.value;
 };
 
-// 安全地处理内容
+// 
 const safeProcessContent = (content) => {
     if (!content) return '';
-    // 先进行安全清理，然后处理换行
+    // ，
     const sanitized = sanitizeHTML(content);
     return sanitized.replace(/\n/g, '<br/>');
 };
 
-// 获取 web_search 类型的 URL
+//  web_search  URL
 const getWebSearchUrl = (item) => {
-    // 优先使用 metadata.url，其次使用 id（如果 id 是 URL）
+    //  metadata.url， id（ id  URL）
     if (item.metadata?.url) {
         return item.metadata.url;
     }
@@ -79,16 +79,16 @@ const getWebSearchUrl = (item) => {
     return '#';
 };
 
-// 获取 web_search 类型的显示文本
+//  web_search 
 const getWebSearchDisplayText = (item) => {
-    // 优先使用 knowledge_title，其次使用 metadata.title，最后使用 URL 的域名
+    //  knowledge_title， metadata.title， URL 
     if (item.knowledge_title) {
         return item.knowledge_title;
     }
     if (item.metadata?.title) {
         return item.metadata.title;
     }
-    // 如果都没有，使用 URL 的域名部分
+    // ， URL 
     const url = getWebSearchUrl(item);
     if (url && url !== '#') {
         try {
@@ -131,7 +131,7 @@ const getWebSearchDisplayText = (item) => {
             img {
                 width: 16px;
                 height: 16px;
-                color: #07c05f;
+                color: #6366f1;
                 fill: currentColor;
                 margin-right: 8px;
             }
@@ -145,7 +145,7 @@ const getWebSearchDisplayText = (item) => {
         .refer_show_icon {
             font-size: 14px;
             padding: 0 2px 1px 2px;
-            color: #07c05f;
+            color: #6366f1;
         }
     }
 
@@ -168,13 +168,13 @@ const getWebSearchDisplayText = (item) => {
     color: #000000e6;
     line-height: 23px;
     text-align: justify;
-    border: 1px solid #07c05f33;
+    border: 1px solid #6366f133;
     padding: 8px;
 }
 
 .doc {
     text-decoration: none;
-    color: #07c05f;
+    color: #6366f1;
     cursor: pointer;
     display: inline-block;
     white-space: nowrap;
@@ -187,7 +187,7 @@ const getWebSearchDisplayText = (item) => {
     border-bottom: 1px solid transparent;
     
     &:hover {
-        border-bottom-color: #07c05f;
+        border-bottom-color: #6366f1;
     }
     
     &.doc-web {

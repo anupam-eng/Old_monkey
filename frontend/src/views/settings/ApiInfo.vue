@@ -170,7 +170,7 @@ const loadInfo = async () => {
 }
 
 const openApiDoc = () => {
-  window.open('https://github.com/Tencent/WeKnora/blob/main/docs/API.md', '_blank')
+  window.open('https://github.com/Tencent/OLD-MONKEY/blob/main/docs/API.md', '_blank')
 }
 
 const copyApiKey = async () => {
@@ -287,7 +287,7 @@ onMounted(() => {
   }
 
   .doc-link {
-    color: #07C05F;
+    color: #6366f1;
     text-decoration: none;
     font-weight: 500;
     display: inline-flex;
@@ -297,7 +297,7 @@ onMounted(() => {
     transition: all 0.2s ease;
 
     &:hover {
-      color: #05a04f;
+      color: #4338ca;
       text-decoration: underline;
     }
 

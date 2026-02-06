@@ -531,7 +531,7 @@ export default {
   },
   initialization: {
     title: 'Initialization',
-    welcome: 'Welcome to WeKnora',
+    welcome: 'Welcome to OLD-MONKEY',
     description: 'Please configure the system before starting',
     step1: 'Step 1: Configure LLM Model',
     step2: 'Step 2: Configure Embedding Model',
@@ -1067,7 +1067,8 @@ export default {
       chunking: 'Chunking Settings',
       advanced: 'Advanced Settings',
       faq: 'FAQ Settings',
-      graph: 'Knowledge Graph'
+      graph: 'Knowledge Graph',
+      access: 'Access Control'
     },
     basic: {
       title: 'Basic Information',
@@ -1183,7 +1184,7 @@ export default {
       appendMode: 'Append',
       replaceMode: 'Replace existing entries',
       fileLabel: 'Select File',
-      fileTip: 'Supports JSON / CSV / Excel. CSV/Excel headers: 分类(必填), 问题(必填), 相似问题(选填-多个用##分隔), 反例问题(选填-多个用##分隔), 机器人回答(必填-多个用##分隔), 是否全部回复(选填-默认FALSE), 是否停用(选填-默认FALSE), 是否禁止被推荐(选填-默认False 可被推荐). Also supports old format: standard_question, answers, similar_questions, negative_questions',
+      fileTip: 'Supports JSON / CSV / Excel. CSV/Excel headers: (), (), (-##), (-##), (-##), (-FALSE), (-FALSE), (-False ). Also supports old format: standard_question, answers, similar_questions, negative_questions',
       clickToUpload: 'Click to upload file',
       dragDropTip: 'or drag and drop file here',
       importButton: 'Import FAQ',
@@ -1304,6 +1305,26 @@ export default {
           pathPrefixDescription: 'Optional prefix for stored file paths',
           pathPrefixPlaceholder: 'Enter path prefix'
         }
+      }
+    },
+    access: {
+      title: 'Access Control',
+      description: 'Control who can access this knowledge base. Add users by email and set their access level.',
+      addUser: 'Add User Access',
+      emailPlaceholder: 'Enter user email address',
+      addButton: 'Add',
+      addTip: 'Enter the email address of a registered user to grant them access to this knowledge base.',
+      currentUsers: 'Current Users with Access',
+      removeButton: 'Remove',
+      emptyState: 'No users have been granted access yet. Add users above to control who can access this knowledge base.',
+      emailRequired: 'Please enter an email address',
+      invalidEmail: 'Please enter a valid email address',
+      userExists: 'This user already has access',
+      addSuccess: 'User access added successfully',
+      levels: {
+        owner: 'Owner',
+        editor: 'Editor',
+        viewer: 'Viewer'
       }
     }
   },
@@ -1724,7 +1745,7 @@ export default {
     }
   },
   language: {
-    zhCN: '简体中文',
+    zhCN: '',
     enUS: 'English',
     ruRU: 'Русский',
     koKR: '한국어',

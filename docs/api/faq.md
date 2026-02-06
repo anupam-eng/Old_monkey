@@ -1,54 +1,54 @@
-# FAQ管理 API
+# FAQ API
 
-[返回目录](./README.md)
+[](./README.md)
 
-| 方法   | 路径                                        | 描述                     |
+|    |                                         |                      |
 | ------ | ------------------------------------------- | ------------------------ |
-| GET    | `/knowledge-bases/:id/faq/entries`          | 获取FAQ条目列表          |
-| POST   | `/knowledge-bases/:id/faq/entries`          | 批量导入FAQ条目          |
-| POST   | `/knowledge-bases/:id/faq/entry`            | 创建单个FAQ条目          |
-| PUT    | `/knowledge-bases/:id/faq/entries/:entry_id`| 更新单个FAQ条目          |
-| PUT    | `/knowledge-bases/:id/faq/entries/status`   | 批量更新FAQ启用状态      |
-| PUT    | `/knowledge-bases/:id/faq/entries/tags`     | 批量更新FAQ标签          |
-| DELETE | `/knowledge-bases/:id/faq/entries`          | 批量删除FAQ条目          |
-| POST   | `/knowledge-bases/:id/faq/search`           | 混合搜索FAQ              |
+| GET    | `/knowledge-bases/:id/faq/entries`          | FAQ          |
+| POST   | `/knowledge-bases/:id/faq/entries`          | FAQ          |
+| POST   | `/knowledge-bases/:id/faq/entry`            | FAQ          |
+| PUT    | `/knowledge-bases/:id/faq/entries/:entry_id`| FAQ          |
+| PUT    | `/knowledge-bases/:id/faq/entries/status`   | FAQ      |
+| PUT    | `/knowledge-bases/:id/faq/entries/tags`     | FAQ          |
+| DELETE | `/knowledge-bases/:id/faq/entries`          | FAQ          |
+| POST   | `/knowledge-bases/:id/faq/search`           | FAQ              |
 
-## GET `/knowledge-bases/:id/faq/entries` - 获取FAQ条目列表
+## GET `/knowledge-bases/:id/faq/entries` - FAQ
 
-**查询参数**:
-- `page`: 页码（默认 1）
-- `page_size`: 每页条数（默认 20）
-- `tag_id`: 按标签ID筛选（可选）
-- `keyword`: 关键字搜索（可选）
-- `search_field`: 搜索字段（可选），可选值：
-  - `standard_question`: 只搜索标准问题
-  - `similar_questions`: 只搜索相似问法
-  - `answers`: 只搜索答案
-  - 留空或不传：搜索全部字段
-- `sort_order`: 排序方式（可选），`asc` 表示按更新时间正序，默认按更新时间倒序
+****:
+- `page`: （ 1）
+- `page_size`: （ 20）
+- `tag_id`: ID（）
+- `keyword`: （）
+- `search_field`: （），：
+  - `standard_question`: 
+  - `similar_questions`: 
+  - `answers`: 
+  - ：
+- `sort_order`: （），`asc` ，
 
-**请求**:
+****:
 
 ```curl
-# 搜索全部字段
-curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries?page=1&page_size=10&keyword=密码' \
+# 
+curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries?page=1&page_size=10&keyword=' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ' \
 --header 'Content-Type: application/json'
 
-# 只搜索标准问题
-curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries?keyword=密码&search_field=standard_question' \
+# 
+curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries?keyword=&search_field=standard_question' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ'
 
-# 只搜索相似问法
-curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries?keyword=忘记&search_field=similar_questions' \
+# 
+curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries?keyword=&search_field=similar_questions' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ'
 
-# 只搜索答案
-curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries?keyword=点击&search_field=answers' \
+# 
+curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries?keyword=&search_field=answers' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -64,10 +64,10 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/en
                 "knowledge_base_id": "kb-00000001",
                 "tag_id": "tag-00000001",
                 "is_enabled": true,
-                "standard_question": "如何重置密码？",
-                "similar_questions": ["忘记密码怎么办", "密码找回"],
-                "negative_questions": ["如何修改用户名"],
-                "answers": ["您可以通过点击登录页面的'忘记密码'链接来重置密码。"],
+                "standard_question": "？",
+                "similar_questions": ["", ""],
+                "negative_questions": [""],
+                "answers": ["''。"],
                 "index_mode": "hybrid",
                 "chunk_type": "faq",
                 "created_at": "2025-08-12T10:00:00+08:00",
@@ -79,14 +79,14 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/en
 }
 ```
 
-## POST `/knowledge-bases/:id/faq/entries` - 批量导入FAQ条目
+## POST `/knowledge-bases/:id/faq/entries` - FAQ
 
-**请求参数**:
-- `mode`: 导入模式，`append`（追加）或 `replace`（替换）
-- `entries`: FAQ条目数组
-- `knowledge_id`: 关联的知识ID（可选）
+****:
+- `mode`: ，`append`（） `replace`（）
+- `entries`: FAQ
+- `knowledge_id`: ID（）
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries' \
@@ -96,20 +96,20 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/en
     "mode": "append",
     "entries": [
         {
-            "standard_question": "如何联系客服？",
-            "similar_questions": ["客服电话", "在线客服"],
-            "answers": ["您可以通过拨打400-xxx-xxxx联系我们的客服。"],
+            "standard_question": "？",
+            "similar_questions": ["", ""],
+            "answers": ["400-xxx-xxxx。"],
             "tag_id": "tag-00000001"
         },
         {
-            "standard_question": "退款政策是什么？",
-            "answers": ["我们提供7天无理由退款服务。"]
+            "standard_question": "？",
+            "answers": ["7。"]
         }
     ]
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -120,36 +120,36 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/en
 }
 ```
 
-注：批量导入为异步操作，返回任务ID用于追踪进度。
+：，ID。
 
-## POST `/knowledge-bases/:id/faq/entry` - 创建单个FAQ条目
+## POST `/knowledge-bases/:id/faq/entry` - FAQ
 
-同步创建单个FAQ条目，适用于单条录入场景。会自动检查标准问和相似问是否与已有FAQ重复。
+FAQ，。FAQ。
 
-**请求参数**:
-- `standard_question`: 标准问（必填）
-- `similar_questions`: 相似问数组（可选）
-- `negative_questions`: 反例问题数组（可选）
-- `answers`: 答案数组（必填）
-- `tag_id`: 标签ID（可选）
-- `is_enabled`: 是否启用（可选，默认true）
+****:
+- `standard_question`: （）
+- `similar_questions`: （）
+- `negative_questions`: （）
+- `answers`: （）
+- `tag_id`: ID（）
+- `is_enabled`: （，true）
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entry' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ' \
 --header 'Content-Type: application/json' \
 --data '{
-    "standard_question": "如何联系客服？",
-    "similar_questions": ["客服电话", "在线客服"],
-    "answers": ["您可以通过拨打400-xxx-xxxx联系我们的客服。"],
+    "standard_question": "？",
+    "similar_questions": ["", ""],
+    "answers": ["400-xxx-xxxx。"],
     "tag_id": "tag-00000001",
     "is_enabled": true
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -160,10 +160,10 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/en
         "knowledge_base_id": "kb-00000001",
         "tag_id": "tag-00000001",
         "is_enabled": true,
-        "standard_question": "如何联系客服？",
-        "similar_questions": ["客服电话", "在线客服"],
+        "standard_question": "？",
+        "similar_questions": ["", ""],
         "negative_questions": [],
-        "answers": ["您可以通过拨打400-xxx-xxxx联系我们的客服。"],
+        "answers": ["400-xxx-xxxx。"],
         "index_mode": "hybrid",
         "chunk_type": "faq",
         "created_at": "2025-08-12T10:00:00+08:00",
@@ -173,35 +173,35 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/en
 }
 ```
 
-**错误响应**（标准问或相似问重复时）:
+****（）:
 
 ```json
 {
     "success": false,
     "error": {
         "code": "BAD_REQUEST",
-        "message": "标准问与已有FAQ重复"
+        "message": "FAQ"
     }
 }
 ```
 
-## PUT `/knowledge-bases/:id/faq/entries/:entry_id` - 更新单个FAQ条目
+## PUT `/knowledge-bases/:id/faq/entries/:entry_id` - FAQ
 
-**请求**:
+****:
 
 ```curl
 curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries/faq-00000001' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ' \
 --header 'Content-Type: application/json' \
 --data '{
-    "standard_question": "如何重置账户密码？",
-    "similar_questions": ["忘记密码怎么办", "密码找回", "重置密码"],
-    "answers": ["您可以通过以下步骤重置密码：1. 点击登录页面的\"忘记密码\" 2. 输入注册邮箱 3. 查收重置邮件"],
+    "standard_question": "？",
+    "similar_questions": ["", "", ""],
+    "answers": ["：1. \"\" 2.  3. "],
     "is_enabled": true
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -209,9 +209,9 @@ curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/kb-0
 }
 ```
 
-## PUT `/knowledge-bases/:id/faq/entries/status` - 批量更新FAQ启用状态
+## PUT `/knowledge-bases/:id/faq/entries/status` - FAQ
 
-**请求**:
+****:
 
 ```curl
 curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries/status' \
@@ -226,7 +226,7 @@ curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/kb-0
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -234,9 +234,9 @@ curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/kb-0
 }
 ```
 
-## PUT `/knowledge-bases/:id/faq/entries/tags` - 批量更新FAQ标签
+## PUT `/knowledge-bases/:id/faq/entries/tags` - FAQ
 
-**请求**:
+****:
 
 ```curl
 curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries/tags' \
@@ -251,9 +251,9 @@ curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/kb-0
 }'
 ```
 
-注：设置为 `null` 可清除标签关联。
+： `null` 。
 
-**响应**:
+****:
 
 ```json
 {
@@ -261,9 +261,9 @@ curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/kb-0
 }
 ```
 
-## DELETE `/knowledge-bases/:id/faq/entries` - 批量删除FAQ条目
+## DELETE `/knowledge-bases/:id/faq/entries` - FAQ
 
-**请求**:
+****:
 
 ```curl
 curl --location --request DELETE 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/entries' \
@@ -274,7 +274,7 @@ curl --location --request DELETE 'http://localhost:8080/api/v1/knowledge-bases/k
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -282,27 +282,27 @@ curl --location --request DELETE 'http://localhost:8080/api/v1/knowledge-bases/k
 }
 ```
 
-## POST `/knowledge-bases/:id/faq/search` - 混合搜索FAQ
+## POST `/knowledge-bases/:id/faq/search` - FAQ
 
-**请求参数**:
-- `query_text`: 搜索查询文本
-- `vector_threshold`: 向量相似度阈值（0-1）
-- `match_count`: 返回结果数量（最大200）
+****:
+- `query_text`: 
+- `vector_threshold`: （0-1）
+- `match_count`: （200）
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/search' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ' \
 --header 'Content-Type: application/json' \
 --data '{
-    "query_text": "如何重置密码",
+    "query_text": "",
     "vector_threshold": 0.5,
     "match_count": 10
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -314,9 +314,9 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/faq/se
             "knowledge_base_id": "kb-00000001",
             "tag_id": "tag-00000001",
             "is_enabled": true,
-            "standard_question": "如何重置密码？",
-            "similar_questions": ["忘记密码怎么办", "密码找回"],
-            "answers": ["您可以通过点击登录页面的'忘记密码'链接来重置密码。"],
+            "standard_question": "？",
+            "similar_questions": ["", ""],
+            "answers": ["''。"],
             "chunk_type": "faq",
             "score": 0.95,
             "match_type": "vector",

@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/utils"
 )
 
 var todoWriteTool = BaseTool{
@@ -42,15 +42,15 @@ NOTE that you should not use this tool if there is only one trivial task to do. 
 ## Examples of When to Use the Todo List
 
 <example>
-User: Compare WeKnora with other RAG frameworks like LangChain and LlamaIndex.
-Assistant: I'll help you compare WeKnora with other RAG frameworks. Let me create a retrieval plan to gather information about each framework.
-*Creates a todo list with retrieval tasks: 1) Search knowledge base for WeKnora features and architecture, 2) Use web_search to find LangChain documentation and features, 3) Use web_search to find LlamaIndex documentation and features, 4) Retrieve detailed comparison points for each framework*
+User: Compare OLD-MONK with other RAG frameworks like LangChain and LlamaIndex.
+Assistant: I'll help you compare OLD-MONK with other RAG frameworks. Let me create a retrieval plan to gather information about each framework.
+*Creates a todo list with retrieval tasks: 1) Search knowledge base for OLD-MONK features and architecture, 2) Use web_search to find LangChain documentation and features, 3) Use web_search to find LlamaIndex documentation and features, 4) Retrieve detailed comparison points for each framework*
 *Note: Summary and synthesis will be handled by thinking tool after all retrieval tasks are completed*
-Assistant: Let me start by searching the knowledge base for detailed WeKnora information.
+Assistant: Let me start by searching the knowledge base for detailed OLD-MONK information.
 
 <reasoning>
 The assistant used todo_write tool correctly because:
-1. The task requires multiple retrieval operations (searching KB for WeKnora, web search for LangChain and LlamaIndex)
+1. The task requires multiple retrieval operations (searching KB for OLD-MONK, web search for LangChain and LlamaIndex)
 2. Each retrieval task is specific and actionable
 3. The todo list focuses on WHAT to retrieve, not HOW to summarize
 4. Summary and synthesis will be handled separately by thinking tool after all retrieval is complete
@@ -173,7 +173,7 @@ func (t *TodoWriteTool) Execute(ctx context.Context, args json.RawMessage) (*typ
 	}
 
 	if input.Task == "" {
-		input.Task = "未提供任务描述"
+		input.Task = ""
 	}
 
 	// Parse plan steps
@@ -227,17 +227,17 @@ func getStringArrayField(m map[string]interface{}, key string) []string {
 
 // generatePlanOutput generates a formatted plan output
 func generatePlanOutput(task string, steps []PlanStep) string {
-	output := "计划已创建\n\n"
-	output += fmt.Sprintf("**任务**: %s\n\n", task)
+	output := "\n\n"
+	output += fmt.Sprintf("****: %s\n\n", task)
 
 	if len(steps) == 0 {
-		output += "注意：未提供具体步骤。建议创建3-7个检索任务以系统化研究。\n\n"
-		output += "建议的检索流程（专注于检索任务，不包含总结）：\n"
-		output += "1. 使用 grep_chunks 搜索关键词定位相关文档\n"
-		output += "2. 使用 knowledge_search 进行语义搜索获取相关内容\n"
-		output += "3. 使用 list_knowledge_chunks 获取关键文档的完整内容\n"
-		output += "4. 使用 web_search 获取补充信息（如需要）\n"
-		output += "\n注意：总结和综合由 thinking 工具处理，不要在此处添加总结任务。\n"
+		output += "：。3-7。\n\n"
+		output += "（，）：\n"
+		output += "1.  grep_chunks \n"
+		output += "2.  knowledge_search \n"
+		output += "3.  list_knowledge_chunks \n"
+		output += "4.  web_search （）\n"
+		output += "\n： thinking ，。\n"
 		return output
 	}
 
@@ -258,7 +258,7 @@ func generatePlanOutput(task string, steps []PlanStep) string {
 	totalCount := len(steps)
 	remainingCount := pendingCount + inProgressCount
 
-	output += "**计划步骤**:\n\n"
+	output += "****:\n\n"
 
 	// Display all steps in order
 	for i, step := range steps {
@@ -266,32 +266,32 @@ func generatePlanOutput(task string, steps []PlanStep) string {
 	}
 
 	// Add summary and emphasis on remaining tasks
-	output += "\n=== 任务进度 ===\n"
-	output += fmt.Sprintf("总计: %d 个任务\n", totalCount)
-	output += fmt.Sprintf("✅ 已完成: %d 个\n", completedCount)
-	output += fmt.Sprintf("🔄 进行中: %d 个\n", inProgressCount)
-	output += fmt.Sprintf("⏳ 待处理: %d 个\n", pendingCount)
+	output += "\n===  ===\n"
+	output += fmt.Sprintf(": %d \n", totalCount)
+	output += fmt.Sprintf("✅ : %d \n", completedCount)
+	output += fmt.Sprintf("🔄 : %d \n", inProgressCount)
+	output += fmt.Sprintf("⏳ : %d \n", pendingCount)
 
-	output += "\n=== ⚠️ 重要提醒 ===\n"
+	output += "\n=== ⚠️  ===\n"
 	if remainingCount > 0 {
-		output += fmt.Sprintf("**还有 %d 个任务未完成！**\n\n", remainingCount)
-		output += "**必须完成所有任务后才能总结或得出结论。**\n\n"
-		output += "下一步操作：\n"
+		output += fmt.Sprintf("** %d ！**\n\n", remainingCount)
+		output += "**。**\n\n"
+		output += "：\n"
 		if inProgressCount > 0 {
-			output += "- 继续完成当前进行中的任务\n"
+			output += "- \n"
 		}
 		if pendingCount > 0 {
-			output += fmt.Sprintf("- 开始处理 %d 个待处理任务\n", pendingCount)
-			output += "- 按顺序完成每个任务，不要跳过\n"
+			output += fmt.Sprintf("-  %d \n", pendingCount)
+			output += "- ，\n"
 		}
-		output += "- 完成每个任务后，更新 todo_write 标记为 completed\n"
-		output += "- 只有在所有任务完成后，才能生成最终总结\n"
+		output += "- ， todo_write  completed\n"
+		output += "- ，\n"
 	} else {
-		output += "✅ **所有任务已完成！**\n\n"
-		output += "现在可以：\n"
-		output += "- 综合所有任务的发现\n"
-		output += "- 生成完整的最终答案或报告\n"
-		output += "- 确保所有方面都已充分研究\n"
+		output += "✅ **！**\n\n"
+		output += "：\n"
+		output += "- \n"
+		output += "- \n"
+		output += "- \n"
 	}
 
 	return output
@@ -314,7 +314,7 @@ func formatPlanStep(index int, step PlanStep) string {
 	output := fmt.Sprintf("  %d. %s [%s] %s\n", index, emoji, step.Status, step.Description)
 
 	// if len(step.ToolsToUse) > 0 {
-	// 	output += fmt.Sprintf("     工具: %s\n", strings.Join(step.ToolsToUse, ", "))
+	// 	output += fmt.Sprintf("     : %s\n", strings.Join(step.ToolsToUse, ", "))
 	// }
 
 	return output

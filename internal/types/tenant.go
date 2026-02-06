@@ -79,6 +79,8 @@ type Tenant struct {
 	// Deprecated: ConversationConfig is deprecated, use CustomAgent (builtin-quick-answer) config instead.
 	// This field is kept for backward compatibility and will be removed in future versions.
 	ConversationConfig *ConversationConfig `yaml:"conversation_config" json:"conversation_config" gorm:"type:jsonb"`
+	// Default knowledge base configuration for this tenant (used as defaults for new knowledge bases)
+	DefaultKBConfig *DefaultKBConfig `yaml:"default_kb_config"   json:"default_kb_config"   gorm:"type:jsonb"`
 	// Creation time
 	CreatedAt time.Time `yaml:"created_at"          json:"created_at"`
 	// Last updated time

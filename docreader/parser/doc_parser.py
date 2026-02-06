@@ -3,8 +3,6 @@ import os
 import subprocess
 from typing import List, Optional
 
-import textract
-
 from docreader.models.document import Document
 from docreader.parser.docx2_parser import Docx2Parser
 from docreader.utils.tempfile import TempDirContext, TempFileContext
@@ -160,11 +158,7 @@ class DocParser(Docx2Parser):
         logger.info(f"Successfully extracted {len(text)} characters using antiword")
         return Document(content=text)
 
-    def _parse_with_textract(self, temp_file_path: str) -> Document:
-        logger.info(f"Parsing DOC file with textract: {temp_file_path}")
-        text = textract.process(temp_file_path, method="antiword").decode("utf-8")
-        logger.info(f"Successfully extracted {len(text)} bytes of DOC using textract")
-        return Document(content=str(text))
+
 
     def _try_convert_doc_to_docx(self, doc_path: str) -> Optional[bytes]:
         """Convert DOC file to DOCX format

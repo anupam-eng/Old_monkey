@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/application/service/retriever"
-	werrors "github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/application/service/retriever"
+	werrors "github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 	"gorm.io/gorm"
@@ -54,7 +54,7 @@ func (s *knowledgeTagService) ListTags(
 	keyword string,
 ) (*types.PageResult, error) {
 	if kbID == "" {
-		return nil, werrors.NewBadRequestError("知识库ID不能为空")
+		return nil, werrors.NewBadRequestError("ID")
 	}
 	if page == nil {
 		page = &types.Pagination{}
@@ -88,7 +88,7 @@ func (s *knowledgeTagService) ListTags(
 				ID:              types.UntaggedTagID,
 				TenantID:        tenantID,
 				KnowledgeBaseID: kbID,
-				Name:            "未分类",
+				Name:            "",
 			},
 			KnowledgeCount: untaggedKCount,
 			ChunkCount:     untaggedCCount,
@@ -132,7 +132,7 @@ func (s *knowledgeTagService) CreateTag(
 ) (*types.KnowledgeTag, error) {
 	name = strings.TrimSpace(name)
 	if kbID == "" || name == "" {
-		return nil, werrors.NewBadRequestError("知识库ID和标签名称不能为空")
+		return nil, werrors.NewBadRequestError("ID")
 	}
 	kb, err := s.kbService.GetKnowledgeBaseByID(ctx, kbID)
 	if err != nil {
@@ -142,7 +142,7 @@ func (s *knowledgeTagService) CreateTag(
 	// Check if tag with same name already exists
 	existingTag, err := s.repo.GetByName(ctx, kb.TenantID, kbID, name)
 	if err == nil && existingTag != nil {
-		return nil, werrors.NewConflictError("标签名称已存在")
+		return nil, werrors.NewConflictError("")
 	}
 	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, err
@@ -174,7 +174,7 @@ func (s *knowledgeTagService) UpdateTag(
 	sortOrder *int,
 ) (*types.KnowledgeTag, error) {
 	if id == "" {
-		return nil, werrors.NewBadRequestError("标签ID不能为空")
+		return nil, werrors.NewBadRequestError("ID")
 	}
 	tenantID := ctx.Value(types.TenantIDContextKey).(uint64)
 	tag, err := s.repo.GetByID(ctx, tenantID, id)
@@ -185,7 +185,7 @@ func (s *knowledgeTagService) UpdateTag(
 	if name != nil {
 		newName := strings.TrimSpace(*name)
 		if newName == "" {
-			return nil, werrors.NewBadRequestError("标签名称不能为空")
+			return nil, werrors.NewBadRequestError("")
 		}
 		tag.Name = newName
 	}
@@ -206,7 +206,7 @@ func (s *knowledgeTagService) UpdateTag(
 // When contentOnly=true, only deletes the content under the tag but keeps the tag itself.
 func (s *knowledgeTagService) DeleteTag(ctx context.Context, id string, force bool, contentOnly bool, excludeIDs []string) error {
 	if id == "" {
-		return werrors.NewBadRequestError("标签ID不能为空")
+		return werrors.NewBadRequestError("ID")
 	}
 	tenantID := ctx.Value(types.TenantIDContextKey).(uint64)
 	tag, err := s.repo.GetByID(ctx, tenantID, id)
@@ -234,7 +234,7 @@ func (s *knowledgeTagService) DeleteTag(ctx context.Context, id string, force bo
 		deletedIDs, err := s.chunkRepo.DeleteChunksByTagID(ctx, tenantID, tag.KnowledgeBaseID, tag.ID, excludeIDs)
 		if err != nil {
 			logger.Errorf(ctx, "Failed to delete chunks by tag ID %s: %v", tag.ID, err)
-			return werrors.NewInternalServerError("删除标签下的数据失败")
+			return werrors.NewInternalServerError("")
 		}
 
 		// Enqueue async index deletion task for the deleted chunks
@@ -257,7 +257,7 @@ func (s *knowledgeTagService) DeleteTag(ctx context.Context, id string, force bo
 	}
 
 	if !force && (kCount > 0 || cCount > 0) {
-		return werrors.NewBadRequestError("标签仍有知识或FAQ条目引用，无法删除")
+		return werrors.NewBadRequestError("FAQ，")
 	}
 	// When force=true, delete all chunks under this tag first
 	if force && cCount > 0 {
@@ -353,7 +353,7 @@ func (s *knowledgeTagService) ProcessIndexDelete(ctx context.Context, t *asynq.T
 func (s *knowledgeTagService) FindOrCreateTagByName(ctx context.Context, kbID string, name string) (*types.KnowledgeTag, error) {
 	name = strings.TrimSpace(name)
 	if kbID == "" || name == "" {
-		return nil, werrors.NewBadRequestError("知识库ID和标签名称不能为空")
+		return nil, werrors.NewBadRequestError("ID")
 	}
 
 	kb, err := s.kbService.GetKnowledgeBaseByID(ctx, kbID)
@@ -363,17 +363,17 @@ func (s *knowledgeTagService) FindOrCreateTagByName(ctx context.Context, kbID st
 
 	tenantID := kb.TenantID
 
-	// 先尝试查找现有标签
+	// 
 	tag, err := s.repo.GetByName(ctx, tenantID, kbID, name)
 	if err == nil {
 		return tag, nil
 	}
 
-	// 如果不是 not found 错误，直接返回
+	//  not found ，
 	if !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, err
 	}
 
-	// 创建新标签
+	// 
 	return s.CreateTag(ctx, kbID, name, "", 0)
 }

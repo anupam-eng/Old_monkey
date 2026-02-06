@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-// FAQChunkMetadata 定义 FAQ 条目在 Chunk.Metadata 中的结构
+// FAQChunkMetadata  FAQ  Chunk.Metadata 
 type FAQChunkMetadata struct {
 	StandardQuestion  string         `json:"standard_question"`
 	SimilarQuestions  []string       `json:"similar_questions,omitempty"`
@@ -20,21 +20,21 @@ type FAQChunkMetadata struct {
 	Source            string         `json:"source,omitempty"`
 }
 
-// GeneratedQuestion 表示AI生成的单个问题
+// GeneratedQuestion AI
 type GeneratedQuestion struct {
-	ID       string `json:"id"`       // 唯一标识，用于构造 source_id
-	Question string `json:"question"` // 问题内容
+	ID       string `json:"id"`       // ， source_id
+	Question string `json:"question"` // 
 }
 
-// DocumentChunkMetadata 定义文档 Chunk 的元数据结构
-// 用于存储AI生成的问题等增强信息
+// DocumentChunkMetadata  Chunk 
+// AI
 type DocumentChunkMetadata struct {
-	// GeneratedQuestions 存储AI为该Chunk生成的相关问题
-	// 这些问题会被独立索引以提高召回率
+	// GeneratedQuestions AIChunk
+	// 
 	GeneratedQuestions []GeneratedQuestion `json:"generated_questions,omitempty"`
 }
 
-// GetQuestionStrings 返回问题内容字符串列表（兼容旧代码）
+// GetQuestionStrings （）
 func (m *DocumentChunkMetadata) GetQuestionStrings() []string {
 	if m == nil || len(m.GeneratedQuestions) == 0 {
 		return nil
@@ -46,7 +46,7 @@ func (m *DocumentChunkMetadata) GetQuestionStrings() []string {
 	return result
 }
 
-// DocumentMetadata 解析 Chunk 中的文档元数据
+// DocumentMetadata  Chunk 
 func (c *Chunk) DocumentMetadata() (*DocumentChunkMetadata, error) {
 	if c == nil || len(c.Metadata) == 0 {
 		return nil, nil
@@ -58,7 +58,7 @@ func (c *Chunk) DocumentMetadata() (*DocumentChunkMetadata, error) {
 	return &meta, nil
 }
 
-// SetDocumentMetadata 设置 Chunk 的文档元数据
+// SetDocumentMetadata  Chunk 
 func (c *Chunk) SetDocumentMetadata(meta *DocumentChunkMetadata) error {
 	if c == nil {
 		return nil
@@ -75,7 +75,7 @@ func (c *Chunk) SetDocumentMetadata(meta *DocumentChunkMetadata) error {
 	return nil
 }
 
-// Normalize 清理空白与重复项
+// Normalize 
 func (m *FAQChunkMetadata) Normalize() {
 	if m == nil {
 		return
@@ -89,7 +89,7 @@ func (m *FAQChunkMetadata) Normalize() {
 	}
 }
 
-// FAQMetadata 解析 Chunk 中的 FAQ 元数据
+// FAQMetadata  Chunk  FAQ 
 func (c *Chunk) FAQMetadata() (*FAQChunkMetadata, error) {
 	if c == nil || len(c.Metadata) == 0 {
 		return nil, nil
@@ -102,7 +102,7 @@ func (c *Chunk) FAQMetadata() (*FAQChunkMetadata, error) {
 	return &meta, nil
 }
 
-// SetFAQMetadata 设置 Chunk 的 FAQ 元数据
+// SetFAQMetadata  Chunk  FAQ 
 func (c *Chunk) SetFAQMetadata(meta *FAQChunkMetadata) error {
 	if c == nil {
 		return nil
@@ -118,24 +118,24 @@ func (c *Chunk) SetFAQMetadata(meta *FAQChunkMetadata) error {
 		return err
 	}
 	c.Metadata = JSON(bytes)
-	// 计算并设置 ContentHash
+	//  ContentHash
 	c.ContentHash = CalculateFAQContentHash(meta)
 	return nil
 }
 
-// CalculateFAQContentHash 计算 FAQ 内容的 hash 值
-// hash 基于：标准问 + 相似问（排序后）+ 反例（排序后）+ 答案（排序后）
-// 用于快速匹配和去重
+// CalculateFAQContentHash  FAQ  hash 
+// hash ： + （）+ （）+ （）
+// 
 func CalculateFAQContentHash(meta *FAQChunkMetadata) string {
 	if meta == nil {
 		return ""
 	}
 
-	// 创建副本并标准化
+	// 
 	normalized := *meta
 	normalized.Normalize()
 
-	// 对数组进行排序（确保相同内容产生相同 hash）
+	// （ hash）
 	similarQuestions := make([]string, len(normalized.SimilarQuestions))
 	copy(similarQuestions, normalized.SimilarQuestions)
 	sort.Strings(similarQuestions)
@@ -148,7 +148,7 @@ func CalculateFAQContentHash(meta *FAQChunkMetadata) string {
 	copy(answers, normalized.Answers)
 	sort.Strings(answers)
 
-	// 构建用于 hash 的字符串：标准问 + 相似问 + 反例 + 答案
+	//  hash ： +  +  + 
 	var builder strings.Builder
 	builder.WriteString(normalized.StandardQuestion)
 	builder.WriteString("|")
@@ -158,22 +158,22 @@ func CalculateFAQContentHash(meta *FAQChunkMetadata) string {
 	builder.WriteString("|")
 	builder.WriteString(strings.Join(answers, ","))
 
-	// 计算 SHA256 hash
+	//  SHA256 hash
 	hash := sha256.Sum256([]byte(builder.String()))
 	return hex.EncodeToString(hash[:])
 }
 
-// AnswerStrategy 定义答案返回策略
+// AnswerStrategy 
 type AnswerStrategy string
 
 const (
-	// AnswerStrategyAll 返回所有答案
+	// AnswerStrategyAll 
 	AnswerStrategyAll AnswerStrategy = "all"
-	// AnswerStrategyRandom 随机返回一个答案
+	// AnswerStrategyRandom 
 	AnswerStrategyRandom AnswerStrategy = "random"
 )
 
-// FAQEntry 表示返回给前端的 FAQ 条目
+// FAQEntry  FAQ 
 type FAQEntry struct {
 	ID                string         `json:"id"`
 	ChunkID           string         `json:"chunk_id"`
@@ -196,7 +196,7 @@ type FAQEntry struct {
 	ChunkType         ChunkType      `json:"chunk_type"`
 }
 
-// FAQEntryPayload 用于创建/更新 FAQ 条目的 payload
+// FAQEntryPayload / FAQ  payload
 type FAQEntryPayload struct {
 	StandardQuestion  string          `json:"standard_question"    binding:"required"`
 	SimilarQuestions  []string        `json:"similar_questions"`
@@ -214,47 +214,47 @@ const (
 	FAQBatchModeReplace = "replace"
 )
 
-// FAQBatchUpsertPayload 批量导入 FAQ 条目
+// FAQBatchUpsertPayload  FAQ 
 type FAQBatchUpsertPayload struct {
 	Entries     []FAQEntryPayload `json:"entries"      binding:"required"`
 	Mode        string            `json:"mode"         binding:"oneof=append replace"`
 	KnowledgeID string            `json:"knowledge_id"`
 }
 
-// FAQSearchRequest FAQ检索请求参数
+// FAQSearchRequest FAQ
 type FAQSearchRequest struct {
 	QueryText            string   `json:"query_text"             binding:"required"`
 	VectorThreshold      float64  `json:"vector_threshold"`
 	MatchCount           int      `json:"match_count"`
-	FirstPriorityTagIDs  []string `json:"first_priority_tag_ids"`  // 第一优先级标签ID列表，限定命中范围，优先级最高
-	SecondPriorityTagIDs []string `json:"second_priority_tag_ids"` // 第二优先级标签ID列表，限定命中范围，优先级低于第一优先级
+	FirstPriorityTagIDs  []string `json:"first_priority_tag_ids"`  // ID，，
+	SecondPriorityTagIDs []string `json:"second_priority_tag_ids"` // ID，，
 }
 
 // UntaggedTagID is the special tag ID representing uncategorized entries
 const UntaggedTagID = "__untagged__"
 
-// FAQEntryFieldsUpdate 单个FAQ条目的字段更新
+// FAQEntryFieldsUpdate FAQ
 type FAQEntryFieldsUpdate struct {
 	IsEnabled     *bool   `json:"is_enabled,omitempty"`
 	IsRecommended *bool   `json:"is_recommended,omitempty"`
 	TagID         *string `json:"tag_id,omitempty"`
-	// 后续可扩展更多字段
+	// 
 }
 
-// FAQEntryFieldsBatchUpdate 批量更新FAQ条目字段的请求
-// 支持两种模式：
-// 1. 按条目ID更新：使用 ByID 字段
-// 2. 按Tag更新：使用 ByTag 字段，将该Tag下所有条目应用相同的更新
+// FAQEntryFieldsBatchUpdate FAQ
+// ：
+// 1. ID： ByID 
+// 2. Tag： ByTag ，Tag
 type FAQEntryFieldsBatchUpdate struct {
-	// ByID 按条目ID更新，key为条目ID
+	// ByID ID，keyID
 	ByID map[string]FAQEntryFieldsUpdate `json:"by_id,omitempty"`
-	// ByTag 按Tag批量更新，key为TagID（__untagged__表示未分类）
+	// ByTag Tag，keyTagID（__untagged__）
 	ByTag map[string]FAQEntryFieldsUpdate `json:"by_tag,omitempty"`
-	// ExcludeIDs 在ByTag操作中需要排除的ID列表
+	// ExcludeIDs ByTagID
 	ExcludeIDs []string `json:"exclude_ids,omitempty"`
 }
 
-// FAQImportTaskStatus 导入任务状态
+// FAQImportTaskStatus 
 type FAQImportTaskStatus string
 
 const (
@@ -283,7 +283,7 @@ type FAQImportProgress struct {
 	UpdatedAt   int64               `json:"updated_at"`    // Last update timestamp
 }
 
-// FAQImportMetadata 存储在Knowledge.Metadata中的FAQ导入任务信息
+// FAQImportMetadata Knowledge.MetadataFAQ
 // Deprecated: Use FAQImportProgress with Redis storage instead
 type FAQImportMetadata struct {
 	ImportProgress  int `json:"import_progress"` // 0-100

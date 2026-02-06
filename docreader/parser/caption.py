@@ -182,7 +182,7 @@ class Caption:
         """
         logger.info("Initializing Caption service")
         # Default prompt for image captioning in Chinese: "Briefly describe the main content of the image"
-        self.prompt = """简单凝炼的描述图片的主要内容"""
+        self.prompt = """"""
         # API request timeout in seconds
         self.timeout = 30
 
@@ -257,7 +257,7 @@ class Caption:
             # Prompt: "Briefly describe the main content of the image"
             response = client.generate(
                 model=self.model,
-                prompt="简单凝炼的描述图片的主要内容",
+                prompt="",
                 images=[image_base64],  # Pass base64 encoded image data
                 options={"temperature": 0.1},  # Low temperature for more deterministic output
                 stream=False,

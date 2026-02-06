@@ -21,7 +21,7 @@ All notable changes to this project will be documented in this file.
   - Enhanced KnowledgeQAStream parameters
   - Support for streaming response types and tool calls
 - **NEW**: System & Configuration
-  - Added `WEKNORA_VERSION` environment variable support
+  - Added `OLD_MONKEY_VERSION` environment variable support
   - APK mirror configuration support in Docker
   - Enhanced chunking separator options
   - FAQ two-level priority tag filtering
@@ -232,7 +232,7 @@ All notable changes to this project will be documented in this file.
 - **NEW**: Qdrant Vector Database Support
   - Full integration with Qdrant as retriever engine
   - Support for both vector similarity search and full-text keyword search
-  - Dynamic collection creation based on embedding dimensions (e.g., `weknora_embeddings_768`)
+  - Dynamic collection creation based on embedding dimensions (e.g., `old-monk_embeddings_768`)
   - Multilingual tokenizer support for Chinese/Japanese/Korean text search
   - Professional Chinese word segmentation using jieba for keyword queries
 
@@ -481,7 +481,7 @@ All notable changes to this project will be documented in this file.
 - Improved initialization configuration handling
 
 ### 🛡️ Security Recommendations
-- Deploy WeKnora services in internal/private network environments
+- Deploy OLD-MONK services in internal/private network environments
 - Avoid direct exposure to public internet
 - Configure proper firewall rules and access controls
 - Regular updates for security patches and improvements
@@ -499,7 +499,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.1.0] - 2025-09-08
 
-- Initial public release of WeKnora.
+- Initial public release of OLD-MONK.
 - Web UI for knowledge upload, chat, configuration, and settings.
 - RAG pipeline with chunking, embedding, retrieval, reranking, and generation.
 - Initialization wizard for configuring models (LLM, embedding, rerank, retriever).
@@ -509,15 +509,15 @@ All notable changes to this project will be documented in this file.
 - Docker Compose for quick startup and service orchestration.
 - MCP server support for integrating with MCP-compatible clients.
 
-[0.2.7]: https://github.com/Tencent/WeKnora/tree/v0.2.7
-[0.2.6]: https://github.com/Tencent/WeKnora/tree/v0.2.6
-[0.2.5]: https://github.com/Tencent/WeKnora/tree/v0.2.5
-[0.2.4]: https://github.com/Tencent/WeKnora/tree/v0.2.4
-[0.2.3]: https://github.com/Tencent/WeKnora/tree/v0.2.3
-[0.2.2]: https://github.com/Tencent/WeKnora/tree/v0.2.2
-[0.2.1]: https://github.com/Tencent/WeKnora/tree/v0.2.1
-[0.2.0]: https://github.com/Tencent/WeKnora/tree/v0.2.0
-[0.1.4]: https://github.com/Tencent/WeKnora/tree/v0.1.4
-[0.1.3]: https://github.com/Tencent/WeKnora/tree/v0.1.3
-[0.1.2]: https://github.com/Tencent/WeKnora/tree/v0.1.2
-[0.1.0]: https://github.com/Tencent/WeKnora/tree/v0.1.0
+[0.2.7]: https://github.com/Tencent/OLD-MONK/tree/v0.2.7
+[0.2.6]: https://github.com/Tencent/OLD-MONK/tree/v0.2.6
+[0.2.5]: https://github.com/Tencent/OLD-MONK/tree/v0.2.5
+[0.2.4]: https://github.com/Tencent/OLD-MONK/tree/v0.2.4
+[0.2.3]: https://github.com/Tencent/OLD-MONK/tree/v0.2.3
+[0.2.2]: https://github.com/Tencent/OLD-MONK/tree/v0.2.2
+[0.2.1]: https://github.com/Tencent/OLD-MONK/tree/v0.2.1
+[0.2.0]: https://github.com/Tencent/OLD-MONK/tree/v0.2.0
+[0.1.4]: https://github.com/Tencent/OLD-MONK/tree/v0.1.4
+[0.1.3]: https://github.com/Tencent/OLD-MONK/tree/v0.1.3
+[0.1.2]: https://github.com/Tencent/OLD-MONK/tree/v0.1.2
+[0.1.0]: https://github.com/Tencent/OLD-MONK/tree/v0.1.0

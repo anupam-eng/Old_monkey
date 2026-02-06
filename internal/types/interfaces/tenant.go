@@ -3,7 +3,7 @@ package interfaces
 import (
 	"context"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 // TenantService defines the tenant service interface
@@ -28,6 +28,10 @@ type TenantService interface {
 	SearchTenants(ctx context.Context, keyword string, tenantID uint64, page, pageSize int) ([]*types.Tenant, int64, error)
 	// GetTenantByIDForUser gets a tenant by ID with permission check
 	GetTenantByIDForUser(ctx context.Context, tenantID uint64, userID string) (*types.Tenant, error)
+	// UpdateDefaultKBConfig updates the default knowledge base configuration for a tenant
+	UpdateDefaultKBConfig(ctx context.Context, tenantID uint64, config *types.DefaultKBConfig) error
+	// GetDefaultKBConfig retrieves the default KB configuration for a tenant
+	GetDefaultKBConfig(ctx context.Context, tenantID uint64) (*types.DefaultKBConfig, error)
 }
 
 // TenantRepository defines the tenant repository interface

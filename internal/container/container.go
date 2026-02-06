@@ -25,32 +25,32 @@ import (
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 
-	"github.com/Tencent/WeKnora/docreader/client"
-	"github.com/Tencent/WeKnora/internal/application/repository"
-	elasticsearchRepoV7 "github.com/Tencent/WeKnora/internal/application/repository/retriever/elasticsearch/v7"
-	elasticsearchRepoV8 "github.com/Tencent/WeKnora/internal/application/repository/retriever/elasticsearch/v8"
-	neo4jRepo "github.com/Tencent/WeKnora/internal/application/repository/retriever/neo4j"
-	postgresRepo "github.com/Tencent/WeKnora/internal/application/repository/retriever/postgres"
-	qdrantRepo "github.com/Tencent/WeKnora/internal/application/repository/retriever/qdrant"
-	"github.com/Tencent/WeKnora/internal/application/service"
-	chatpipline "github.com/Tencent/WeKnora/internal/application/service/chat_pipline"
-	"github.com/Tencent/WeKnora/internal/application/service/file"
-	"github.com/Tencent/WeKnora/internal/application/service/llmcontext"
-	"github.com/Tencent/WeKnora/internal/application/service/retriever"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/database"
-	"github.com/Tencent/WeKnora/internal/event"
-	"github.com/Tencent/WeKnora/internal/handler"
-	"github.com/Tencent/WeKnora/internal/handler/session"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/mcp"
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/models/utils/ollama"
-	"github.com/Tencent/WeKnora/internal/router"
-	"github.com/Tencent/WeKnora/internal/stream"
-	"github.com/Tencent/WeKnora/internal/tracing"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/docreader/client"
+	"github.com/Tencent/OLD-MONKEY/internal/application/repository"
+	elasticsearchRepoV7 "github.com/Tencent/OLD-MONKEY/internal/application/repository/retriever/elasticsearch/v7"
+	elasticsearchRepoV8 "github.com/Tencent/OLD-MONKEY/internal/application/repository/retriever/elasticsearch/v8"
+	neo4jRepo "github.com/Tencent/OLD-MONKEY/internal/application/repository/retriever/neo4j"
+	postgresRepo "github.com/Tencent/OLD-MONKEY/internal/application/repository/retriever/postgres"
+	qdrantRepo "github.com/Tencent/OLD-MONKEY/internal/application/repository/retriever/qdrant"
+	"github.com/Tencent/OLD-MONKEY/internal/application/service"
+	chatpipline "github.com/Tencent/OLD-MONKEY/internal/application/service/chat_pipline"
+	"github.com/Tencent/OLD-MONKEY/internal/application/service/file"
+	"github.com/Tencent/OLD-MONKEY/internal/application/service/llmcontext"
+	"github.com/Tencent/OLD-MONKEY/internal/application/service/retriever"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/database"
+	"github.com/Tencent/OLD-MONKEY/internal/event"
+	"github.com/Tencent/OLD-MONKEY/internal/handler"
+	"github.com/Tencent/OLD-MONKEY/internal/handler/session"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/mcp"
+	"github.com/Tencent/OLD-MONKEY/internal/models/embedding"
+	"github.com/Tencent/OLD-MONKEY/internal/models/utils/ollama"
+	"github.com/Tencent/OLD-MONKEY/internal/router"
+	"github.com/Tencent/OLD-MONKEY/internal/stream"
+	"github.com/Tencent/OLD-MONKEY/internal/tracing"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 )
 
 // BuildContainer constructs the dependency injection container
@@ -239,10 +239,10 @@ func initRedisClient() (*redis.Client, error) {
 		DB:       db,
 	})
 
-	// 验证连接
+	// 
 	_, err = client.Ping(context.Background()).Result()
 	if err != nil {
-		return nil, fmt.Errorf("连接Redis失败: %w", err)
+		return nil, fmt.Errorf("Redis: %w", err)
 	}
 
 	return client, nil
@@ -271,20 +271,34 @@ func initDatabase(cfg *config.Config) (*gorm.DB, error) {
 	switch os.Getenv("DB_DRIVER") {
 	case "postgres":
 		// DSN for GORM (key-value format)
-		gormDSN := fmt.Sprintf(
-			"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
-			os.Getenv("DB_HOST"),
-			os.Getenv("DB_PORT"),
-			os.Getenv("DB_USER"),
-			os.Getenv("DB_PASSWORD"),
-			os.Getenv("DB_NAME"),
-			"disable",
-		)
+		// Build DSN conditionally - only include password if it's not empty
+		// Empty password= causes DSN parsing issues with pgx driver
+		dbPassword := os.Getenv("DB_PASSWORD")
+		var gormDSN string
+		if dbPassword != "" {
+			gormDSN = fmt.Sprintf(
+				"host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
+				os.Getenv("DB_HOST"),
+				os.Getenv("DB_PORT"),
+				os.Getenv("DB_USER"),
+				dbPassword,
+				os.Getenv("DB_NAME"),
+				"disable",
+			)
+		} else {
+			gormDSN = fmt.Sprintf(
+				"host=%s port=%s user=%s dbname=%s sslmode=%s",
+				os.Getenv("DB_HOST"),
+				os.Getenv("DB_PORT"),
+				os.Getenv("DB_USER"),
+				os.Getenv("DB_NAME"),
+				"disable",
+			)
+		}
 		dialector = postgres.Open(gormDSN)
 
 		// DSN for golang-migrate (URL format)
 		// URL-encode password to handle special characters like !@#
-		dbPassword := os.Getenv("DB_PASSWORD")
 		encodedPassword := url.QueryEscape(dbPassword)
 
 		// Check if postgres is in RETRIEVE_DRIVER to determine skip_embedding
@@ -295,15 +309,27 @@ func initDatabase(cfg *config.Config) (*gorm.DB, error) {
 		}
 		logger.Infof(context.Background(), "Skip embedding: %s", skipEmbedding)
 
-		migrateDSN = fmt.Sprintf(
-			"postgres://%s:%s@%s:%s/%s?sslmode=disable&options=-c%%20app.skip_embedding=%s",
-			os.Getenv("DB_USER"),
-			encodedPassword, // Use encoded password
-			os.Getenv("DB_HOST"),
-			os.Getenv("DB_PORT"),
-			os.Getenv("DB_NAME"),
-			skipEmbedding,
-		)
+		// Build migration DSN - handle empty password
+		if dbPassword != "" {
+			migrateDSN = fmt.Sprintf(
+				"postgres://%s:%s@%s:%s/%s?sslmode=disable&options=-c%%20app.skip_embedding=%s",
+				os.Getenv("DB_USER"),
+				encodedPassword,
+				os.Getenv("DB_HOST"),
+				os.Getenv("DB_PORT"),
+				os.Getenv("DB_NAME"),
+				skipEmbedding,
+			)
+		} else {
+			migrateDSN = fmt.Sprintf(
+				"postgres://%s@%s:%s/%s?sslmode=disable&options=-c%%20app.skip_embedding=%s",
+				os.Getenv("DB_USER"),
+				os.Getenv("DB_HOST"),
+				os.Getenv("DB_PORT"),
+				os.Getenv("DB_NAME"),
+				skipEmbedding,
+			)
+		}
 
 		// Debug log (don't log password)
 		logger.Infof(context.Background(), "DB Config: user=%s host=%s port=%s dbname=%s",

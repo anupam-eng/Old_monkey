@@ -11,17 +11,18 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
 	"github.com/ollama/ollama/api"
 )
 
 // OllamaService manages Ollama service
 type OllamaService struct {
-	client      *api.Client
-	baseURL     string
-	mu          sync.Mutex
-	isAvailable bool
-	isOptional  bool // Added: marks if Ollama service is optional
+	client       *api.Client
+	remoteClient *api.Client // PATCH: Remote client for RunPod (Hybrid setup)
+	baseURL      string
+	mu           sync.Mutex
+	isAvailable  bool
+	isOptional   bool // Added: marks if Ollama service is optional
 }
 
 // GetOllamaService gets Ollama service instance (singleton pattern)
@@ -43,6 +44,19 @@ func GetOllamaService() (*OllamaService, error) {
 	// Create official client
 	client := api.NewClient(parsedURL, http.DefaultClient)
 
+	// PATCH: Initialize Remote Client if configured
+	var remoteClient *api.Client
+	remoteURL := os.Getenv("INIT_LLM_MODEL_BASE_URL")
+	if remoteURL != "" {
+		logger.GetLogger(context.Background()).Infof("Initializing Remote Client for RunPod at: %s", remoteURL)
+		parsedRemote, err := url.Parse(remoteURL)
+		if err == nil {
+			remoteClient = api.NewClient(parsedRemote, http.DefaultClient)
+		} else {
+			logger.GetLogger(context.Background()).Errorf("Invalid Remote URL: %v", err)
+		}
+	}
+
 	// Check if Ollama is set as optional
 	isOptional := false
 	if os.Getenv("OLLAMA_OPTIONAL") == "true" {
@@ -51,9 +65,10 @@ func GetOllamaService() (*OllamaService, error) {
 	}
 
 	service := &OllamaService{
-		client:     client,
-		baseURL:    baseURL,
-		isOptional: isOptional,
+		client:       client,
+		remoteClient: remoteClient,
+		baseURL:      baseURL,
+		isOptional:   isOptional,
 	}
 
 	return service, nil
@@ -73,6 +88,13 @@ func (s *OllamaService) StartService(ctx context.Context) error {
 		// If configured as optional, don't return an error
 		if s.isOptional {
 			logger.GetLogger(ctx).Info("ollama service set as optional, will continue running the application")
+			return nil
+		}
+
+		// Fallback: If INIT_LLM_MODEL_NAME is set, assume we are using a compatible external service
+		if os.Getenv("INIT_LLM_MODEL_NAME") != "" {
+			logger.GetLogger(ctx).Warn("Ollama heartbeat failed but INIT_LLM_MODEL_NAME is set; pretending service is available.")
+			s.isAvailable = true
 			return nil
 		}
 
@@ -183,6 +205,14 @@ func (s *OllamaService) EnsureModelAvailable(ctx context.Context, modelName stri
 		return nil
 	}
 
+	// PATCH: If model matches configured INIT_LLM_MODEL_NAME, skip check and pull
+	// This prevents trying to pull a remote RunPod model from local Ollama
+	initModel := os.Getenv("INIT_LLM_MODEL_NAME")
+	if initModel != "" && modelName == initModel {
+		logger.GetLogger(ctx).Infof("Skipping simple availability check for INIT_LLM_MODEL_NAME: %s", modelName)
+		return nil
+	}
+
 	available, err := s.IsModelAvailable(ctx, modelName)
 	if err != nil {
 		if s.isOptional {
@@ -258,8 +288,14 @@ type OllamaModelInfo struct {
 
 // ListModels lists all available models with basic info (names only)
 func (s *OllamaService) ListModels(ctx context.Context) ([]string, error) {
+	initModel := os.Getenv("INIT_LLM_MODEL_NAME")
 	listResp, err := s.client.List(ctx)
 	if err != nil {
+		// Fallback: If listing fails (e.g., using OpenAI compatible endpoint), use configured INIT_LLM_MODEL_NAME
+		if initModel != "" {
+			logger.GetLogger(ctx).Warnf("Failed to list models from Ollama, using fallback INIT_LLM_MODEL_NAME: %s", initModel)
+			return []string{initModel}, nil
+		}
 		return nil, fmt.Errorf("failed to get model list: %w", err)
 	}
 
@@ -268,13 +304,40 @@ func (s *OllamaService) ListModels(ctx context.Context) ([]string, error) {
 		modelNames[i] = model.Name
 	}
 
+	// PATCH: Ensure configured INIT_LLM_MODEL_NAME is always in the list (for hybrid setup)
+	if initModel != "" {
+		found := false
+		for _, name := range modelNames {
+			if name == initModel {
+				found = true
+				break
+			}
+		}
+		if !found {
+			modelNames = append(modelNames, initModel)
+		}
+	}
+
 	return modelNames, nil
 }
 
 // ListModelsDetailed lists all available models with detailed information
 func (s *OllamaService) ListModelsDetailed(ctx context.Context) ([]OllamaModelInfo, error) {
+	initModel := os.Getenv("INIT_LLM_MODEL_NAME")
 	listResp, err := s.client.List(ctx)
 	if err != nil {
+		// Fallback: If listing fails (e.g., using OpenAI compatible endpoint), use configured INIT_LLM_MODEL_NAME
+		if initModel != "" {
+			logger.GetLogger(ctx).Warnf("Failed to list models from Ollama, using fallback INIT_LLM_MODEL_NAME: %s", initModel)
+			return []OllamaModelInfo{
+				{
+					Name:       initModel,
+					Size:       0,
+					Digest:     "fallback-digest",
+					ModifiedAt: time.Now(),
+				},
+			}, nil
+		}
 		return nil, fmt.Errorf("failed to get model list: %w", err)
 	}
 	jsonData, err := json.Marshal(listResp.Models)
@@ -290,6 +353,25 @@ func (s *OllamaService) ListModelsDetailed(ctx context.Context) ([]OllamaModelIn
 			Size:       model.Size,
 			Digest:     model.Digest,
 			ModifiedAt: model.ModifiedAt,
+		}
+	}
+
+	// PATCH: Ensure configured INIT_LLM_MODEL_NAME is always in the list (for hybrid setup)
+	if initModel != "" {
+		found := false
+		for _, m := range models {
+			if m.Name == initModel {
+				found = true
+				break
+			}
+		}
+		if !found {
+			models = append(models, OllamaModelInfo{
+				Name:       initModel,
+				Size:       0,
+				Digest:     "hybrid-mock",
+				ModifiedAt: time.Now(),
+			})
 		}
 	}
 
@@ -323,6 +405,14 @@ func (s *OllamaService) Chat(ctx context.Context, req *api.ChatRequest, fn api.C
 		return err
 	}
 
+	// PATCH: Hybrid Routing
+	// If the model matches INIT_LLM_MODEL_NAME and we have a remote client, use it.
+	initModel := os.Getenv("INIT_LLM_MODEL_NAME")
+	if initModel != "" && req.Model == initModel && s.remoteClient != nil {
+		logger.GetLogger(ctx).Infof("Routing Chat request for %s to Remote RunPod", req.Model)
+		return s.remoteClient.Chat(ctx, req, fn)
+	}
+
 	// Use official client Chat method
 	return s.client.Chat(ctx, req, fn)
 }
@@ -342,6 +432,14 @@ func (s *OllamaService) Generate(ctx context.Context, req *api.GenerateRequest, 
 	// First check if service is available
 	if err := s.StartService(ctx); err != nil {
 		return err
+	}
+
+	// PATCH: Hybrid Routing
+	// If the model matches INIT_LLM_MODEL_NAME and we have a remote client, use it.
+	initModel := os.Getenv("INIT_LLM_MODEL_NAME")
+	if initModel != "" && req.Model == initModel && s.remoteClient != nil {
+		logger.GetLogger(ctx).Infof("Routing Generate request for %s to Remote RunPod", req.Model)
+		return s.remoteClient.Generate(ctx, req, fn)
 	}
 
 	// Use official client Generate method

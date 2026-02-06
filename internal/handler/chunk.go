@@ -3,12 +3,12 @@ package handler
 import (
 	"net/http"
 
-	"github.com/Tencent/WeKnora/internal/application/service"
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/application/service"
+	"github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
+	secutils "github.com/Tencent/OLD-MONKEY/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -23,15 +23,15 @@ func NewChunkHandler(service interfaces.ChunkService) *ChunkHandler {
 }
 
 // GetChunkByIDOnly godoc
-// @Summary      通过ID获取分块
-// @Description  仅通过分块ID获取分块详情（不需要knowledge_id）
-// @Tags         分块管理
+// @Summary      ID
+// @Description  ID（knowledge_id）
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id   path      string  true  "分块ID"
-// @Success      200  {object}  map[string]interface{}  "分块详情"
-// @Failure      400  {object}  errors.AppError         "请求参数错误"
-// @Failure      404  {object}  errors.AppError         "分块不存在"
+// @Param        id   path      string  true  "ID"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      400  {object}  errors.AppError         ""
+// @Failure      404  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /chunks/by-id/{id} [get]
@@ -80,7 +80,7 @@ func (h *ChunkHandler) GetChunkByIDOnly(c *gin.Context) {
 		return
 	}
 
-	// 对 chunk 内容进行安全清理
+	//  chunk 
 	if chunk.Content != "" {
 		chunk.Content = secutils.SanitizeForDisplay(chunk.Content)
 	}
@@ -92,16 +92,16 @@ func (h *ChunkHandler) GetChunkByIDOnly(c *gin.Context) {
 }
 
 // ListKnowledgeChunks godoc
-// @Summary      获取知识分块列表
-// @Description  获取指定知识下的所有分块列表，支持分页
-// @Tags         分块管理
+// @Summary      
+// @Description  ，
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        knowledge_id  path      string  true   "知识ID"
-// @Param        page          query     int     false  "页码"  default(1)
-// @Param        page_size     query     int     false  "每页数量"  default(10)
-// @Success      200           {object}  map[string]interface{}  "分块列表"
-// @Failure      400           {object}  errors.AppError         "请求参数错误"
+// @Param        knowledge_id  path      string  true   "ID"
+// @Param        page          query     int     false  ""  default(1)
+// @Param        page_size     query     int     false  ""  default(10)
+// @Success      200           {object}  map[string]interface{}  ""
+// @Failure      400           {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /chunks/{knowledge_id} [get]
@@ -143,7 +143,7 @@ func (h *ChunkHandler) ListKnowledgeChunks(c *gin.Context) {
 		return
 	}
 
-	// 对 chunk 内容进行安全清理
+	//  chunk 
 	for _, chunk := range result.Data.([]*types.Chunk) {
 		if chunk.Content != "" {
 			chunk.Content = secutils.SanitizeForDisplay(chunk.Content)
@@ -226,17 +226,17 @@ func (h *ChunkHandler) validateAndGetChunk(c *gin.Context) (*types.Chunk, string
 }
 
 // UpdateChunk godoc
-// @Summary      更新分块
-// @Description  更新指定分块的内容和属性
-// @Tags         分块管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        knowledge_id  path      string              true  "知识ID"
-// @Param        id            path      string              true  "分块ID"
-// @Param        request       body      UpdateChunkRequest  true  "更新请求"
-// @Success      200           {object}  map[string]interface{}  "更新后的分块"
-// @Failure      400           {object}  errors.AppError         "请求参数错误"
-// @Failure      404           {object}  errors.AppError         "分块不存在"
+// @Param        knowledge_id  path      string              true  "ID"
+// @Param        id            path      string              true  "ID"
+// @Param        request       body      UpdateChunkRequest  true  ""
+// @Success      200           {object}  map[string]interface{}  ""
+// @Failure      400           {object}  errors.AppError         ""
+// @Failure      404           {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /chunks/{knowledge_id}/{id} [put]
@@ -279,16 +279,16 @@ func (h *ChunkHandler) UpdateChunk(c *gin.Context) {
 }
 
 // DeleteChunk godoc
-// @Summary      删除分块
-// @Description  删除指定的分块
-// @Tags         分块管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        knowledge_id  path      string  true  "知识ID"
-// @Param        id            path      string  true  "分块ID"
-// @Success      200           {object}  map[string]interface{}  "删除成功"
-// @Failure      400           {object}  errors.AppError         "请求参数错误"
-// @Failure      404           {object}  errors.AppError         "分块不存在"
+// @Param        knowledge_id  path      string  true  "ID"
+// @Param        id            path      string  true  "ID"
+// @Success      200           {object}  map[string]interface{}  ""
+// @Failure      400           {object}  errors.AppError         ""
+// @Failure      404           {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /chunks/{knowledge_id}/{id} [delete]
@@ -316,14 +316,14 @@ func (h *ChunkHandler) DeleteChunk(c *gin.Context) {
 }
 
 // DeleteChunksByKnowledgeID godoc
-// @Summary      删除知识下所有分块
-// @Description  删除指定知识下的所有分块
-// @Tags         分块管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        knowledge_id  path      string  true  "知识ID"
-// @Success      200           {object}  map[string]interface{}  "删除成功"
-// @Failure      400           {object}  errors.AppError         "请求参数错误"
+// @Param        knowledge_id  path      string  true  "ID"
+// @Success      200           {object}  map[string]interface{}  ""
+// @Failure      400           {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /chunks/{knowledge_id} [delete]
@@ -353,16 +353,16 @@ func (h *ChunkHandler) DeleteChunksByKnowledgeID(c *gin.Context) {
 }
 
 // DeleteGeneratedQuestion godoc
-// @Summary      删除生成的问题
-// @Description  删除分块中生成的问题
-// @Tags         分块管理
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string                       true  "分块ID"
-// @Param        request  body      object{question_id=string}   true  "问题ID"
-// @Success      200      {object}  map[string]interface{}       "删除成功"
-// @Failure      400      {object}  errors.AppError              "请求参数错误"
-// @Failure      404      {object}  errors.AppError              "分块不存在"
+// @Param        id       path      string                       true  "ID"
+// @Param        request  body      object{question_id=string}   true  "ID"
+// @Success      200      {object}  map[string]interface{}       ""
+// @Failure      400      {object}  errors.AppError              ""
+// @Failure      404      {object}  errors.AppError              ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /chunks/by-id/{id}/questions [delete]

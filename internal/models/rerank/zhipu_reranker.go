@@ -8,7 +8,7 @@ import (
 	"io"
 	"net/http"
 
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
 )
 
 // ZhipuReranker implements a reranking system based on Zhipu AI models

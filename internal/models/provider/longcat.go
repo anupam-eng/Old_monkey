@@ -3,21 +3,21 @@ package provider
 import (
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 const (
 	LongCatBaseURL = "https://api.longcat.chat/openai/v1"
 )
 
-// LongCatProvider 实现 LongCat AI 的 Provider 接口
+// LongCatProvider  LongCat AI  Provider 
 type LongCatProvider struct{}
 
 func init() {
 	Register(&LongCatProvider{})
 }
 
-// Info 返回 LongCat provider 的元数据
+// Info  LongCat provider 
 func (p *LongCatProvider) Info() ProviderInfo {
 	return ProviderInfo{
 		Name:        ProviderLongCat,
@@ -33,7 +33,7 @@ func (p *LongCatProvider) Info() ProviderInfo {
 	}
 }
 
-// ValidateConfig 验证 LongCat provider 配置
+// ValidateConfig  LongCat provider 
 func (p *LongCatProvider) ValidateConfig(config *Config) error {
 	if config.BaseURL == "" {
 		return fmt.Errorf("base URL is required for LongCat provider")

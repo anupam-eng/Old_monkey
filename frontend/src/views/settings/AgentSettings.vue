@@ -6,15 +6,15 @@
         <p class="section-description">{{ $t('conversationSettings.description') }}</p>
         <div class="global-config-notice">
           <t-icon name="info-circle" />
-          <span>这些是全局默认配置，新建智能体时会继承这些设置。您也可以在智能体列表中单独配置每个智能体。</span>
+          <span>，。。</span>
         </div>
       </div>
 
       <t-tabs v-model="activeTab" class="conversation-tabs">
-      <!-- Agent 模式设置 Tab -->
+      <!-- Agent  Tab -->
       <t-tab-panel value="agent" :label="$t('conversationSettings.agentMode')">
         <div class="tab-content">
-          <!-- Agent 状态显示 -->
+          <!-- Agent  -->
           <div class="agent-status-row">
         <div class="status-label">
           <label>{{ $t('agentSettings.status.label') }}</label>
@@ -48,7 +48,7 @@
         </div>
       </div>
 
-          <!-- 模型推荐提示 -->
+          <!--  -->
           <div class="model-recommendation-box">
             <div class="recommendation-header">
               <t-icon name="info-circle" class="recommendation-icon" />
@@ -61,7 +61,7 @@
 
           <div class="settings-group">
 
-      <!-- 最大迭代次数 -->
+      <!--  -->
       <div class="setting-row">
         <div class="setting-info">
           <label>{{ $t('agentSettings.maxIterations.label') }}</label>
@@ -83,7 +83,7 @@
         </div>
       </div>
 
-      <!-- 温度参数 -->
+      <!--  -->
       <div class="setting-row">
         <div class="setting-info">
           <label>{{ $t('agentSettings.temperature.label') }}</label>
@@ -105,7 +105,7 @@
         </div>
       </div>
 
-      <!-- 允许的工具 -->
+      <!--  -->
       <div class="setting-row vertical">
         <div class="setting-info">
           <label>{{ $t('agentSettings.allowedTools.label') }}</label>
@@ -133,7 +133,7 @@
         </div>
       </div>
 
-      <!-- 系统 Prompt -->
+      <!--  Prompt -->
       <div class="setting-row vertical">
         <div class="setting-info">
           <label>{{ $t('agentSettings.systemPrompt.label') }}</label>
@@ -161,7 +161,7 @@
             </t-button>
           </div>
           <p class="prompt-tab-hint">
-            {{ $t('agentSettings.systemPrompt.tabHint') }}（留空则使用系统默认，使用 {{web_search_status}} 占位符动态控制网络搜索行为）
+            {{ $t('agentSettings.systemPrompt.tabHint') }} (leave empty to use the system default; use the placeholder \{\{web_search_status\}\} to dynamically control web search behavior)
           </p>
           <div class="system-prompt-tabs">
             <div class="prompt-textarea-wrapper textarea-with-template">
@@ -183,7 +183,7 @@
               />
             </div>
           </div>
-          <!-- 占位符提示下拉框 -->
+          <!--  -->
           <teleport to="body">
             <div
               v-if="showPlaceholderPopup && filteredPlaceholders.length > 0"
@@ -213,15 +213,15 @@
       </div>
       </t-tab-panel>
 
-      <!-- 普通模式设置 Tab -->
+      <!--  Tab -->
       <t-tab-panel value="normal" :label="$t('conversationSettings.normalMode')">
         <div class="tab-content">
           <div class="settings-group">
-            <!-- System Prompt（普通模式，自定义开关） -->
+            <!-- System Prompt（，） -->
             <div class="setting-row vertical">
               <div class="setting-info">
                 <label>{{ $t('conversationSettings.systemPrompt.label') }}</label>
-                <p class="desc">{{ $t('conversationSettings.systemPrompt.desc') }}（留空则使用系统默认）</p>
+                <p class="desc">{{ $t('conversationSettings.systemPrompt.desc') }}（）</p>
               </div>
               <div class="setting-control full-width">
                 <div class="prompt-textarea-wrapper textarea-with-template">
@@ -242,11 +242,11 @@
               </div>
             </div>
 
-            <!-- Context Template（普通模式） -->
+            <!-- Context Template（） -->
             <div class="setting-row vertical">
               <div class="setting-info">
                 <label>{{ $t('conversationSettings.contextTemplate.label') }}</label>
-                <p class="desc">{{ $t('conversationSettings.contextTemplate.desc') }}（留空则使用系统默认）</p>
+                <p class="desc">{{ $t('conversationSettings.contextTemplate.desc') }}（）</p>
               </div>
               <div class="setting-control full-width">
                 <div class="prompt-textarea-wrapper textarea-with-template">
@@ -279,7 +279,7 @@
       </div>
 
       <div class="settings-group">
-        <!-- 默认大模型（对话/总结模型） -->
+        <!-- （/） -->
         <div class="setting-row">
           <div class="setting-info">
             <label>{{ $t('conversationSettings.models.chatGroupLabel') }}</label>
@@ -311,7 +311,7 @@
           </div>
         </div>
 
-        <!-- 默认 ReRank 模型 -->
+        <!--  ReRank  -->
         <div class="setting-row">
           <div class="setting-info">
             <label>{{ $t('conversationSettings.models.rerankGroupLabel') }}</label>
@@ -474,7 +474,7 @@
             />
           </div>
         </div>
-        <!-- 开启问题改写 -->
+        <!--  -->
         <div class="setting-row">
           <div class="setting-info">
             <label>{{ $t('conversationSettings.enableRewrite.label') }}</label>
@@ -489,7 +489,7 @@
           </div>
         </div>
 
-        <!-- 改写 Prompt：仅在开启改写时展示 -->
+        <!--  Prompt： -->
         <div v-if="localEnableRewrite" class="setting-row vertical">
           <div class="setting-info">
             <label>{{ $t('conversationSettings.rewritePrompt.system') }}</label>
@@ -532,7 +532,7 @@
           </div>
         </div>
 
-        <!-- 兜底策略 -->
+        <!--  -->
         <div class="setting-row">
           <div class="setting-info">
             <label>{{ $t('conversationSettings.fallbackStrategy.label') }}</label>
@@ -546,7 +546,7 @@
           </div>
         </div>
 
-        <!-- 固定兜底回复：仅在选择固定回复时展示 -->
+        <!-- ： -->
         <div v-if="localFallbackStrategy === 'fixed'" class="setting-row vertical">
           <div class="setting-info">
             <label>{{ $t('conversationSettings.fallbackResponse.label') }}</label>
@@ -568,7 +568,7 @@
           </div>
         </div>
 
-        <!-- 兜底 Prompt：仅在选择"交给模型继续生成"时展示 -->
+        <!--  Prompt："" -->
         <div v-else-if="localFallbackStrategy === 'model'" class="setting-row vertical">
           <div class="setting-info">
             <label>{{ $t('conversationSettings.fallbackPrompt.label') }}</label>
@@ -590,7 +590,7 @@
           </div>
         </div>
 
-        <!-- 普通模式生成参数：Temperature -->
+        <!-- ：Temperature -->
         <div class="setting-row">
           <div class="setting-info">
             <label>{{ $t('conversationSettings.temperature.label') }}</label>
@@ -612,7 +612,7 @@
           </div>
         </div>
 
-        <!-- 普通模式生成参数：Max Tokens -->
+        <!-- ：Max Tokens -->
         <div class="setting-row">
           <div class="setting-info">
             <label>{{ $t('conversationSettings.maxTokens.label') }}</label>
@@ -646,18 +646,18 @@ import { getAgentConfig, updateAgentConfig, getConversationConfig, updateConvers
 import PromptTemplateSelector from '@/components/PromptTemplateSelector.vue'
 
 const props = defineProps<{
-  // 来自外部设置弹窗的子菜单 key: 'modes' | 'models' | 'thresholds' | 'advanced'
+  //  key: 'modes' | 'models' | 'thresholds' | 'advanced'
   activeSubSection?: string
 }>()
 
-// 当前子页面（模式、模型、阈值、高级）
+// （、、、）
 const activeSection = computed(() => props.activeSubSection || 'modes')
 
 const settingsStore = useSettingsStore()
 const router = useRouter()
 const { t } = useI18n()
 
-// Tab 状态
+// Tab 
 const activeTab = ref('agent')
 
 const getDefaultConversationConfig = (): ConversationConfig => ({
@@ -691,16 +691,16 @@ const conversationConfig = ref<ConversationConfig>(getDefaultConversationConfig(
 const conversationConfigLoaded = ref(false)
 const conversationSaving = ref(false)
 
-// Agent 模式本地状态
+// Agent 
 const localMaxIterations = ref(5)
 const localTemperature = ref(0.7)
 const localAllowedTools = ref<string[]>([])
 
-// 统一系统提示词
+// 
 const localSystemPrompt = ref('')
 let savedSystemPrompt = ''
 
-// 普通模式本地状态
+// 
 const localContextTemplate = ref('')
 const localSystemPromptNormal = ref('')
 const localTemperatureNormal = ref(0.3)
@@ -776,7 +776,7 @@ const saveConversationConfig = async (partial: Partial<ConversationConfig>, toas
       MessagePlugin.success(toastMessage)
     }
   } catch (error) {
-    console.error('保存对话配置失败:', error)
+    console.error(':', error)
     MessagePlugin.error(getErrorMessage(error))
     throw error
   } finally {
@@ -784,7 +784,7 @@ const saveConversationConfig = async (partial: Partial<ConversationConfig>, toas
   }
 }
 
-// 计算 Agent 是否就绪
+//  Agent 
 const isAgentReady = computed(() => {
   return (
     localAllowedTools.value.length > 0 &&
@@ -804,7 +804,7 @@ const buildAgentConfigPayload = (overrides: Partial<AgentConfig> = {}): AgentCon
   ...overrides,
 })
 
-// 是否缺少模型配置
+// 
 const needsModelConfig = computed(() => {
   return (
     (!localSummaryModelId.value || localSummaryModelId.value.trim() === '') ||
@@ -812,7 +812,7 @@ const needsModelConfig = computed(() => {
   )
 })
 
-// Agent 状态提示消息
+// Agent 
 const agentStatusMessage = computed(() => {
   const missing: string[] = []
   
@@ -835,7 +835,7 @@ const agentStatusMessage = computed(() => {
   return t('agentSettings.status.pleaseConfigure', { items: missing.join('、') })
 })
 
-// 跳转到模型配置
+// 
 const handleGoToModelSettings = () => {
   router.push('/platform/settings')
 
@@ -854,14 +854,14 @@ const handleGoToModelSettings = () => {
   }, 100)
 }
 
-// 模型列表状态
+// 
 const chatModels = ref<ModelConfig[]>([])
 const rerankModels = ref<ModelConfig[]>([])
 const loadingModels = ref(false)
 
-// 可用工具列表
+// 
 const availableTools = ref<ToolDefinition[]>([])
-// 可用占位符列表
+// 
 const availablePlaceholders = ref<PlaceholderDefinition[]>([])
 const displayAllowedTools = computed(() => {
   return localAllowedTools.value.map(name => {
@@ -874,55 +874,55 @@ const displayAllowedTools = computed(() => {
   })
 })
 
-// 配置加载状态
+// 
 const loadingConfig = ref(false)
-const configLoaded = ref(false) // 防止重复加载
-const isInitializing = ref(true) // 标记是否正在初始化，防止初始化时触发保存
+const configLoaded = ref(false) // 
+const isInitializing = ref(true) // ，
 
-// 恢复默认 Prompt 的加载状态
+//  Prompt 
 const isResettingPrompt = ref(false)
 
-// 占位符提示相关状态
+// 
 const promptTextareaRef = ref<any>(null)
 const showPlaceholderPopup = ref(false)
 const selectedPlaceholderIndex = ref(0)
 let placeholderPopupTimer: any = null
-const placeholderPrefix = ref('') // 当前输入的前缀，用于过滤
-const popupStyle = ref({ top: '0px', left: '0px' }) // 提示框位置
+const placeholderPrefix = ref('') // ，
+const popupStyle = ref({ top: '0px', left: '0px' }) // 
 
-// 设置 textarea 原生事件监听器
+//  textarea 
 const setupTextareaEventListeners = () => {
   nextTick(() => {
     const textarea = getTextareaElement()
     if (textarea) {
-      // 添加原生 keydown 事件监听（使用 capture 阶段，确保优先处理）
+      //  keydown （ capture ，）
       textarea.addEventListener('keydown', (e: KeyboardEvent) => {
-        // 如果正在显示占位符提示，优先处理占位符相关的按键
+        // ，
         if (showPlaceholderPopup.value && filteredPlaceholders.value.length > 0) {
           if (e.key === 'ArrowDown') {
-            // 下箭头选择下一个
+            // 
             e.preventDefault()
             e.stopPropagation()
             e.stopImmediatePropagation()
             if (selectedPlaceholderIndex.value < filteredPlaceholders.value.length - 1) {
               selectedPlaceholderIndex.value++
             } else {
-              selectedPlaceholderIndex.value = 0 // 循环到第一个
+              selectedPlaceholderIndex.value = 0 // 
             }
             return
           } else if (e.key === 'ArrowUp') {
-            // 上箭头选择上一个
+            // 
             e.preventDefault()
             e.stopPropagation()
             e.stopImmediatePropagation()
             if (selectedPlaceholderIndex.value > 0) {
               selectedPlaceholderIndex.value--
             } else {
-              selectedPlaceholderIndex.value = filteredPlaceholders.value.length - 1 // 循环到最后一个
+              selectedPlaceholderIndex.value = filteredPlaceholders.value.length - 1 // 
             }
             return
           } else if (e.key === 'Enter') {
-            // Enter 键插入选中的占位符
+            // Enter 
             e.preventDefault()
             e.stopPropagation()
             e.stopImmediatePropagation()
@@ -932,7 +932,7 @@ const setupTextareaEventListeners = () => {
             }
             return
           } else if (e.key === 'Escape') {
-            // ESC 键关闭提示
+            // ESC 
             e.preventDefault()
             e.stopPropagation()
             e.stopImmediatePropagation()
@@ -942,21 +942,21 @@ const setupTextareaEventListeners = () => {
           }
         }
         
-        // 如果按下的是 { 键
+        //  { 
         if (e.key === '{') {
-          // 清除之前的定时器
+          // 
           if (placeholderPopupTimer) {
             clearTimeout(placeholderPopupTimer)
           }
           
-          // 延迟检查，等待输入完成（连续输入两个 {）
+          // ，（ {）
           placeholderPopupTimer = setTimeout(() => {
             checkAndShowPlaceholderPopup()
           }, 150)
         }
-      }, true) // 使用 capture 阶段
+      }, true) //  capture 
       
-      // 添加原生 input 事件监听（作为备用）
+      //  input （）
       textarea.addEventListener('input', () => {
         if (placeholderPopupTimer) {
           clearTimeout(placeholderPopupTimer)
@@ -969,7 +969,7 @@ const setupTextareaEventListeners = () => {
   })
 }
 
-// 获取 textarea 元素的辅助函数
+//  textarea 
 const getTextareaElement = (): HTMLTextAreaElement | null => {
   if (promptTextareaRef.value) {
     if (promptTextareaRef.value.$el) {
@@ -979,14 +979,14 @@ const getTextareaElement = (): HTMLTextAreaElement | null => {
     }
   }
   
-  // 如果还是找不到，尝试通过 DOM 查找
+  // ， DOM 
   const wrapper = document.querySelector('.setting-control.full-width')
   return wrapper?.querySelector('textarea') || null
 }
 
-// 初始化加载
+// 
 onMounted(async () => {
-  // 防止重复加载
+  // 
   if (configLoaded.value) return
   
   loadingConfig.value = true
@@ -994,13 +994,13 @@ onMounted(async () => {
   isInitializing.value = true
   
   try {
-    // 从后台加载配置
+    // 
     const res = await getAgentConfig()
     const config = res.data
     
-    // 更新本地状态（在初始化期间，不会触发保存）
+    // （，）
     localMaxIterations.value = config.max_iterations
-    lastSavedValue = config.max_iterations // 初始化时记录已保存的值
+    lastSavedValue = config.max_iterations // 
     localTemperature.value = config.temperature
     localAllowedTools.value = config.allowed_tools || []
     const systemPrompt = config.system_prompt || ''
@@ -1009,15 +1009,15 @@ onMounted(async () => {
     availableTools.value = config.available_tools || []
     availablePlaceholders.value = config.available_placeholders || []
     
-    // 调试信息
-    console.log('加载的占位符列表:', availablePlaceholders.value)
+    // 
+    console.log(':', availablePlaceholders.value)
     
-    // 统一加载所有模型（只调用一次API）
+    // （API）
       await loadAllModels()
     
-    // 同步到store（只更新本地存储，不触发API保存）
-    // 注意：不自动设置 isAgentEnabled，保持用户之前的选择
-    // enabled 状态应该由用户手动控制，而不是根据配置自动设置
+    // store（，API）
+    // ： isAgentEnabled，
+    // enabled ，
     settingsStore.updateAgentConfig({
       maxIterations: config.max_iterations,
       temperature: config.temperature,
@@ -1025,7 +1025,7 @@ onMounted(async () => {
       system_prompt: systemPrompt,
     })
 
-    // 加载普通模式配置
+    // 
     if (!conversationConfigLoaded.value) {
       try {
         const convRes = await getConversationConfig()
@@ -1033,37 +1033,37 @@ onMounted(async () => {
         conversationConfigLoaded.value = true
         syncConversationLocals()
       } catch (error) {
-        console.error('加载普通模式配置失败:', error)
-        // 使用默认值
+        console.error(':', error)
+        // 
         conversationConfigLoaded.value = true
       }
     }
     
-    // 等待下一个 tick，确保所有响应式更新完成
+    //  tick，
     await nextTick()
-    // 再等待一帧，确保所有事件监听器都已设置好
+    // ，
     requestAnimationFrame(() => {
-      // 初始化完成，现在可以允许保存操作
+      // ，
       isInitializing.value = false
       
-      // 设置原生事件监听器（作为备用方案）
+      // （）
       setupTextareaEventListeners()
     })
   } catch (error) {
-    console.error('加载Agent配置失败:', error)
-    MessagePlugin.error('加载Agent配置失败')
-    configLoaded.value = false // 加载失败时重置标记，允许重试
+    console.error('Agent:', error)
+    MessagePlugin.error('Agent')
+    configLoaded.value = false // ，
     
-    // 失败时从store加载
+    // store
     localMaxIterations.value = settingsStore.agentConfig.maxIterations
     localTemperature.value = settingsStore.agentConfig.temperature
   } finally {
     loadingConfig.value = false
-    isInitializing.value = false // 确保初始化完成，即使失败也要允许后续操作
+    isInitializing.value = false // ，
   }
 })
 
-// 错误码到错误消息的映射
+// 
 const getErrorMessage = (error: any): string => {
   const errorCode = error?.response?.data?.error?.code
   const errorMessage = error?.response?.data?.error?.message
@@ -1084,36 +1084,36 @@ const getErrorMessage = (error: any): string => {
   }
 }
 
-// 防抖定时器
+// 
 let maxIterationsDebounceTimer: any = null
-// 上次保存的值，用于避免重复保存相同值
+// ，
 let lastSavedValue: number | null = null
 
-// 处理最大迭代次数变化（防抖版本，点击和拖动都使用这个）
+// （，）
 const handleMaxIterationsChangeDebounced = (value: number) => {
-  // 如果正在初始化，不触发保存
+  // ，
   if (isInitializing.value) return
   
-  // 确保 value 是数字类型
+  //  value 
   const numValue = typeof value === 'number' ? value : Number(value)
   if (isNaN(numValue)) {
     console.error('Invalid max_iterations value:', value)
     return
   }
   
-  // 如果值没有变化，不保存
+  // ，
   if (lastSavedValue === numValue) {
     return
   }
   
-  // 清除之前的定时器
+  // 
   if (maxIterationsDebounceTimer) {
     clearTimeout(maxIterationsDebounceTimer)
 }
 
-  // 设置新的定时器，300ms 后保存（减少延迟，提升响应速度）
+  // ，300ms （，）
   maxIterationsDebounceTimer = setTimeout(async () => {
-    // 再次检查值是否变化（可能在等待期间值又变了）
+    // （）
     if (lastSavedValue === numValue) {
       maxIterationsDebounceTimer = null
       return
@@ -1123,10 +1123,10 @@ const handleMaxIterationsChangeDebounced = (value: number) => {
     const config = buildAgentConfigPayload({ max_iterations: numValue })
     await updateAgentConfig(config)
       settingsStore.updateAgentConfig({ maxIterations: numValue })
-      lastSavedValue = numValue // 记录已保存的值
+      lastSavedValue = numValue // 
     MessagePlugin.success(t('agentSettings.toasts.iterationsSaved'))
   } catch (error) {
-    console.error('保存失败:', error)
+    console.error(':', error)
     MessagePlugin.error(getErrorMessage(error))
     } finally {
       maxIterationsDebounceTimer = null
@@ -1134,37 +1134,37 @@ const handleMaxIterationsChangeDebounced = (value: number) => {
   }, 300)
 }
 
-// 统一加载所有模型（只调用一次API）
+// （API）
 const loadAllModels = async () => {
-  if (chatModels.value.length > 0 && rerankModels.value.length > 0) return // 已经加载过
+  if (chatModels.value.length > 0 && rerankModels.value.length > 0) return // 
   
   loadingModels.value = true
   try {
     const allModels = await listModels()
-    // 按类型过滤，避免重复调用
+    // ，
     chatModels.value = allModels.filter(m => m.type === 'KnowledgeQA')
     rerankModels.value = allModels.filter(m => m.type === 'Rerank')
   } catch (error) {
-    console.error('加载模型列表失败:', error)
-    MessagePlugin.error('加载模型列表失败')
+  console.error('Failed to load model list:', error)
+  MessagePlugin.error('Failed to load model list')
   } finally {
     loadingModels.value = false
   }
 }
 
-// 加载对话模型列表（已废弃，使用 loadAllModels）
+// （， loadAllModels）
 const loadChatModels = async () => {
   await loadAllModels()
 }
 
-// 加载 Rerank 模型列表（已废弃，使用 loadAllModels）
+//  Rerank （， loadAllModels）
 const loadRerankModels = async () => {
   await loadAllModels()
 }
 
-// 处理温度参数变化
+// 
 const handleTemperatureChange = async (value: number) => {
-  // 如果正在初始化，不触发保存
+  // ，
   if (isInitializing.value) return
   
   try {
@@ -1173,16 +1173,16 @@ const handleTemperatureChange = async (value: number) => {
     settingsStore.updateAgentConfig({ temperature: value })
     MessagePlugin.success(t('agentSettings.toasts.temperatureSaved'))
   } catch (error) {
-    console.error('保存失败:', error)
+    console.error(':', error)
     MessagePlugin.error(getErrorMessage(error))
   }
 }
 
-// 处理系统 Prompt 键盘事件（作为备用，主要逻辑在原生事件监听器中）
+//  Prompt （，）
 const handlePromptKeydown = (e: KeyboardEvent) => {
-  // 如果正在显示占位符提示，且输入的是字母、数字或下划线，实时更新过滤
+  // ，、，
   if (showPlaceholderPopup.value && /^[a-zA-Z0-9_]$/.test(e.key)) {
-    // 延迟检查，等待字符输入完成
+    // ，
     if (placeholderPopupTimer) {
       clearTimeout(placeholderPopupTimer)
     }
@@ -1192,7 +1192,7 @@ const handlePromptKeydown = (e: KeyboardEvent) => {
   }
 }
 
-// 过滤后的占位符列表（根据前缀匹配）
+// （）
 const filteredPlaceholders = computed(() => {
   if (!placeholderPrefix.value) {
     return availablePlaceholders.value
@@ -1204,29 +1204,29 @@ const filteredPlaceholders = computed(() => {
   )
 })
 
-// 计算光标在 textarea 中的像素位置
+//  textarea 
 const calculateCursorPosition = (textarea: HTMLTextAreaElement) => {
   const cursorPos = textarea.selectionStart
   const activePromptValue = getActivePromptRef().value
   const textBeforeCursor = activePromptValue.substring(0, cursorPos)
   
-  // 获取 textarea 的样式和位置
+  //  textarea 
   const style = window.getComputedStyle(textarea)
   const textareaRect = textarea.getBoundingClientRect()
   
-  // 计算行数和当前行的文本
+  // 
   const lines = textBeforeCursor.split('\n')
   const currentLine = lines.length - 1
   const lineText = lines[currentLine] || ''
   
-  // 获取行高
+  // 
   const lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2
   
-  // 获取 padding
+  //  padding
   const paddingTop = parseFloat(style.paddingTop) || 0
   const paddingLeft = parseFloat(style.paddingLeft) || 0
   
-  // 使用 canvas 测量当前行的文本宽度（更准确）
+  //  canvas （）
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('2d')
   let textWidth = 0
@@ -1235,23 +1235,27 @@ const calculateCursorPosition = (textarea: HTMLTextAreaElement) => {
     context.font = `${style.fontSize} ${style.fontFamily}`
     textWidth = context.measureText(lineText).width
   } else {
-    // 回退方案：使用等宽字体估算（Monaco/Menlo 是等宽字体）
-    const charWidth = parseFloat(style.fontSize) * 0.6 // 等宽字体字符宽度约为字体大小的 0.6 倍
+    // ：（Monaco/Menlo ）
+    const charWidth = parseFloat(style.fontSize) * 0.6 //  0.6 
     textWidth = lineText.length * charWidth
   }
   
-  // 计算光标位置的 top（考虑滚动）
+  //  top（）
   const scrollTop = textarea.scrollTop
   const top = textareaRect.top + paddingTop + (currentLine * lineHeight) - scrollTop + lineHeight + 4
   
-  // 计算光标位置的 left（考虑滚动）
+  //  left（）
   const scrollLeft = textarea.scrollLeft
   const left = textareaRect.left + paddingLeft + textWidth - scrollLeft
   
   return { top, left }
 }
 
-// 检查并显示占位符提示
+// Returns the active prompt ref that the placeholder popup should operate on.
+// Today we only support editing the main system prompt.
+const getActivePromptRef = () => localSystemPrompt
+
+// 
 const checkAndShowPlaceholderPopup = () => {
   const textarea = getTextareaElement()
   
@@ -1262,14 +1266,14 @@ const checkAndShowPlaceholderPopup = () => {
   const cursorPos = textarea.selectionStart
   const textBeforeCursor = getActivePromptRef().value.substring(0, cursorPos)
   
-  // 检查是否输入了 {{（从光标位置向前查找最近的 {{）
-  // 需要找到光标前最近的 {{，且中间没有 }}
+  //  {{（ {{）
+  //  {{， }}
   let lastOpenPos = -1
   for (let i = cursorPos - 1; i >= 0; i--) {
     if (i > 0 && textBeforeCursor[i - 1] === '{' && textBeforeCursor[i] === '{') {
-      // 找到了 {{
+      //  {{
       const textAfterOpen = textBeforeCursor.substring(i + 1)
-      // 检查是否已经包含 }}（说明占位符已完成）
+      //  }}（）
       if (!textAfterOpen.includes('}}')) {
         lastOpenPos = i - 1
         break
@@ -1278,24 +1282,24 @@ const checkAndShowPlaceholderPopup = () => {
   }
   
   if (lastOpenPos === -1) {
-    // 没有找到有效的 {{，隐藏提示
+    //  {{，
     showPlaceholderPopup.value = false
     placeholderPrefix.value = ''
     return
   }
   
-  // 获取 {{ 之后到光标位置的内容作为前缀
+  //  {{ 
   const textAfterOpen = textBeforeCursor.substring(lastOpenPos + 2)
   
-  // 更新前缀
+  // 
   placeholderPrefix.value = textAfterOpen
   
-  // 根据前缀过滤占位符
+  // 
   const filtered = filteredPlaceholders.value
   
   if (filtered.length > 0) {
-    // 有匹配的占位符，显示提示
-    // 计算光标位置
+    // ，
+    // 
     nextTick(() => {
       const position = calculateCursorPosition(textarea)
       popupStyle.value = {
@@ -1303,41 +1307,41 @@ const checkAndShowPlaceholderPopup = () => {
         left: `${position.left}px`
       }
       showPlaceholderPopup.value = true
-      // 重置选中索引为第一个（默认选择第一个）
+      // （）
       selectedPlaceholderIndex.value = 0
     })
   } else {
-    // 没有匹配的占位符，隐藏提示
+    // ，
     showPlaceholderPopup.value = false
   }
 }
 
-// 处理系统 Prompt 输入
+//  Prompt 
 const handlePromptInput = () => {
-  // 清除之前的定时器
+  // 
   if (placeholderPopupTimer) {
     clearTimeout(placeholderPopupTimer)
   }
   
-  // 延迟检查，避免频繁触发
+  // ，
   placeholderPopupTimer = setTimeout(() => {
     checkAndShowPlaceholderPopup()
   }, 50)
 }
 
-// 插入占位符
+// 
 const insertPlaceholder = (placeholderName: string) => {
   const textarea = getTextareaElement()
   if (!textarea) {
     return
   }
   
-  // 先关闭提示，避免触发 blur 事件
+  // ， blur 
   showPlaceholderPopup.value = false
   placeholderPrefix.value = ''
   selectedPlaceholderIndex.value = 0
   
-  // 延迟执行，确保提示框已关闭
+  // ，
   nextTick(() => {
     const cursorPos = textarea.selectionStart
     const promptRef = getActivePromptRef()
@@ -1345,24 +1349,24 @@ const insertPlaceholder = (placeholderName: string) => {
     const textBeforeCursor = currentValue.substring(0, cursorPos)
     const textAfterCursor = currentValue.substring(cursorPos)
     
-    // 找到最后一个 {{ 的位置
+    //  {{ 
     const lastOpenPos = textBeforeCursor.lastIndexOf('{{')
     if (lastOpenPos === -1) {
-      // 如果没有找到 {{，直接插入完整的占位符
+      //  {{，
       const placeholder = `{{${placeholderName}}}`
       promptRef.value = textBeforeCursor + placeholder + textAfterCursor
-      // 设置光标位置
+      // 
       nextTick(() => {
         const newPos = cursorPos + placeholder.length
         textarea.setSelectionRange(newPos, newPos)
         textarea.focus()
       })
     } else {
-      // 替换 {{ 到光标位置的内容为完整的占位符
+      //  {{ 
       const beforePlaceholder = textBeforeCursor.substring(0, lastOpenPos)
       const placeholder = `{{${placeholderName}}}`
       promptRef.value = beforePlaceholder + placeholder + textAfterCursor
-      // 设置光标位置
+      // 
       nextTick(() => {
         const newPos = lastOpenPos + placeholder.length
         textarea.setSelectionRange(newPos, newPos)
@@ -1372,7 +1376,7 @@ const insertPlaceholder = (placeholderName: string) => {
   })
 }
 
-// 恢复默认 Prompt
+//  Prompt
 const handleResetToDefault = async () => {
   const confirmDialog = DialogPlugin.confirm({
     header: t('agentSettings.reset.header'),
@@ -1383,26 +1387,26 @@ const handleResetToDefault = async () => {
       try {
         isResettingPrompt.value = true
         
-        // 通过设置 system_prompt 为空字符串来获取默认值
-        // 后端在字段为空时会返回默认值
+        //  system_prompt 
+        // 
         const tempConfig = buildAgentConfigPayload({
           system_prompt: '',
         })
         
         await updateAgentConfig(tempConfig)
         
-        // 重新加载配置以获取默认 Prompt 的完整内容
+        //  Prompt 
         const res = await getAgentConfig()
         const defaultPrompt = res.data.system_prompt || ''
         
-        // 设置为默认 Prompt 的内容
+        //  Prompt 
         localSystemPrompt.value = defaultPrompt
         savedSystemPrompt = defaultPrompt
         
         MessagePlugin.success(t('agentSettings.toasts.resetToDefault'))
         confirmDialog.hide()
       } catch (error) {
-        console.error('恢复默认 Prompt 失败:', error)
+        console.error(' Prompt :', error)
         MessagePlugin.error(getErrorMessage(error))
       } finally {
         isResettingPrompt.value = false
@@ -1411,9 +1415,9 @@ const handleResetToDefault = async () => {
   })
 }
 
-// 处理系统 Prompt 变化
+//  Prompt 
 const handleSystemPromptChange = async (e?: FocusEvent) => {
-  // 如果点击的是占位符提示框，不触发保存
+  // ，
   if (e?.relatedTarget) {
     const target = e.relatedTarget as HTMLElement
     if (target.closest('.placeholder-popup-wrapper')) {
@@ -1421,49 +1425,49 @@ const handleSystemPromptChange = async (e?: FocusEvent) => {
     }
   }
   
-  // 延迟检查，避免点击占位符时立即触发
+  // ，
   await nextTick()
   
-  // 如果占位符提示框还在显示，说明用户点击了占位符，不触发保存
+  // ，，
   if (showPlaceholderPopup.value) {
     return
   }
   
-  // 隐藏占位符提示
+  // 
   placeholderPrefix.value = ''
   
-  // 如果正在初始化，不触发保存
+  // ，
   if (isInitializing.value) return
 
-  // 检查内容是否变化
+  // 
   if (localSystemPrompt.value === savedSystemPrompt) {
-    return // 内容没变，不调用接口
+    return // ，
   }
   
   try {
     const config = buildAgentConfigPayload()
     await updateAgentConfig(config)
-    savedSystemPrompt = localSystemPrompt.value // 更新已保存的值
+    savedSystemPrompt = localSystemPrompt.value // 
     MessagePlugin.success(t('agentSettings.toasts.systemPromptSaved'))
   } catch (error) {
-    console.error('保存系统 Prompt 失败:', error)
+    console.error(' Prompt :', error)
     MessagePlugin.error(getErrorMessage(error))
   }
 }
 
-// 监听 Agent 就绪状态变化，同步到 store
+//  Agent ， store
 watch(isAgentReady, (newValue, oldValue) => {
   if (!isInitializing.value) {
-    // 如果配置从"就绪"变为"未就绪"，且 Agent 当前是启用状态，自动关闭
+    // """"， Agent ，
     if (!newValue && oldValue && settingsStore.isAgentEnabled) {
       settingsStore.toggleAgent(false)
       MessagePlugin.warning(t('agentSettings.toasts.autoDisabled'))
     }
-    // 注意：配置从"未就绪"变为"就绪"时，不自动启用（让用户自己决定是否启用）
+    // ：""""，（）
   }
 })
 
-// 普通模式配置处理函数
+// 
 const handleContextTemplateChange = async () => {
   if (!conversationConfigLoaded.value) return
   
@@ -1480,7 +1484,7 @@ const handleContextTemplateChange = async () => {
     )
     savedContextTemplate = localContextTemplate.value
   } catch (error) {
-    console.error('保存Context Template失败:', error)
+    console.error('Context Template:', error)
     MessagePlugin.error(getErrorMessage(error))
   }
 }
@@ -1507,7 +1511,7 @@ const handleSystemPromptNormalChange = async () => {
     )
     savedSystemPromptNormal = localSystemPromptNormal.value
   } catch (error) {
-    console.error('保存System Prompt失败:', error)
+    console.error('System Prompt:', error)
     MessagePlugin.error(getErrorMessage(error))
   }
 }
@@ -1523,7 +1527,7 @@ const handleTemperatureNormalChange = async (value: number) => {
     )
     savedTemperatureNormal = value
   } catch (error) {
-    console.error('保存Temperature失败:', error)
+    console.error('Temperature:', error)
     MessagePlugin.error(getErrorMessage(error))
   }
 }
@@ -1538,7 +1542,7 @@ const handleMaxCompletionTokensChange = async (value: number) => {
     )
     savedMaxCompletionTokens = value
   } catch (error) {
-    console.error('保存Max Tokens失败:', error)
+    console.error('Max Tokens:', error)
     MessagePlugin.error(getErrorMessage(error))
   }
 }
@@ -1547,7 +1551,7 @@ const handleMaxRoundsChange = async (value: number) => {
   try {
     await saveConversationConfig({ max_rounds: value }, t('conversationSettings.toasts.maxRoundsSaved'))
   } catch (error) {
-    console.error('保存 max_rounds 失败:', error)
+    console.error(' max_rounds :', error)
     localMaxRounds.value = conversationConfig.value.max_rounds
   }
 }
@@ -1556,7 +1560,7 @@ const handleEmbeddingTopKChange = async (value: number) => {
   try {
     await saveConversationConfig({ embedding_top_k: value }, t('conversationSettings.toasts.embeddingSaved'))
   } catch (error) {
-    console.error('保存 embedding_top_k 失败:', error)
+    console.error(' embedding_top_k :', error)
     localEmbeddingTopK.value = conversationConfig.value.embedding_top_k
   }
 }
@@ -1565,7 +1569,7 @@ const handleKeywordThresholdChange = async (value: number) => {
   try {
     await saveConversationConfig({ keyword_threshold: value }, t('conversationSettings.toasts.keywordThresholdSaved'))
   } catch (error) {
-    console.error('保存 keyword_threshold 失败:', error)
+    console.error(' keyword_threshold :', error)
     localKeywordThreshold.value = conversationConfig.value.keyword_threshold
   }
 }
@@ -1574,7 +1578,7 @@ const handleVectorThresholdChange = async (value: number) => {
   try {
     await saveConversationConfig({ vector_threshold: value }, t('conversationSettings.toasts.vectorThresholdSaved'))
   } catch (error) {
-    console.error('保存 vector_threshold 失败:', error)
+    console.error(' vector_threshold :', error)
     localVectorThreshold.value = conversationConfig.value.vector_threshold
   }
 }
@@ -1583,7 +1587,7 @@ const handleRerankTopKChange = async (value: number) => {
   try {
     await saveConversationConfig({ rerank_top_k: value }, t('conversationSettings.toasts.rerankTopKSaved'))
   } catch (error) {
-    console.error('保存 rerank_top_k 失败:', error)
+    console.error(' rerank_top_k :', error)
     localRerankTopK.value = conversationConfig.value.rerank_top_k
   }
 }
@@ -1592,7 +1596,7 @@ const handleRerankThresholdChange = async (value: number) => {
   try {
     await saveConversationConfig({ rerank_threshold: value }, t('conversationSettings.toasts.rerankThresholdSaved'))
   } catch (error) {
-    console.error('保存 rerank_threshold 失败:', error)
+    console.error(' rerank_threshold :', error)
     localRerankThreshold.value = conversationConfig.value.rerank_threshold
   }
 }
@@ -1601,7 +1605,7 @@ const handleEnableRewriteChange = async (value: boolean) => {
   try {
     await saveConversationConfig({ enable_rewrite: value }, t('conversationSettings.toasts.enableRewriteSaved'))
   } catch (error) {
-    console.error('保存 enable_rewrite 失败:', error)
+    console.error(' enable_rewrite :', error)
     localEnableRewrite.value = conversationConfig.value.enable_rewrite
   }
 }
@@ -1613,7 +1617,7 @@ const handleEnableQueryExpansionChange = async (value: boolean) => {
       t('conversationSettings.toasts.enableQueryExpansionSaved')
     )
   } catch (error) {
-    console.error('保存 enable_query_expansion 失败:', error)
+    console.error(' enable_query_expansion :', error)
     localEnableQueryExpansion.value = conversationConfig.value.enable_query_expansion ?? true
   }
 }
@@ -1622,7 +1626,7 @@ const handleFallbackStrategyChange = async (value: 'fixed' | 'model') => {
   try {
     await saveConversationConfig({ fallback_strategy: value }, t('conversationSettings.toasts.fallbackStrategySaved'))
   } catch (error) {
-    console.error('保存 fallback_strategy 失败:', error)
+    console.error(' fallback_strategy :', error)
     localFallbackStrategy.value = (conversationConfig.value.fallback_strategy as 'fixed' | 'model') || 'fixed'
   }
 }
@@ -1632,7 +1636,7 @@ const handleFallbackResponseChange = async () => {
   try {
     await saveConversationConfig({ fallback_response: localFallbackResponse.value }, t('conversationSettings.toasts.fallbackResponseSaved'))
   } catch (error) {
-    console.error('保存 fallback_response 失败:', error)
+    console.error(' fallback_response :', error)
     localFallbackResponse.value = conversationConfig.value.fallback_response ?? ''
   }
 }
@@ -1642,7 +1646,7 @@ const handleRewritePromptSystemChange = async () => {
   try {
     await saveConversationConfig({ rewrite_prompt_system: localRewritePromptSystem.value }, t('conversationSettings.toasts.rewritePromptSystemSaved'))
   } catch (error) {
-    console.error('保存 rewrite_prompt_system 失败:', error)
+    console.error(' rewrite_prompt_system :', error)
     localRewritePromptSystem.value = conversationConfig.value.rewrite_prompt_system ?? ''
   }
 }
@@ -1652,7 +1656,7 @@ const handleRewritePromptUserChange = async () => {
   try {
     await saveConversationConfig({ rewrite_prompt_user: localRewritePromptUser.value }, t('conversationSettings.toasts.rewritePromptUserSaved'))
   } catch (error) {
-    console.error('保存 rewrite_prompt_user 失败:', error)
+    console.error(' rewrite_prompt_user :', error)
     localRewritePromptUser.value = conversationConfig.value.rewrite_prompt_user ?? ''
   }
 }
@@ -1662,12 +1666,12 @@ const handleFallbackPromptChange = async () => {
   try {
     await saveConversationConfig({ fallback_prompt: localFallbackPrompt.value }, t('conversationSettings.toasts.fallbackPromptSaved'))
   } catch (error) {
-    console.error('保存 fallback_prompt 失败:', error)
+    console.error(' fallback_prompt :', error)
     localFallbackPrompt.value = conversationConfig.value.fallback_prompt ?? ''
   }
 }
 
-// 模板选择处理函数
+// 
 const handleAgentSystemPromptTemplateSelect = (template: string) => {
   localSystemPrompt.value = template
 }
@@ -1725,7 +1729,7 @@ const handleConversationSummaryModelChange = async (value: string) => {
   try {
     await saveConversationConfig({ summary_model_id: value }, t('conversationSettings.toasts.chatModelSaved'))
   } catch (error) {
-    console.error('保存 summary_model_id 失败:', error)
+    console.error(' summary_model_id :', error)
     localSummaryModelId.value = conversationConfig.value.summary_model_id ?? ''
   }
 }
@@ -1740,7 +1744,7 @@ const handleConversationRerankModelChange = async (value: string) => {
   try {
     await saveConversationConfig({ rerank_model_id: value }, t('conversationSettings.toasts.rerankModelSaved'))
   } catch (error) {
-    console.error('保存 rerank_model_id 失败:', error)
+    console.error(' rerank_model_id :', error)
     localConversationRerankModelId.value = conversationConfig.value.rerank_model_id ?? ''
   }
 }
@@ -1887,7 +1891,7 @@ const handleConversationRerankModelChange = async (value: string) => {
   margin: 20px 0;
   background: #f0fdf6;
   border: 1px solid #d1fae5;
-  border-left: 3px solid #07C05F;
+  border-left: 3px solid #6366f1;
   border-radius: 6px;
   padding: 16px;
 
@@ -1899,14 +1903,14 @@ const handleConversationRerankModelChange = async (value: string) => {
 
     .recommendation-icon {
       font-size: 16px;
-      color: #07C05F;
+      color: #6366f1;
       flex-shrink: 0;
     }
 
     .recommendation-title {
       font-size: 14px;
       font-weight: 500;
-      color: #059669;
+      color: #4f46e5;
     }
   }
 
@@ -2050,7 +2054,7 @@ const handleConversationRerankModelChange = async (value: string) => {
   }
 }
 
-// 模型选择器样式
+// 
 .model-option {
   display: flex;
   align-items: center;
@@ -2058,12 +2062,12 @@ const handleConversationRerankModelChange = async (value: string) => {
   
   .model-icon {
     font-size: 14px;
-    color: #07C05F;
+    color: #6366f1;
   }
   
   .add-icon {
     font-size: 14px;
-    color: #07C05F;
+    color: #6366f1;
   }
   
   .model-name {
@@ -2073,7 +2077,7 @@ const handleConversationRerankModelChange = async (value: string) => {
   
   &.add {
     .model-name {
-      color: #07C05F;
+      color: #6366f1;
       font-weight: 500;
     }
   }

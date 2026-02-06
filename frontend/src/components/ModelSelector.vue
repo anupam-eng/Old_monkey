@@ -9,7 +9,7 @@
       filterable
       style="width: 100%;"
     >
-      <!-- 已有的模型选项 -->
+      <!--  -->
       <t-option
         v-for="model in models"
         :key="model.id"
@@ -19,12 +19,12 @@
         <div class="model-option">
           <t-icon name="check-circle-filled" class="model-icon" />
           <span class="model-name">{{ model.name }}</span>
-          <t-tag v-if="model.is_builtin" size="small" theme="primary">内置</t-tag>
+          <t-tag v-if="model.is_builtin" size="small" theme="primary"></t-tag>
           <t-tag v-if="model.is_default" size="small" theme="success">{{ $t('model.defaultTag') }}</t-tag>
         </div>
       </t-option>
       
-      <!-- 添加模型选项（在底部） -->
+      <!-- （） -->
       <t-option
         v-if="!disabled"
         value="__add_model__"
@@ -50,7 +50,7 @@ interface Props {
   selectedModelId?: string
   disabled?: boolean
   placeholder?: string
-  // 可选：外部传入的所有模型列表，如果提供则不调用API
+  // ：，API
   allModels?: ModelConfig[]
 }
 
@@ -72,7 +72,7 @@ const placeholderText = computed(() => {
   return props.placeholder || t('model.selectModelPlaceholder')
 })
 
-// 监听 allModels 变化，自动过滤当前类型的模型
+//  allModels ，
 watch(() => props.allModels, (newModels) => {
   if (newModels && Array.isArray(newModels)) {
     models.value = newModels.filter(m => m.type === props.modelType)
@@ -84,9 +84,9 @@ const selectedModel = computed(() => {
   return models.value.find(m => m.id === props.selectedModelId)
 })
 
-// 加载模型列表（仅在未提供 allModels 时调用）
+// （ allModels ）
 const loadModels = async () => {
-  // 如果外部提供了 allModels，则不需要加载
+  //  allModels，
   if (props.allModels) {
     return
   }
@@ -94,7 +94,7 @@ const loadModels = async () => {
   loading.value = true
   try {
     const result = await listModels()
-    // 前端按类型筛选模型
+    // 
     if (result && Array.isArray(result)) {
       models.value = result.filter(m => m.type === props.modelType)
     } else {
@@ -109,9 +109,9 @@ const loadModels = async () => {
   }
 }
 
-// 处理模型选择变化
+// 
 const handleModelChange = (value: string) => {
-  // 如果选择的是添加模型选项，触发添加事件而不更新选中值
+  // ，
   if (value === '__add_model__') {
     emit('add-model')
     return
@@ -119,13 +119,13 @@ const handleModelChange = (value: string) => {
   emit('update:selectedModelId', value)
 }
 
-// 暴露刷新方法给父组件
+// 
 defineExpose({
   refresh: loadModels
 })
 
 onMounted(() => {
-  // 只有在没有提供 allModels 时才加载
+  //  allModels 
   if (!props.allModels) {
     loadModels()
   }
@@ -144,12 +144,12 @@ onMounted(() => {
   
   .model-icon {
     font-size: 14px;
-    color: #07C05F;
+    color: #6366f1;
   }
   
   .add-icon {
     font-size: 14px;
-    color: #07C05F;
+    color: #6366f1;
   }
   
   .model-name {
@@ -159,7 +159,7 @@ onMounted(() => {
   
   &.add {
     .model-name {
-      color: #07C05F;
+      color: #6366f1;
       font-weight: 500;
     }
   }

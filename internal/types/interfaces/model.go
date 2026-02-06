@@ -3,10 +3,10 @@ package interfaces
 import (
 	"context"
 
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/models/rerank"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/models/chat"
+	"github.com/Tencent/OLD-MONKEY/internal/models/embedding"
+	"github.com/Tencent/OLD-MONKEY/internal/models/rerank"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 // ModelService defines the model service interface

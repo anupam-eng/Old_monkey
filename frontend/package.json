@@ -1,7 +1,7 @@
 {
-  "name": "weknora-frontend",
+  "name": "old-monkey-frontend",
   "version": "0.1.3",
-  "description": "WeKnora Frontend - Document Q&A System UI",
+  "description": "OLD-MONKEY Frontend - AI Document Q&A System UI",
   "author": "hashteelab",
   "private": true,
   "type": "module",

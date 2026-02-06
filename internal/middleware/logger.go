@@ -8,33 +8,33 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	secutils "github.com/Tencent/OLD-MONKEY/internal/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 )
 
 const (
-	maxBodySize = 1024 * 10 // 最大记录10KB的body内容
+	maxBodySize = 1024 * 10 // 10KBbody
 )
 
-// loggerResponseBodyWriter 自定义ResponseWriter用于捕获响应内容（用于logger中间件）
+// loggerResponseBodyWriter ResponseWriter（logger）
 type loggerResponseBodyWriter struct {
 	gin.ResponseWriter
 	body *bytes.Buffer
 }
 
-// Write 重写Write方法，同时写入buffer和原始writer
+// Write Write，bufferwriter
 func (r loggerResponseBodyWriter) Write(b []byte) (int, error) {
 	r.body.Write(b)
 	return r.ResponseWriter.Write(b)
 }
 
-// sanitizeBody 清理敏感信息
+// sanitizeBody 
 func sanitizeBody(body string) string {
 	result := body
-	// 替换常见的敏感字段（JSON格式）
+	// （JSON）
 	sensitivePatterns := []struct {
 		pattern     string
 		replacement string
@@ -58,30 +58,30 @@ func sanitizeBody(body string) string {
 	return result
 }
 
-// readRequestBody 读取请求体（限制大小用于日志，但完整读取用于重置）
+// readRequestBody （，）
 func readRequestBody(c *gin.Context) string {
 	if c.Request.Body == nil {
 		return ""
 	}
 
-	// 检查Content-Type，只记录JSON类型
+	// Content-Type，JSON
 	contentType := c.GetHeader("Content-Type")
 	if !strings.Contains(contentType, "application/json") &&
 		!strings.Contains(contentType, "application/x-www-form-urlencoded") &&
 		!strings.Contains(contentType, "text/") {
-		return "[非文本类型，已跳过]"
+		return "[，]"
 	}
 
-	// 完整读取body内容（不限制大小），因为需要完整重置给后续handler使用
+	// body（），handler
 	bodyBytes, err := io.ReadAll(c.Request.Body)
 	if err != nil {
-		return "[读取请求体失败]"
+		return "[]"
 	}
 
-	// 重置request body，使用完整内容，确保后续handler能读取到完整数据
+	// request body，，handler
 	c.Request.Body = io.NopCloser(bytes.NewBuffer(bodyBytes))
 
-	// 用于日志的body（限制大小）
+	// body（）
 	var logBodyBytes []byte
 	if len(bodyBytes) > maxBodySize {
 		logBodyBytes = bodyBytes[:maxBodySize]
@@ -91,7 +91,7 @@ func readRequestBody(c *gin.Context) string {
 
 	bodyStr := string(logBodyBytes)
 	if len(bodyBytes) > maxBodySize {
-		bodyStr += "... [内容过长，已截断]"
+		bodyStr += "... [，]"
 	}
 
 	return sanitizeBody(bodyStr)
@@ -136,13 +136,13 @@ func Logger() gin.HandlerFunc {
 		path := c.Request.URL.Path
 		raw := c.Request.URL.RawQuery
 
-		// 读取请求体（在Next之前读取，因为Next会消费body）
+		// （Next，Nextbody）
 		var requestBody string
 		if c.Request.Method == "POST" || c.Request.Method == "PUT" || c.Request.Method == "PATCH" {
 			requestBody = readRequestBody(c)
 		}
 
-		// 创建响应体捕获器
+		// 
 		responseBody := &bytes.Buffer{}
 		responseWriter := &loggerResponseBodyWriter{
 			ResponseWriter: c.Writer,
@@ -175,26 +175,26 @@ func Logger() gin.HandlerFunc {
 			path = path + "?" + raw
 		}
 
-		// 读取响应体
+		// 
 		responseBodyStr := ""
 		if responseBody.Len() > 0 {
-			// 检查Content-Type，只记录JSON类型
+			// Content-Type，JSON
 			contentType := c.Writer.Header().Get("Content-Type")
 			if strings.Contains(contentType, "application/json") ||
 				strings.Contains(contentType, "text/") {
 				bodyBytes := responseBody.Bytes()
 				if len(bodyBytes) > maxBodySize {
-					responseBodyStr = string(bodyBytes[:maxBodySize]) + "... [内容过长，已截断]"
+					responseBodyStr = string(bodyBytes[:maxBodySize]) + "... [，]"
 				} else {
 					responseBodyStr = string(bodyBytes)
 				}
 				responseBodyStr = sanitizeBody(responseBodyStr)
 			} else {
-				responseBodyStr = "[非文本类型，已跳过]"
+				responseBodyStr = "[，]"
 			}
 		}
 
-		// 构建日志消息
+		// 
 		logMsg := logger.GetLogger(c)
 		logMsg = logMsg.WithFields(map[string]interface{}{
 			"request_id":  safeRequestID,
@@ -206,12 +206,12 @@ func Logger() gin.HandlerFunc {
 			"client_ip":   secutils.SanitizeForLog(clientIP),
 		})
 
-		// 添加请求体（如果有）
+		// （）
 		if requestBody != "" {
 			logMsg = logMsg.WithField("request_body", secutils.SanitizeForLog(requestBody))
 		}
 
-		// 添加响应体（如果有）
+		// （）
 		if responseBodyStr != "" {
 			logMsg = logMsg.WithField("response_body", secutils.SanitizeForLog(responseBodyStr))
 		}

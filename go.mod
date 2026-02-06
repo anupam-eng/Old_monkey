@@ -1,4 +1,4 @@
-module github.com/Tencent/WeKnora
+module github.com/Tencent/OLD-MONKEY
 
 go 1.24.0
 
@@ -18,6 +18,7 @@ require (
 	github.com/google/jsonschema-go v0.4.2
 	github.com/google/uuid v1.6.0
 	github.com/hibiken/asynq v0.25.1
+	github.com/joho/godotenv v1.5.1
 	github.com/mark3labs/mcp-go v0.43.0
 	github.com/minio/minio-go/v7 v7.0.90
 	github.com/neo4j/neo4j-go-driver/v6 v6.0.0-alpha.1

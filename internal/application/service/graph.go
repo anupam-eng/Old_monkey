@@ -10,12 +10,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/common"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/models/utils"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/common"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/models/chat"
+	"github.com/Tencent/OLD-MONKEY/internal/models/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 	"github.com/google/uuid"
 	"golang.org/x/sync/errgroup"
 )
@@ -992,7 +992,7 @@ func (b *graphBuilder) generateKnowledgeGraphDiagram(ctx context.Context) string
 		// only draw if there are multiple entities or at least one relationship in the subgraph
 		if hasRelations {
 			subgraphCount++
-			sb.WriteString(fmt.Sprintf("\n  subgraph 子图%d\n", subgraphCount))
+			sb.WriteString(fmt.Sprintf("\n  subgraph %d\n", subgraphCount))
 
 			// add all entities in this subgraph
 			entitiesInComponent := make(map[string]bool)

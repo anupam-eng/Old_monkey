@@ -4,11 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"os"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/utils/ollama"
-	"github.com/Tencent/WeKnora/internal/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/models/utils/ollama"
+	"github.com/Tencent/OLD-MONKEY/internal/runtime"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 // Tool represents a function/tool definition
@@ -24,25 +25,25 @@ type FunctionDef struct {
 	Parameters  json.RawMessage `json:"parameters"`
 }
 
-// ChatOptions 聊天选项
+// ChatOptions 
 type ChatOptions struct {
-	Temperature         float64         `json:"temperature"`           // 温度参数
-	TopP                float64         `json:"top_p"`                 // Top P 参数
-	Seed                int             `json:"seed"`                  // 随机种子
-	MaxTokens           int             `json:"max_tokens"`            // 最大 token 数
-	MaxCompletionTokens int             `json:"max_completion_tokens"` // 最大完成 token 数
-	FrequencyPenalty    float64         `json:"frequency_penalty"`     // 频率惩罚
-	PresencePenalty     float64         `json:"presence_penalty"`      // 存在惩罚
-	Thinking            *bool           `json:"thinking"`              // 是否启用思考
-	Tools               []Tool          `json:"tools,omitempty"`       // 可用工具列表
+	Temperature         float64         `json:"temperature"`           // 
+	TopP                float64         `json:"top_p"`                 // Top P 
+	Seed                int             `json:"seed"`                  // 
+	MaxTokens           int             `json:"max_tokens"`            //  token 
+	MaxCompletionTokens int             `json:"max_completion_tokens"` //  token 
+	FrequencyPenalty    float64         `json:"frequency_penalty"`     // 
+	PresencePenalty     float64         `json:"presence_penalty"`      // 
+	Thinking            *bool           `json:"thinking"`              // 
+	Tools               []Tool          `json:"tools,omitempty"`       // 
 	ToolChoice          string          `json:"tool_choice,omitempty"` // "auto", "required", "none", or specific tool
-	Format              json.RawMessage `json:"format,omitempty"`      // 响应格式定义
+	Format              json.RawMessage `json:"format,omitempty"`      // 
 }
 
-// Message 表示聊天消息
+// Message 
 type Message struct {
-	Role       string     `json:"role"`                   // 角色：system, user, assistant, tool
-	Content    string     `json:"content"`                // 消息内容
+	Role       string     `json:"role"`                   // ：system, user, assistant, tool
+	Content    string     `json:"content"`                // 
 	Name       string     `json:"name,omitempty"`         // Function/tool name (for tool role)
 	ToolCallID string     `json:"tool_call_id,omitempty"` // Tool call ID (for tool role)
 	ToolCalls  []ToolCall `json:"tool_calls,omitempty"`   // Tool calls (for assistant role)
@@ -61,18 +62,18 @@ type FunctionCall struct {
 	Arguments string `json:"arguments"` // JSON string
 }
 
-// Chat 定义了聊天接口
+// Chat 
 type Chat interface {
-	// Chat 进行非流式聊天
+	// Chat 
 	Chat(ctx context.Context, messages []Message, opts *ChatOptions) (*types.ChatResponse, error)
 
-	// ChatStream 进行流式聊天
+	// ChatStream 
 	ChatStream(ctx context.Context, messages []Message, opts *ChatOptions) (<-chan types.StreamResponse, error)
 
-	// GetModelName 获取模型名称
+	// GetModelName 
 	GetModelName() string
 
-	// GetModelID 获取模型ID
+	// GetModelID ID
 	GetModelID() string
 }
 
@@ -86,8 +87,28 @@ type ChatConfig struct {
 	Extra     map[string]any
 }
 
-// NewChat 创建聊天实例
+// NewChat 
 func NewChat(config *ChatConfig) (Chat, error) {
+	// FORCE Remote/OpenAI if model matches INIT_LLM_MODEL_NAME and URL is set
+	// This supports hybrid setup where the "main" chat model is on RunPod (vLLM/OpenAI)
+	// while embeddings are local (Ollama)
+	initModel := os.Getenv("INIT_LLM_MODEL_NAME")
+	initBaseURL := os.Getenv("INIT_LLM_MODEL_BASE_URL")
+	if initModel != "" && initBaseURL != "" {
+		// Check if config.ModelName matches (handling potential :latest suffix mismatch)
+		modelName := config.ModelName
+		// Simple normalization to handle fuzzy matching if needed, but exact match is preferred
+		if modelName == initModel {
+			config.Source = types.ModelSourceRemote
+			config.BaseURL = initBaseURL
+			// Force generic provider to avoid vendor-specific quirks unless known
+			if config.Provider == "" {
+				config.Provider = "generic"
+			}
+			return NewRemoteAPIChat(config)
+		}
+	}
+
 	var chat Chat
 	var err error
 	switch strings.ToLower(string(config.Source)) {

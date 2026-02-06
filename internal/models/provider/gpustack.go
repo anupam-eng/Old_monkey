@@ -3,24 +3,24 @@ package provider
 import (
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 const (
-	// GPUStackBaseURL GPUStack API BaseURL (OpenAI 兼容模式)
+	// GPUStackBaseURL GPUStack API BaseURL (OpenAI )
 	GPUStackBaseURL = "http://your_gpustack_server_url/v1-openai"
-	// GPUStackRerankBaseURL GPUStack Rerank API 虽然兼容OpenAI，但路径不同 (/v1/rerank 而非 /v1-openai/rerank)
+	// GPUStackRerankBaseURL GPUStack Rerank API OpenAI， (/v1/rerank  /v1-openai/rerank)
 	GPUStackRerankBaseURL = "http://your_gpustack_server_url/v1"
 )
 
-// GPUStackProvider 实现 GPUStack 的 Provider 接口
+// GPUStackProvider  GPUStack  Provider 
 type GPUStackProvider struct{}
 
 func init() {
 	Register(&GPUStackProvider{})
 }
 
-// Info 返回 GPUStack provider 的元数据
+// Info  GPUStack provider 
 func (p *GPUStackProvider) Info() ProviderInfo {
 	return ProviderInfo{
 		Name:        ProviderGPUStack,
@@ -38,11 +38,11 @@ func (p *GPUStackProvider) Info() ProviderInfo {
 			types.ModelTypeRerank,
 			types.ModelTypeVLLM,
 		},
-		RequiresAuth: true, // GPUStack 需要 API Key
+		RequiresAuth: true, // GPUStack  API Key
 	}
 }
 
-// ValidateConfig 验证 GPUStack provider 配置
+// ValidateConfig  GPUStack provider 
 func (p *GPUStackProvider) ValidateConfig(config *Config) error {
 	if config.BaseURL == "" {
 		return fmt.Errorf("base URL is required for GPUStack provider")

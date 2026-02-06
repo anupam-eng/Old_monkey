@@ -1,143 +1,143 @@
-# WeKnora MCP Server
+# OLD-MONKEY MCP Server
 
-这是一个 Model Context Protocol (MCP) 服务器，提供对 WeKnora 知识管理 API 的访问。
+ Model Context Protocol (MCP) ， OLD-MONKEY  API 。
 
-## 快速开始
+## 
 
-> 推荐直接参考 [MCP配置说明](./MCP_CONFIG.md)，无需进行以下操作。
+>  [MCP](./MCP_CONFIG.md)，。
 
-### 1. 安装依赖
+### 1. 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 2. 配置环境变量
+### 2. 
 ```bash
 # Linux/macOS
-export WEKNORA_BASE_URL="http://localhost:8080/api/v1"
-export WEKNORA_API_KEY="your_api_key_here"
+export OLD_MONKEY_BASE_URL="http://localhost:8080/api/v1"
+export OLD_MONKEY_API_KEY="your_api_key_here"
 
 # Windows PowerShell
-$env:WEKNORA_BASE_URL="http://localhost:8080/api/v1"
-$env:WEKNORA_API_KEY="your_api_key_here"
+$env:OLD_MONKEY_BASE_URL="http://localhost:8080/api/v1"
+$env:OLD_MONKEY_API_KEY="your_api_key_here"
 
 # Windows CMD
-set WEKNORA_BASE_URL=http://localhost:8080/api/v1
-set WEKNORA_API_KEY=your_api_key_here
+set OLD_MONKEY_BASE_URL=http://localhost:8080/api/v1
+set OLD_MONKEY_API_KEY=your_api_key_here
 ```
 
-### 3. 运行服务器
+### 3. 
 
-**推荐方式 - 使用主入口点：**
+** - ：**
 ```bash
 python main.py
 ```
 
-**其他运行方式：**
+**：**
 ```bash
-# 使用原始启动脚本
+# 
 python run_server.py
 
-# 使用便捷脚本
+# 
 python run.py
 
-# 直接运行服务器模块
-python weknora_mcp_server.py
+# 
+python old_monkey_mcp_server.py
 
-# 作为 Python 模块运行
-python -m weknora_mcp_server
+#  Python 
+python -m old_monkey_mcp_server
 ```
 
-### 4. 命令行选项
+### 4. 
 ```bash
-python main.py --help                 # 显示帮助信息
-python main.py --check-only           # 仅检查环境配置
-python main.py --verbose              # 启用详细日志
-python main.py --version              # 显示版本信息
+python main.py --help                 # 
+python main.py --check-only           # 
+python main.py --verbose              # 
+python main.py --version              # 
 ```
 
-## 安装为 Python 包
+##  Python 
 
-### 开发模式安装
+### 
 ```bash
 pip install -e .
 ```
 
-安装后可以使用命令行工具：
+：
 ```bash
-weknora-mcp-server
-# 或
-weknora-server
+old-monkey-mcp-server
+# 
+old-monkey-server
 ```
 
-### 生产模式安装
+### 
 ```bash
 pip install .
 ```
 
-### 构建分发包
+### 
 ```bash
-# 使用 setuptools
+#  setuptools
 python setup.py sdist bdist_wheel
 
-# 使用现代构建工具
+# 
 pip install build
 python -m build
 ```
 
-## 测试模组
+## 
 
-运行测试脚本验证模组是否正常工作：
+：
 ```bash
 python test_module.py
 ```
 
-## 功能特性
+## 
 
-该 MCP 服务器提供以下工具：
+ MCP ：
 
-### 租户管理
-- `create_tenant` - 创建新租户
-- `list_tenants` - 列出所有租户
+### 
+- `create_tenant` - 
+- `list_tenants` - 
 
-### 知识库管理
-- `create_knowledge_base` - 创建知识库
-- `list_knowledge_bases` - 列出知识库
-- `get_knowledge_base` - 获取知识库详情
-- `delete_knowledge_base` - 删除知识库
-- `hybrid_search` - 混合搜索
+### 
+- `create_knowledge_base` - 
+- `list_knowledge_bases` - 
+- `get_knowledge_base` - 
+- `delete_knowledge_base` - 
+- `hybrid_search` - 
 
-### 知识管理
-- `create_knowledge_from_url` - 从 URL 创建知识
-- `list_knowledge` - 列出知识
-- `get_knowledge` - 获取知识详情
-- `delete_knowledge` - 删除知识
+### 
+- `create_knowledge_from_url` -  URL 
+- `list_knowledge` - 
+- `get_knowledge` - 
+- `delete_knowledge` - 
 
-### 模型管理
-- `create_model` - 创建模型
-- `list_models` - 列出模型
-- `get_model` - 获取模型详情
+### 
+- `create_model` - 
+- `list_models` - 
+- `get_model` - 
 
-### 会话管理
-- `create_session` - 创建聊天会话
-- `get_session` - 获取会话详情
-- `list_sessions` - 列出会话
-- `delete_session` - 删除会话
+### 
+- `create_session` - 
+- `get_session` - 
+- `list_sessions` - 
+- `delete_session` - 
 
-### 聊天功能
-- `chat` - 发送聊天消息
+### 
+- `chat` - 
 
-### 块管理
-- `list_chunks` - 列出知识块
-- `delete_chunk` - 删除知识块
+### 
+- `list_chunks` - 
+- `delete_chunk` - 
 
-## 故障排除
+## 
 
-如果遇到导入错误，请确保：
-1. 已安装所有必需的依赖包
-2. Python 版本兼容（推荐 3.10+）
-3. 没有文件名冲突（避免使用 `mcp.py` 作为文件名）
+，：
+1. 
+2. Python （ 3.10+）
+3. （ `mcp.py` ）
 
-## 调用效果
+## 
 
 <img width="950" height="2063" alt="118d078426f42f3d4983c13386085d7f" src="https://github.com/user-attachments/assets/09111ec8-0489-415c-969d-aa3835778e14" />

@@ -1,6 +1,6 @@
 import { get, post, put, del, postUpload, getDown } from "../../utils/request";
 
-// 知识库管理 API（列表、创建、获取、更新、删除、复制）
+//  API（、、、、、）
 export function listKnowledgeBases() {
   return get(`/api/v1/knowledge-bases`);
 }
@@ -39,7 +39,7 @@ export function copyKnowledgeBase(data: { source_id: string; target_id?: string 
   return post(`/api/v1/knowledge-bases/copy`, data);
 }
 
-// 知识文件 API（基于具体知识库）
+//  API（）
 export function uploadKnowledgeFile(kbId: string, data = {}, onProgress?: (progressEvent: any) => void) {
   return postUpload(`/api/v1/knowledge-bases/${kbId}/knowledge/file`, data, onProgress);
 }

@@ -19,7 +19,7 @@ import (
 )
 
 const (
-	AppName = "WeKnoraApp"
+	AppName = "OLD-MONKApp"
 )
 
 type Tracer struct {

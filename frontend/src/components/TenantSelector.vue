@@ -71,7 +71,7 @@
       </div>
     </Transition>
     
-    <!-- 遮罩层 -->
+    <!--  -->
     <div v-if="showDropdown" class="tenant-overlay" @click="closeDropdown"></div>
   </div>
 </template>
@@ -93,7 +93,7 @@ const selectorRef = ref<HTMLElement | null>(null)
 const tenantListRef = ref<HTMLElement | null>(null)
 const searchInput = ref<HTMLInputElement | null>(null)
 
-// 分页相关
+// 
 const currentPage = ref(1)
 const pageSize = ref(20)
 const total = ref(0)
@@ -109,14 +109,14 @@ const currentTenantId = computed(() => {
 
 const currentTenantName = computed(() => {
   if (!currentTenantId.value) return t('tenant.unknown')
-  // 首先从当前加载的租户列表中查找
+  // 
   const tenant = tenants.value.find(t => t.id === currentTenantId.value)
   if (tenant) return tenant.name
-  // 如果是选中的租户，使用保存的租户名称
+  // ，
   if (selectedTenantId.value && authStore.selectedTenantName) {
     return authStore.selectedTenantName
   }
-  // 最后使用默认租户名称
+  // 
   return authStore.tenant?.name || t('tenant.unknown')
 })
 
@@ -159,7 +159,7 @@ const clearSearch = () => {
 }
 
 const selectTenant = (tenantId: number) => {
-  // 找到选中的租户信息
+  // 
   const selectedTenant = tenants.value.find(t => t.id === tenantId)
   
   if (tenantId === defaultTenantId.value) {
@@ -239,7 +239,7 @@ const handleScroll = () => {
 }
 
 onMounted(() => {
-  // 预加载租户列表
+  // 
   loadTenants()
 })
 
@@ -303,7 +303,7 @@ onUnmounted(() => {
 
 .tenant-switch-icon {
   font-size: 14px;
-  color: #07c05f;
+  color: #6366f1;
   flex-shrink: 0;
 }
 
@@ -354,7 +354,7 @@ onUnmounted(() => {
 
   &:focus-within {
     background: #fff;
-    border-color: #07c05f;
+    border-color: #6366f1;
     box-shadow: 0 0 0 2px rgba(7, 192, 95, 0.1);
   }
 }
@@ -436,7 +436,7 @@ onUnmounted(() => {
     background: rgba(7, 192, 95, 0.08);
 
     .tenant-item-name {
-      color: #07c05f;
+      color: #6366f1;
       font-weight: 500;
     }
   }
@@ -465,7 +465,7 @@ onUnmounted(() => {
   transition: all 0.2s;
 
   &.active {
-    background: linear-gradient(135deg, #07C05F 0%, #05A34E 100%);
+    background: linear-gradient(135deg, #6366f1 0%, #05A34E 100%);
     color: #fff;
   }
 }
@@ -492,7 +492,7 @@ onUnmounted(() => {
 }
 
 .check-icon {
-  color: #07c05f;
+  color: #6366f1;
   flex-shrink: 0;
 }
 
@@ -514,7 +514,7 @@ onUnmounted(() => {
   padding: 8px;
 }
 
-// 下拉动画
+// 
 .dropdown-enter-active,
 .dropdown-leave-active {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);

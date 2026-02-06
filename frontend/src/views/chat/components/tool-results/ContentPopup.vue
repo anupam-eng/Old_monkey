@@ -27,7 +27,7 @@ interface Props {
   content?: string;
   chunkId?: string;
   knowledgeId?: string;
-  isHtml?: boolean; // 是否以 HTML 格式显示内容
+  isHtml?: boolean; //  HTML 
 }
 
 const props = defineProps<Props>();
@@ -36,7 +36,7 @@ const hasInfo = computed(() => {
   return !!(props.chunkId || props.knowledgeId);
 });
 
-// 处理 HTML 内容
+//  HTML 
 const processedContent = computed(() => {
   if (!props.content) return '';
   if (props.isHtml) {
@@ -52,7 +52,7 @@ const processedContent = computed(() => {
   flex-direction: column;
   max-height: 400px;
   max-width: 500px;
-  border: 1px solid #07C05F;
+  border: 1px solid #6366f1;
   border-radius: 4px;
   word-wrap: break-word;
   word-break: break-word;

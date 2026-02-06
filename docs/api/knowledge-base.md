@@ -1,28 +1,28 @@
-# 知识库管理 API
+#  API
 
-[返回目录](./README.md)
+[](./README.md)
 
-| 方法   | 路径                                 | 描述                     |
+|    |                                  |                      |
 | ------ | ------------------------------------ | ------------------------ |
-| POST   | `/knowledge-bases`                   | 创建知识库               |
-| GET    | `/knowledge-bases`                   | 获取知识库列表           |
-| GET    | `/knowledge-bases/:id`               | 获取知识库详情           |
-| PUT    | `/knowledge-bases/:id`               | 更新知识库               |
-| DELETE | `/knowledge-bases/:id`               | 删除知识库               |
-| POST   | `/knowledge-bases/copy`              | 拷贝知识库               |
-| GET    | `/knowledge-bases/:id/hybrid-search` | 混合搜索（向量+关键词）  |
+| POST   | `/knowledge-bases`                   |                |
+| GET    | `/knowledge-bases`                   |            |
+| GET    | `/knowledge-bases/:id`               |            |
+| PUT    | `/knowledge-bases/:id`               |                |
+| DELETE | `/knowledge-bases/:id`               |                |
+| POST   | `/knowledge-bases/copy`              |                |
+| GET    | `/knowledge-bases/:id/hybrid-search` | （+）  |
 
-## POST `/knowledge-bases` - 创建知识库
+## POST `/knowledge-bases` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/knowledge-bases' \
 --header 'Content-Type: application/json' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ' \
 --data '{
-    "name": "weknora",
-    "description": "weknora description",
+    "name": "old-monkey",
+    "description": "old-monkey description",
     "chunking_config": {
         "chunk_size": 1000,
         "chunk_overlap": 200,
@@ -52,14 +52,14 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases' \
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
     "data": {
         "id": "b5829e4a-3845-4624-a7fb-ea3b35e843b0",
-        "name": "weknora",
-        "description": "weknora description",
+        "name": "old-monkey",
+        "description": "old-monkey description",
         "tenant_id": 1,
         "chunking_config": {
             "chunk_size": 1000,
@@ -95,9 +95,9 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases' \
 }
 ```
 
-## GET `/knowledge-bases` - 获取知识库列表
+## GET `/knowledge-bases` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/knowledge-bases' \
@@ -105,7 +105,7 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -156,9 +156,9 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases' \
 }
 ```
 
-## GET `/knowledge-bases/:id` - 获取知识库详情
+## GET `/knowledge-bases/:id` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001' \
@@ -166,7 +166,7 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -215,17 +215,17 @@ curl --location 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001' \
 }
 ```
 
-## PUT `/knowledge-bases/:id` - 更新知识库
+## PUT `/knowledge-bases/:id` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/b5829e4a-3845-4624-a7fb-ea3b35e843b0' \
 --header 'Content-Type: application/json' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ' \
 --data '{
-    "name": "weknora new",
-    "description": "weknora description new",
+    "name": "old-monkey new",
+    "description": "old-monkey description new",
     "config": {
         "chunking_config": {
             "chunk_size": 1000,
@@ -248,14 +248,14 @@ curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/b582
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
     "data": {
         "id": "b5829e4a-3845-4624-a7fb-ea3b35e843b0",
-        "name": "weknora new",
-        "description": "weknora description new",
+        "name": "old-monkey new",
+        "description": "old-monkey description new",
         "tenant_id": 1,
         "chunking_config": {
             "chunk_size": 1000,
@@ -297,9 +297,9 @@ curl --location --request PUT 'http://localhost:8080/api/v1/knowledge-bases/b582
 }
 ```
 
-## DELETE `/knowledge-bases/:id` - 删除知识库
+## DELETE `/knowledge-bases/:id` - 
 
-**请求**:
+****:
 
 ```curl
 curl --location --request DELETE 'http://localhost:8080/api/v1/knowledge-bases/b5829e4a-3845-4624-a7fb-ea3b35e843b0' \
@@ -307,7 +307,7 @@ curl --location --request DELETE 'http://localhost:8080/api/v1/knowledge-bases/b
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ'
 ```
 
-**响应**:
+****:
 
 ```json
 {
@@ -316,44 +316,44 @@ curl --location --request DELETE 'http://localhost:8080/api/v1/knowledge-bases/b
 }
 ```
 
-## GET `/knowledge-bases/:id/hybrid-search` - 混合搜索
+## GET `/knowledge-bases/:id/hybrid-search` - 
 
-执行向量搜索和关键词搜索的混合检索。
+。
 
-**注意**：此接口使用 GET 方法但需要 JSON 请求体。
+****： GET  JSON 。
 
-**请求参数**：
-- `query_text`: 搜索查询文本（必填）
-- `vector_threshold`: 向量相似度阈值（0-1，可选）
-- `keyword_threshold`: 关键词匹配阈值（可选）
-- `match_count`: 返回结果数量（可选）
-- `disable_keywords_match`: 是否禁用关键词匹配（可选）
-- `disable_vector_match`: 是否禁用向量匹配（可选）
+****：
+- `query_text`: （）
+- `vector_threshold`: （0-1，）
+- `keyword_threshold`: （）
+- `match_count`: （）
+- `disable_keywords_match`: （）
+- `disable_vector_match`: （）
 
-**请求**:
+****:
 
 ```curl
 curl --location --request GET 'http://localhost:8080/api/v1/knowledge-bases/kb-00000001/hybrid-search' \
 --header 'X-API-Key: sk-vQHV2NZI_LK5W7wHQvH3yGYExX8YnhaHwZipUYbiZKCYJbBQ' \
 --header 'Content-Type: application/json' \
 --data '{
-    "query_text": "如何使用知识库",
+    "query_text": "",
     "vector_threshold": 0.5,
     "match_count": 10
 }'
 ```
 
-**响应**:
+****:
 
 ```json
 {
     "data": [
         {
             "id": "chunk-00000001",
-            "content": "知识库是用于存储和检索知识的系统...",
+            "content": "...",
             "knowledge_id": "knowledge-00000001",
             "chunk_index": 0,
-            "knowledge_title": "知识库使用指南",
+            "knowledge_title": "",
             "start_at": 0,
             "end_at": 500,
             "seq": 1,

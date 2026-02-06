@@ -26,7 +26,7 @@ if _version_not_supported:
 
 
 class DocReaderStub(object):
-    """文档读取服务
+    """
     """
 
     def __init__(self, channel):
@@ -48,18 +48,18 @@ class DocReaderStub(object):
 
 
 class DocReaderServicer(object):
-    """文档读取服务
+    """
     """
 
     def ReadFromFile(self, request, context):
-        """从文件读取文档
+        """
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
     def ReadFromURL(self, request, context):
-        """从URL读取文档
+        """URL
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -87,7 +87,7 @@ def add_DocReaderServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class DocReader(object):
-    """文档读取服务
+    """
     """
 
     @staticmethod

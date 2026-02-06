@@ -13,25 +13,25 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Tencent/WeKnora/docreader/client"
-	"github.com/Tencent/WeKnora/docreader/proto"
-	chatpipline "github.com/Tencent/WeKnora/internal/application/service/chat_pipline"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/chat"
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/models/rerank"
-	"github.com/Tencent/WeKnora/internal/models/utils/ollama"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/docreader/client"
+	"github.com/Tencent/OLD-MONKEY/docreader/proto"
+	chatpipline "github.com/Tencent/OLD-MONKEY/internal/application/service/chat_pipline"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/models/chat"
+	"github.com/Tencent/OLD-MONKEY/internal/models/embedding"
+	"github.com/Tencent/OLD-MONKEY/internal/models/rerank"
+	"github.com/Tencent/OLD-MONKEY/internal/models/utils/ollama"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/utils"
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"github.com/ollama/ollama/api"
 )
 
-// DownloadTask 下载任务信息
+// DownloadTask 
 type DownloadTask struct {
 	ID        string     `json:"id"`
 	ModelName string     `json:"modelName"`
@@ -42,13 +42,13 @@ type DownloadTask struct {
 	EndTime   *time.Time `json:"endTime,omitempty"`
 }
 
-// 全局下载任务管理器
+// 
 var (
 	downloadTasks = make(map[string]*DownloadTask)
 	tasksMutex    sync.RWMutex
 )
 
-// InitializationHandler 初始化处理器
+// InitializationHandler 
 type InitializationHandler struct {
 	config           *config.Config
 	tenantService    interfaces.TenantService
@@ -60,7 +60,7 @@ type InitializationHandler struct {
 	docReaderClient  *client.Client
 }
 
-// NewInitializationHandler 创建初始化处理器
+// NewInitializationHandler 
 func NewInitializationHandler(
 	config *config.Config,
 	tenantService interfaces.TenantService,
@@ -83,20 +83,20 @@ func NewInitializationHandler(
 	}
 }
 
-// KBModelConfigRequest 知识库模型配置请求（简化版，只传模型ID）
+// KBModelConfigRequest （，ID）
 type KBModelConfigRequest struct {
 	LLMModelID       string           `json:"llmModelId"       binding:"required"`
 	EmbeddingModelID string           `json:"embeddingModelId" binding:"required"`
 	VLMConfig        *types.VLMConfig `json:"vlm_config"`
 
-	// 文档分块配置
+	// 
 	DocumentSplitting struct {
 		ChunkSize    int      `json:"chunkSize"`
 		ChunkOverlap int      `json:"chunkOverlap"`
 		Separators   []string `json:"separators"`
 	} `json:"documentSplitting"`
 
-	// 多模态配置
+	// 
 	Multimodal struct {
 		Enabled     bool   `json:"enabled"`
 		StorageType string `json:"storageType"` // "cos" or "minio"
@@ -115,7 +115,7 @@ type KBModelConfigRequest struct {
 		} `json:"minio"`
 	} `json:"multimodal"`
 
-	// 知识图谱配置
+	// 
 	NodeExtract struct {
 		Enabled   bool                  `json:"enabled"`
 		Text      string                `json:"text"`
@@ -124,14 +124,14 @@ type KBModelConfigRequest struct {
 		Relations []types.GraphRelation `json:"relations"`
 	} `json:"nodeExtract"`
 
-	// 问题生成配置
+	// 
 	QuestionGeneration struct {
 		Enabled       bool `json:"enabled"`
 		QuestionCount int  `json:"questionCount"`
 	} `json:"questionGeneration"`
 }
 
-// InitializationRequest 初始化请求结构
+// InitializationRequest 
 type InitializationRequest struct {
 	LLM struct {
 		Source    string `json:"source" binding:"required"`
@@ -145,7 +145,7 @@ type InitializationRequest struct {
 		ModelName string `json:"modelName" binding:"required"`
 		BaseURL   string `json:"baseUrl"`
 		APIKey    string `json:"apiKey"`
-		Dimension int    `json:"dimension"` // 添加embedding维度字段
+		Dimension int    `json:"dimension"` // embedding
 	} `json:"embedding" binding:"required"`
 
 	Rerank struct {
@@ -206,16 +206,16 @@ type InitializationRequest struct {
 }
 
 // UpdateKBConfig godoc
-// @Summary      更新知识库配置
-// @Description  根据知识库ID更新模型和分块配置
-// @Tags         初始化
+// @Summary      
+// @Description  ID
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        kbId     path      string               true  "知识库ID"
-// @Param        request  body      KBModelConfigRequest true  "配置请求"
-// @Success      200      {object}  map[string]interface{}  "更新成功"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
-// @Failure      404      {object}  errors.AppError         "知识库不存在"
+// @Param        kbId     path      string               true  "ID"
+// @Param        request  body      KBModelConfigRequest true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
+// @Failure      404      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/kb/{kbId}/config [put]
@@ -230,17 +230,17 @@ func (h *InitializationHandler) UpdateKBConfig(c *gin.Context) {
 		return
 	}
 
-	// 获取知识库信息
+	// 
 	kb, err := h.kbService.GetKnowledgeBaseByID(ctx, kbIdStr)
 	if err != nil || kb == nil {
 		logger.ErrorWithFields(ctx, err, map[string]interface{}{"kbId": utils.SanitizeForLog(kbIdStr)})
-		c.Error(errors.NewNotFoundError("知识库不存在"))
+		c.Error(errors.NewNotFoundError(""))
 		return
 	}
 
-	// 检查Embedding模型是否可以修改
+	// Embedding
 	if kb.EmbeddingModelID != "" && kb.EmbeddingModelID != req.EmbeddingModelID {
-		// 检查是否已有文件
+		// 
 		knowledgeList, err := h.knowledgeService.ListPagedKnowledgeByKnowledgeBaseID(ctx,
 			kbIdStr, &types.Pagination{
 				Page:     1,
@@ -248,31 +248,31 @@ func (h *InitializationHandler) UpdateKBConfig(c *gin.Context) {
 			}, "", "", "")
 		if err == nil && knowledgeList != nil && knowledgeList.Total > 0 {
 			logger.Error(ctx, "Cannot change embedding model when files exist")
-			c.Error(errors.NewBadRequestError("知识库中已有文件，无法修改Embedding模型"))
+			c.Error(errors.NewBadRequestError("，Embedding"))
 			return
 		}
 	}
 
-	// 从数据库获取模型详情并验证
+	// 
 	llmModel, err := h.modelService.GetModelByID(ctx, req.LLMModelID)
 	if err != nil || llmModel == nil {
 		logger.Error(ctx, "LLM model not found")
-		c.Error(errors.NewBadRequestError("LLM模型不存在"))
+		c.Error(errors.NewBadRequestError("LLM"))
 		return
 	}
 
 	embeddingModel, err := h.modelService.GetModelByID(ctx, req.EmbeddingModelID)
 	if err != nil || embeddingModel == nil {
 		logger.Error(ctx, "Embedding model not found")
-		c.Error(errors.NewBadRequestError("Embedding模型不存在"))
+		c.Error(errors.NewBadRequestError("Embedding"))
 		return
 	}
 
-	// 更新知识库的模型ID
+	// ID
 	kb.SummaryModelID = req.LLMModelID
 	kb.EmbeddingModelID = req.EmbeddingModelID
 
-	// 处理多模态模型配置
+	// 
 	kb.VLMConfig = types.VLMConfig{}
 	if req.VLMConfig != nil && req.Multimodal.Enabled && req.VLMConfig.ModelID != "" {
 		vllmModel, err := h.modelService.GetModelByID(ctx, req.VLMConfig.ModelID)
@@ -287,7 +287,7 @@ func (h *InitializationHandler) UpdateKBConfig(c *gin.Context) {
 		kb.VLMConfig.ModelID = ""
 	}
 
-	// 更新文档分块配置
+	// 
 	if req.DocumentSplitting.ChunkSize > 0 {
 		kb.ChunkingConfig.ChunkSize = req.DocumentSplitting.ChunkSize
 	}
@@ -298,7 +298,7 @@ func (h *InitializationHandler) UpdateKBConfig(c *gin.Context) {
 		kb.ChunkingConfig.Separators = req.DocumentSplitting.Separators
 	}
 
-	// 更新多模态配置
+	// 
 	if req.Multimodal.Enabled {
 		switch strings.ToLower(req.Multimodal.StorageType) {
 		case "cos":
@@ -325,13 +325,13 @@ func (h *InitializationHandler) UpdateKBConfig(c *gin.Context) {
 			}
 		}
 	} else {
-		// 多模态未启用时，清空存储配置
+		// ，
 		kb.StorageConfig = types.StorageConfig{}
 	}
 
-	// 更新知识图谱配置
+	// 
 	if req.NodeExtract.Enabled {
-		// 转换 Nodes 和 Relations 为指针类型
+		//  Nodes  Relations 
 		nodes := make([]*types.GraphNode, len(req.NodeExtract.Nodes))
 		for i := range req.NodeExtract.Nodes {
 			nodes[i] = &req.NodeExtract.Nodes[i]
@@ -357,7 +357,7 @@ func (h *InitializationHandler) UpdateKBConfig(c *gin.Context) {
 		return
 	}
 
-	// 更新问题生成配置
+	// 
 	if req.QuestionGeneration.Enabled {
 		questionCount := req.QuestionGeneration.QuestionCount
 		if questionCount <= 0 {
@@ -374,29 +374,29 @@ func (h *InitializationHandler) UpdateKBConfig(c *gin.Context) {
 		kb.QuestionGenerationConfig = &types.QuestionGenerationConfig{Enabled: false}
 	}
 
-	// 保存更新后的知识库
+	// 
 	if err := h.kbRepository.UpdateKnowledgeBase(ctx, kb); err != nil {
 		logger.Error(ctx, "Failed to update knowledge base", err)
-		c.Error(errors.NewInternalServerError("更新知识库失败: " + err.Error()))
+		c.Error(errors.NewInternalServerError(": " + err.Error()))
 		return
 	}
 
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
-		"message": "配置更新成功",
+		"message": "",
 	})
 }
 
 // InitializeByKB godoc
-// @Summary      初始化知识库配置
-// @Description  根据知识库ID执行完整配置更新
-// @Tags         初始化
+// @Summary      
+// @Description  ID
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        kbId     path      string  true  "知识库ID"
-// @Param        request  body      object  true  "初始化请求"
-// @Success      200      {object}  map[string]interface{}  "初始化成功"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        kbId     path      string  true  "ID"
+// @Param        request  body      object  true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/kb/{kbId} [post]
@@ -438,13 +438,13 @@ func (h *InitializationHandler) InitializeByKB(c *gin.Context) {
 
 	if err := h.kbRepository.UpdateKnowledgeBase(ctx, kb); err != nil {
 		logger.ErrorWithFields(ctx, err, map[string]interface{}{"kbId": utils.SanitizeForLog(kbIdStr)})
-		c.Error(errors.NewInternalServerError("更新知识库配置失败: " + err.Error()))
+		c.Error(errors.NewInternalServerError(": " + err.Error()))
 		return
 	}
 
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
-		"message": "知识库配置更新成功",
+		"message": "",
 		"data": gin.H{
 			"models":         processedModels,
 			"knowledge_base": kb,
@@ -465,11 +465,11 @@ func (h *InitializationHandler) getKnowledgeBaseForInitialization(ctx context.Co
 	kb, err := h.kbService.GetKnowledgeBaseByID(ctx, kbIdStr)
 	if err != nil {
 		logger.ErrorWithFields(ctx, err, map[string]interface{}{"kbId": utils.SanitizeForLog(kbIdStr)})
-		return nil, errors.NewInternalServerError("获取知识库信息失败: " + err.Error())
+		return nil, errors.NewInternalServerError(": " + err.Error())
 	}
 	if kb == nil {
 		logger.Error(ctx, "Knowledge base not found")
-		return nil, errors.NewNotFoundError("知识库不存在")
+		return nil, errors.NewNotFoundError("")
 	}
 	return kb, nil
 }
@@ -492,14 +492,14 @@ func (h *InitializationHandler) validateMultimodalConfig(ctx context.Context, re
 	storageType := strings.ToLower(req.Multimodal.StorageType)
 	if req.Multimodal.VLM == nil {
 		logger.Error(ctx, "Multimodal enabled but missing VLM configuration")
-		return errors.NewBadRequestError("启用多模态时需要配置VLM信息")
+		return errors.NewBadRequestError("VLM")
 	}
 	if req.Multimodal.VLM.InterfaceType == "ollama" {
 		req.Multimodal.VLM.BaseURL = os.Getenv("OLLAMA_BASE_URL") + "/v1"
 	}
 	if req.Multimodal.VLM.ModelName == "" || req.Multimodal.VLM.BaseURL == "" {
 		logger.Error(ctx, "VLM configuration incomplete")
-		return errors.NewBadRequestError("VLM配置不完整")
+		return errors.NewBadRequestError("VLM")
 	}
 
 	switch storageType {
@@ -508,13 +508,13 @@ func (h *InitializationHandler) validateMultimodalConfig(ctx context.Context, re
 			req.Multimodal.COS.Region == "" || req.Multimodal.COS.BucketName == "" ||
 			req.Multimodal.COS.AppID == "" {
 			logger.Error(ctx, "COS configuration incomplete")
-			return errors.NewBadRequestError("COS配置不完整")
+			return errors.NewBadRequestError("COS")
 		}
 	case "minio":
 		if req.Multimodal.Minio == nil || req.Multimodal.Minio.BucketName == "" ||
 			os.Getenv("MINIO_ACCESS_KEY_ID") == "" || os.Getenv("MINIO_SECRET_ACCESS_KEY") == "" {
 			logger.Error(ctx, "MinIO configuration incomplete")
-			return errors.NewBadRequestError("MinIO配置不完整")
+			return errors.NewBadRequestError("MinIO")
 		}
 	}
 	return nil
@@ -526,7 +526,7 @@ func validateRerankConfig(ctx context.Context, req *InitializationRequest) error
 	}
 	if req.Rerank.ModelName == "" || req.Rerank.BaseURL == "" {
 		logger.Error(ctx, "Rerank configuration incomplete")
-		return errors.NewBadRequestError("Rerank配置不完整")
+		return errors.NewBadRequestError("Rerank")
 	}
 	return nil
 }
@@ -537,15 +537,15 @@ func validateNodeExtractConfig(ctx context.Context, req *InitializationRequest) 
 	}
 	if strings.ToLower(os.Getenv("NEO4J_ENABLE")) != "true" {
 		logger.Error(ctx, "Node Extractor configuration incomplete")
-		return errors.NewBadRequestError("请正确配置环境变量NEO4J_ENABLE")
+		return errors.NewBadRequestError("NEO4J_ENABLE")
 	}
 	if req.NodeExtract.Text == "" || len(req.NodeExtract.Tags) == 0 {
 		logger.Error(ctx, "Node Extractor configuration incomplete")
-		return errors.NewBadRequestError("Node Extractor配置不完整")
+		return errors.NewBadRequestError("Node Extractor")
 	}
 	if len(req.NodeExtract.Nodes) == 0 || len(req.NodeExtract.Relations) == 0 {
 		logger.Error(ctx, "Node Extractor configuration incomplete")
-		return errors.NewBadRequestError("请先提取实体和关系")
+		return errors.NewBadRequestError("")
 	}
 	return nil
 }
@@ -643,7 +643,7 @@ func (h *InitializationHandler) processInitializationModels(
 					"model_id": model.ID,
 					"kb_id":    kbIdStr,
 				})
-				return nil, errors.NewInternalServerError("更新模型失败: " + err.Error())
+				return nil, errors.NewInternalServerError(": " + err.Error())
 			}
 			processedModels = append(processedModels, existingModel)
 			continue
@@ -654,7 +654,7 @@ func (h *InitializationHandler) processInitializationModels(
 				"model_id": model.ID,
 				"kb_id":    kbIdStr,
 			})
-			return nil, errors.NewInternalServerError("创建模型失败: " + err.Error())
+			return nil, errors.NewInternalServerError(": " + err.Error())
 		}
 		processedModels = append(processedModels, model)
 	}
@@ -791,12 +791,12 @@ func extractModelIDs(processedModels []*types.Model) (embeddingModelID, llmModel
 }
 
 // CheckOllamaStatus godoc
-// @Summary      检查Ollama服务状态
-// @Description  检查Ollama服务是否可用
-// @Tags         初始化
+// @Summary      Ollama
+// @Description  Ollama
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Success      200  {object}  map[string]interface{}  "Ollama状态"
+// @Success      200  {object}  map[string]interface{}  "Ollama"
 // @Router       /initialization/ollama/status [get]
 func (h *InitializationHandler) CheckOllamaStatus(c *gin.Context) {
 	ctx := c.Request.Context()
@@ -809,7 +809,7 @@ func (h *InitializationHandler) CheckOllamaStatus(c *gin.Context) {
 		baseURL = "http://host.docker.internal:11434"
 	}
 
-	// 检查Ollama服务是否可用
+	// Ollama
 	err := h.ollamaService.StartService(ctx)
 	if err != nil {
 		logger.ErrorWithFields(ctx, err, nil)
@@ -842,14 +842,14 @@ func (h *InitializationHandler) CheckOllamaStatus(c *gin.Context) {
 }
 
 // CheckOllamaModels godoc
-// @Summary      检查Ollama模型状态
-// @Description  检查指定的Ollama模型是否已安装
-// @Tags         初始化
+// @Summary      Ollama
+// @Description  Ollama
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      object{models=[]string}  true  "模型名称列表"
-// @Success      200      {object}  map[string]interface{}   "模型状态"
-// @Failure      400      {object}  errors.AppError          "请求参数错误"
+// @Param        request  body      object{models=[]string}  true  ""
+// @Success      200      {object}  map[string]interface{}   ""
+// @Failure      400      {object}  errors.AppError          ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/ollama/models/check [post]
@@ -868,19 +868,19 @@ func (h *InitializationHandler) CheckOllamaModels(c *gin.Context) {
 		return
 	}
 
-	// 检查Ollama服务是否可用
+	// Ollama
 	if !h.ollamaService.IsAvailable() {
 		err := h.ollamaService.StartService(ctx)
 		if err != nil {
 			logger.ErrorWithFields(ctx, err, nil)
-			c.Error(errors.NewInternalServerError("Ollama服务不可用: " + err.Error()))
+			c.Error(errors.NewInternalServerError("Ollama: " + err.Error()))
 			return
 		}
 	}
 
 	modelStatus := make(map[string]bool)
 
-	// 检查每个模型是否存在
+	// 
 	for _, modelName := range req.Models {
 		available, err := h.ollamaService.IsModelAvailable(ctx, modelName)
 		if err != nil {
@@ -904,14 +904,14 @@ func (h *InitializationHandler) CheckOllamaModels(c *gin.Context) {
 }
 
 // DownloadOllamaModel godoc
-// @Summary      下载Ollama模型
-// @Description  异步下载指定的Ollama模型
-// @Tags         初始化
+// @Summary      Ollama
+// @Description  Ollama
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      object{modelName=string}  true  "模型名称"
-// @Success      200      {object}  map[string]interface{}    "下载任务信息"
-// @Failure      400      {object}  errors.AppError           "请求参数错误"
+// @Param        request  body      object{modelName=string}  true  ""
+// @Success      200      {object}  map[string]interface{}    ""
+// @Failure      400      {object}  errors.AppError           ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/ollama/models/download [post]
@@ -930,27 +930,27 @@ func (h *InitializationHandler) DownloadOllamaModel(c *gin.Context) {
 		return
 	}
 
-	// 检查Ollama服务是否可用
+	// Ollama
 	if !h.ollamaService.IsAvailable() {
 		err := h.ollamaService.StartService(ctx)
 		if err != nil {
 			logger.ErrorWithFields(ctx, err, nil)
-			c.Error(errors.NewInternalServerError("Ollama服务不可用: " + err.Error()))
+			c.Error(errors.NewInternalServerError("Ollama: " + err.Error()))
 			return
 		}
 	}
 
-	// 检查模型是否已存在
+	// 
 	available, err := h.ollamaService.IsModelAvailable(ctx, req.ModelName)
 	if err != nil {
-		c.Error(errors.NewInternalServerError("检查模型状态失败: " + err.Error()))
+		c.Error(errors.NewInternalServerError(": " + err.Error()))
 		return
 	}
 
 	if available {
 		c.JSON(http.StatusOK, gin.H{
 			"success": true,
-			"message": "模型已存在",
+			"message": "",
 			"data": gin.H{
 				"modelName": req.ModelName,
 				"status":    "completed",
@@ -960,14 +960,14 @@ func (h *InitializationHandler) DownloadOllamaModel(c *gin.Context) {
 		return
 	}
 
-	// 检查是否已有相同模型的下载任务
+	// 
 	tasksMutex.RLock()
 	for _, task := range downloadTasks {
 		if task.ModelName == req.ModelName && (task.Status == "pending" || task.Status == "downloading") {
 			tasksMutex.RUnlock()
 			c.JSON(http.StatusOK, gin.H{
 				"success": true,
-				"message": "模型下载任务已存在",
+				"message": "",
 				"data": gin.H{
 					"taskId":    task.ID,
 					"modelName": task.ModelName,
@@ -980,14 +980,14 @@ func (h *InitializationHandler) DownloadOllamaModel(c *gin.Context) {
 	}
 	tasksMutex.RUnlock()
 
-	// 创建下载任务
+	// 
 	taskID := uuid.New().String()
 	task := &DownloadTask{
 		ID:        taskID,
 		ModelName: req.ModelName,
 		Status:    "pending",
 		Progress:  0.0,
-		Message:   "准备下载",
+		Message:   "",
 		StartTime: time.Now(),
 	}
 
@@ -995,7 +995,7 @@ func (h *InitializationHandler) DownloadOllamaModel(c *gin.Context) {
 	downloadTasks[taskID] = task
 	tasksMutex.Unlock()
 
-	// 启动异步下载
+	// 
 	newCtx, cancel := context.WithTimeout(context.Background(), 12*time.Hour)
 	go func() {
 		defer cancel()
@@ -1005,7 +1005,7 @@ func (h *InitializationHandler) DownloadOllamaModel(c *gin.Context) {
 	logger.Infof(ctx, "Created download task for model, task ID: %s", taskID)
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
-		"message": "模型下载任务已创建",
+		"message": "",
 		"data": gin.H{
 			"taskId":    taskID,
 			"modelName": req.ModelName,
@@ -1016,14 +1016,14 @@ func (h *InitializationHandler) DownloadOllamaModel(c *gin.Context) {
 }
 
 // GetDownloadProgress godoc
-// @Summary      获取下载进度
-// @Description  获取Ollama模型下载任务的进度
-// @Tags         初始化
+// @Summary      
+// @Description  Ollama
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        taskId  path      string  true  "任务ID"
-// @Success      200     {object}  map[string]interface{}  "下载进度"
-// @Failure      404     {object}  errors.AppError         "任务不存在"
+// @Param        taskId  path      string  true  "ID"
+// @Success      200     {object}  map[string]interface{}  ""
+// @Failure      404     {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/ollama/download/{taskId} [get]
@@ -1031,7 +1031,7 @@ func (h *InitializationHandler) GetDownloadProgress(c *gin.Context) {
 	taskID := c.Param("taskId")
 
 	if taskID == "" {
-		c.Error(errors.NewBadRequestError("任务ID不能为空"))
+		c.Error(errors.NewBadRequestError("ID"))
 		return
 	}
 
@@ -1040,7 +1040,7 @@ func (h *InitializationHandler) GetDownloadProgress(c *gin.Context) {
 	tasksMutex.RUnlock()
 
 	if !exists {
-		c.Error(errors.NewNotFoundError("下载任务不存在"))
+		c.Error(errors.NewNotFoundError(""))
 		return
 	}
 
@@ -1051,12 +1051,12 @@ func (h *InitializationHandler) GetDownloadProgress(c *gin.Context) {
 }
 
 // ListDownloadTasks godoc
-// @Summary      列出下载任务
-// @Description  列出所有Ollama模型下载任务
-// @Tags         初始化
+// @Summary      
+// @Description  Ollama
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Success      200  {object}  map[string]interface{}  "任务列表"
+// @Success      200  {object}  map[string]interface{}  ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/ollama/download/tasks [get]
@@ -1075,13 +1075,13 @@ func (h *InitializationHandler) ListDownloadTasks(c *gin.Context) {
 }
 
 // ListOllamaModels godoc
-// @Summary      列出Ollama模型
-// @Description  列出已安装的Ollama模型
-// @Tags         初始化
+// @Summary      Ollama
+// @Description  Ollama
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Success      200  {object}  map[string]interface{}  "模型列表"
-// @Failure      500  {object}  errors.AppError         "服务器错误"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      500  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/ollama/models [get]
@@ -1090,20 +1090,20 @@ func (h *InitializationHandler) ListOllamaModels(c *gin.Context) {
 
 	logger.Info(ctx, "Listing installed Ollama models")
 
-	// 确保服务可用
+	// 
 	if !h.ollamaService.IsAvailable() {
 		if err := h.ollamaService.StartService(ctx); err != nil {
 			logger.ErrorWithFields(ctx, err, nil)
-			c.Error(errors.NewInternalServerError("Ollama服务不可用: " + err.Error()))
+			c.Error(errors.NewInternalServerError("Ollama: " + err.Error()))
 			return
 		}
 	}
 
-	// 使用 ListModelsDetailed 获取包含大小等详细信息的模型列表
+	//  ListModelsDetailed 
 	models, err := h.ollamaService.ListModelsDetailed(ctx)
 	if err != nil {
 		logger.ErrorWithFields(ctx, err, nil)
-		c.Error(errors.NewInternalServerError("获取模型列表失败: " + err.Error()))
+		c.Error(errors.NewInternalServerError(": " + err.Error()))
 		return
 	}
 
@@ -1115,70 +1115,70 @@ func (h *InitializationHandler) ListOllamaModels(c *gin.Context) {
 	})
 }
 
-// downloadModelAsync 异步下载模型
+// downloadModelAsync 
 func (h *InitializationHandler) downloadModelAsync(ctx context.Context,
 	taskID, modelName string,
 ) {
 	logger.Infof(ctx, "Starting async download for model, task: %s", taskID)
 
-	// 更新任务状态为下载中
-	h.updateTaskStatus(taskID, "downloading", 0.0, "开始下载模型")
+	// 
+	h.updateTaskStatus(taskID, "downloading", 0.0, "")
 
-	// 执行下载，带进度回调
+	// ，
 	err := h.pullModelWithProgress(ctx, modelName, func(progress float64, message string) {
 		h.updateTaskStatus(taskID, "downloading", progress, message)
 	})
 	if err != nil {
 		logger.Error(ctx, "Failed to download model", err)
-		h.updateTaskStatus(taskID, "failed", 0.0, fmt.Sprintf("下载失败: %v", err))
+		h.updateTaskStatus(taskID, "failed", 0.0, fmt.Sprintf(": %v", err))
 		return
 	}
 
-	// 下载成功
+	// 
 	logger.Infof(ctx, "Model downloaded successfully, task: %s", taskID)
-	h.updateTaskStatus(taskID, "completed", 100.0, "下载完成")
+	h.updateTaskStatus(taskID, "completed", 100.0, "")
 }
 
-// pullModelWithProgress 下载模型并提供进度回调
+// pullModelWithProgress 
 func (h *InitializationHandler) pullModelWithProgress(ctx context.Context,
 	modelName string,
 	progressCallback func(float64, string),
 ) error {
-	// 检查服务是否可用
+	// 
 	if err := h.ollamaService.StartService(ctx); err != nil {
 		logger.ErrorWithFields(ctx, err, nil)
 		return err
 	}
 
-	// 检查模型是否已存在
+	// 
 	available, err := h.ollamaService.IsModelAvailable(ctx, modelName)
 	if err != nil {
 		logger.Error(ctx, "Failed to check model availability", err)
 		return err
 	}
 	if available {
-		progressCallback(100.0, "模型已存在")
+		progressCallback(100.0, "")
 		return nil
 	}
 
-	// 创建下载请求
+	// 
 	pullReq := &api.PullRequest{
 		Name: modelName,
 	}
 
-	// 使用Ollama客户端的Pull方法，带进度回调
+	// OllamaPull，
 	err = h.ollamaService.GetClient().Pull(ctx, pullReq, func(progress api.ProgressResponse) error {
 		progressPercent := 0.0
-		message := "下载中"
+		message := ""
 
 		if progress.Total > 0 && progress.Completed > 0 {
 			progressPercent = float64(progress.Completed) / float64(progress.Total) * 100
-			message = fmt.Sprintf("下载中: %.1f%% (%s)", progressPercent, progress.Status)
+			message = fmt.Sprintf(": %.1f%% (%s)", progressPercent, progress.Status)
 		} else if progress.Status != "" {
 			message = progress.Status
 		}
 
-		// 调用进度回调
+		// 
 		progressCallback(progressPercent, message)
 
 		logger.Infof(ctx,
@@ -1193,7 +1193,7 @@ func (h *InitializationHandler) pullModelWithProgress(ctx context.Context,
 	return nil
 }
 
-// updateTaskStatus 更新任务状态
+// updateTaskStatus 
 func (h *InitializationHandler) updateTaskStatus(
 	taskID, status string, progress float64, message string,
 ) {
@@ -1213,14 +1213,14 @@ func (h *InitializationHandler) updateTaskStatus(
 }
 
 // GetCurrentConfigByKB godoc
-// @Summary      获取知识库配置
-// @Description  根据知识库ID获取当前配置信息
-// @Tags         初始化
+// @Summary      
+// @Description  ID
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        kbId  path      string  true  "知识库ID"
-// @Success      200   {object}  map[string]interface{}  "配置信息"
-// @Failure      404   {object}  errors.AppError         "知识库不存在"
+// @Param        kbId  path      string  true  "ID"
+// @Success      200   {object}  map[string]interface{}  ""
+// @Failure      404   {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/kb/{kbId}/config [get]
@@ -1230,21 +1230,21 @@ func (h *InitializationHandler) GetCurrentConfigByKB(c *gin.Context) {
 
 	logger.Info(ctx, "Getting configuration for knowledge base")
 
-	// 获取指定知识库信息
+	// 
 	kb, err := h.kbService.GetKnowledgeBaseByID(ctx, kbIdStr)
 	if err != nil {
 		logger.Error(ctx, "Failed to get knowledge base", err)
-		c.Error(errors.NewInternalServerError("获取知识库信息失败: " + err.Error()))
+		c.Error(errors.NewInternalServerError(": " + err.Error()))
 		return
 	}
 
 	if kb == nil {
 		logger.Error(ctx, "Knowledge base not found")
-		c.Error(errors.NewNotFoundError("知识库不存在"))
+		c.Error(errors.NewNotFoundError(""))
 		return
 	}
 
-	// 根据知识库的模型ID获取特定模型
+	// ID
 	var models []*types.Model
 	modelIDs := []string{
 		kb.EmbeddingModelID,
@@ -1257,7 +1257,7 @@ func (h *InitializationHandler) GetCurrentConfigByKB(c *gin.Context) {
 			model, err := h.modelService.GetModelByID(ctx, modelID)
 			if err != nil {
 				logger.Warn(ctx, "Failed to get model", err)
-				// 如果模型不存在或获取失败，继续处理其他模型
+				// ，
 				continue
 			}
 			if model != nil {
@@ -1266,7 +1266,7 @@ func (h *InitializationHandler) GetCurrentConfigByKB(c *gin.Context) {
 		}
 	}
 
-	// 检查知识库是否有文件
+	// 
 	knowledgeList, err := h.knowledgeService.ListPagedKnowledgeByKnowledgeBaseID(ctx,
 		kbIdStr, &types.Pagination{
 			Page:     1,
@@ -1274,7 +1274,7 @@ func (h *InitializationHandler) GetCurrentConfigByKB(c *gin.Context) {
 		}, "", "", "")
 	hasFiles := err == nil && knowledgeList != nil && knowledgeList.Total > 0
 
-	// 构建配置响应
+	// 
 	config := h.buildConfigResponse(ctx, models, kb, hasFiles)
 
 	logger.Info(ctx, "Knowledge base configuration retrieved successfully")
@@ -1284,7 +1284,7 @@ func (h *InitializationHandler) GetCurrentConfigByKB(c *gin.Context) {
 	})
 }
 
-// buildConfigResponse 构建配置响应数据
+// buildConfigResponse 
 func (h *InitializationHandler) buildConfigResponse(ctx context.Context, models []*types.Model,
 	kb *types.KnowledgeBase, hasFiles bool,
 ) map[string]interface{} {
@@ -1292,7 +1292,7 @@ func (h *InitializationHandler) buildConfigResponse(ctx context.Context, models 
 		"hasFiles": hasFiles,
 	}
 
-	// 按类型分组模型
+	// 
 	for _, model := range models {
 		if model == nil {
 			continue
@@ -1345,7 +1345,7 @@ func (h *InitializationHandler) buildConfigResponse(ctx context.Context, models 
 		}
 	}
 
-	// 判断多模态是否启用：有VLM模型ID或有存储配置
+	// ：VLMID
 	hasMultimodal := (kb.VLMConfig.IsEnabled() ||
 		kb.StorageConfig.SecretID != "" || kb.StorageConfig.BucketName != "")
 	if config["multimodal"] == nil {
@@ -1353,11 +1353,11 @@ func (h *InitializationHandler) buildConfigResponse(ctx context.Context, models 
 			"enabled": hasMultimodal,
 		}
 	} else {
-		// 如果已经设置过 multimodal，更新 enabled 状态
+		//  multimodal， enabled 
 		config["multimodal"].(map[string]interface{})["enabled"] = hasMultimodal
 	}
 
-	// 如果没有Rerank模型，设置rerank为disabled
+	// Rerank，rerankdisabled
 	if config["rerank"] == nil {
 		config["rerank"] = map[string]interface{}{
 			"enabled":   false,
@@ -1367,7 +1367,7 @@ func (h *InitializationHandler) buildConfigResponse(ctx context.Context, models 
 		}
 	}
 
-	// 添加知识库的文档分割配置
+	// 
 	if kb != nil {
 		config["documentSplitting"] = map[string]interface{}{
 			"chunkSize":    kb.ChunkingConfig.ChunkSize,
@@ -1375,7 +1375,7 @@ func (h *InitializationHandler) buildConfigResponse(ctx context.Context, models 
 			"separators":   kb.ChunkingConfig.Separators,
 		}
 
-		// 添加多模态的COS配置信息
+		// COS
 		if kb.StorageConfig.SecretID != "" {
 			if config["multimodal"] == nil {
 				config["multimodal"] = map[string]interface{}{
@@ -1420,7 +1420,7 @@ func (h *InitializationHandler) buildConfigResponse(ctx context.Context, models 
 	return config
 }
 
-// RemoteModelCheckRequest 远程模型检查请求结构
+// RemoteModelCheckRequest 
 type RemoteModelCheckRequest struct {
 	ModelName string `json:"modelName" binding:"required"`
 	BaseURL   string `json:"baseUrl"   binding:"required"`
@@ -1428,14 +1428,14 @@ type RemoteModelCheckRequest struct {
 }
 
 // CheckRemoteModel godoc
-// @Summary      检查远程模型
-// @Description  检查远程API模型连接是否正常
-// @Tags         初始化
+// @Summary      
+// @Description  API
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      RemoteModelCheckRequest  true  "模型检查请求"
-// @Success      200      {object}  map[string]interface{}   "检查结果"
-// @Failure      400      {object}  errors.AppError          "请求参数错误"
+// @Param        request  body      RemoteModelCheckRequest  true  ""
+// @Success      200      {object}  map[string]interface{}   ""
+// @Failure      400      {object}  errors.AppError          ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/models/remote/check [post]
@@ -1451,14 +1451,14 @@ func (h *InitializationHandler) CheckRemoteModel(c *gin.Context) {
 		return
 	}
 
-	// 验证请求参数
+	// 
 	if req.ModelName == "" || req.BaseURL == "" {
 		logger.Error(ctx, "Model name and base URL are required")
-		c.Error(errors.NewBadRequestError("模型名称和Base URL不能为空"))
+		c.Error(errors.NewBadRequestError("Base URL"))
 		return
 	}
 
-	// 创建模型配置进行测试
+	// 
 	modelConfig := &types.Model{
 		Name:   req.ModelName,
 		Source: "remote",
@@ -1466,10 +1466,10 @@ func (h *InitializationHandler) CheckRemoteModel(c *gin.Context) {
 			BaseURL: req.BaseURL,
 			APIKey:  req.APIKey,
 		},
-		Type: "llm", // 默认类型，实际检查时不区分具体类型
+		Type: "llm", // ，
 	}
 
-	// 检查远程模型连接
+	// 
 	available, message := h.checkRemoteModelConnection(ctx, modelConfig)
 
 	logger.Infof(ctx, "Remote model check completed, available: %v, message: %s", available, message)
@@ -1484,14 +1484,14 @@ func (h *InitializationHandler) CheckRemoteModel(c *gin.Context) {
 }
 
 // TestEmbeddingModel godoc
-// @Summary      测试Embedding模型
-// @Description  测试Embedding接口是否可用并返回向量维度
-// @Tags         初始化
+// @Summary      Embedding
+// @Description  Embedding
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      object  true  "Embedding测试请求"
-// @Success      200      {object}  map[string]interface{}  "测试结果"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        request  body      object  true  "Embedding"
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/models/embedding/test [post]
@@ -1515,7 +1515,7 @@ func (h *InitializationHandler) TestEmbeddingModel(c *gin.Context) {
 		return
 	}
 
-	// 检查是否是阿里云多模态 embedding 模型（暂不支持）
+	//  embedding （）
 	if strings.ToLower(req.Provider) == "aliyun" {
 		modelNameLower := strings.ToLower(req.ModelName)
 		if strings.Contains(modelNameLower, "vision") || strings.Contains(modelNameLower, "multimodal") {
@@ -1524,7 +1524,7 @@ func (h *InitializationHandler) TestEmbeddingModel(c *gin.Context) {
 				"success": true,
 				"data": gin.H{
 					"available": false,
-					"message":   "阿里云多模态 Embedding 模型暂不支持，请使用纯文本 Embedding 模型（如 text-embedding-v4）",
+					"message":   " Embedding ， Embedding （ text-embedding-v4）",
 					"dimension": 0,
 				},
 			})
@@ -1532,7 +1532,7 @@ func (h *InitializationHandler) TestEmbeddingModel(c *gin.Context) {
 		}
 	}
 
-	// 构造 embedder 配置
+	//  embedder 
 	cfg := embedding.Config{
 		Source:               types.ModelSource(strings.ToLower(req.Source)),
 		BaseURL:              req.BaseURL,
@@ -1549,19 +1549,19 @@ func (h *InitializationHandler) TestEmbeddingModel(c *gin.Context) {
 		logger.ErrorWithFields(ctx, err, map[string]interface{}{"model": utils.SanitizeForLog(req.ModelName)})
 		c.JSON(http.StatusOK, gin.H{
 			"success": true,
-			"data":    gin.H{`available`: false, `message`: fmt.Sprintf("创建Embedder失败: %v", err), `dimension`: 0},
+			"data":    gin.H{`available`: false, `message`: fmt.Sprintf("Embedder: %v", err), `dimension`: 0},
 		})
 		return
 	}
 
-	// 执行一次最小化 embedding 调用
+	//  embedding 
 	sample := "hello"
 	vec, err := emb.Embed(ctx, sample)
 	if err != nil {
 		logger.Error(ctx, "Failed to create embedder", err)
 		c.JSON(http.StatusOK, gin.H{
 			"success": true,
-			"data":    gin.H{`available`: false, `message`: fmt.Sprintf("调用Embedding失败: %v", err), `dimension`: 0},
+			"data":    gin.H{`available`: false, `message`: fmt.Sprintf("Embedding: %v", err), `dimension`: 0},
 		})
 		return
 	}
@@ -1569,16 +1569,16 @@ func (h *InitializationHandler) TestEmbeddingModel(c *gin.Context) {
 	logger.Infof(ctx, "Embedding test succeeded, dimension: %d", len(vec))
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
-		"data":    gin.H{`available`: true, `message`: fmt.Sprintf("测试成功，向量维度=%d", len(vec)), `dimension`: len(vec)},
+		"data":    gin.H{`available`: true, `message`: fmt.Sprintf("，=%d", len(vec)), `dimension`: len(vec)},
 	})
 }
 
-// checkRemoteModelConnection 检查远程模型连接的内部方法
+// checkRemoteModelConnection 
 func (h *InitializationHandler) checkRemoteModelConnection(ctx context.Context,
 	model *types.Model,
 ) (bool, string) {
-	// 使用 models/chat 进行连接检查
-	// 创建聊天配置
+	//  models/chat 
+	// 
 	chatConfig := &chat.ChatConfig{
 		Source:    types.ModelSourceRemote,
 		BaseURL:   model.Parameters.BaseURL,
@@ -1587,13 +1587,13 @@ func (h *InitializationHandler) checkRemoteModelConnection(ctx context.Context,
 		ModelID:   model.Name,
 	}
 
-	// 创建聊天实例
+	// 
 	chatInstance, err := chat.NewChat(chatConfig)
 	if err != nil {
-		return false, fmt.Sprintf("创建聊天实例失败: %v", err)
+		return false, fmt.Sprintf(": %v", err)
 	}
 
-	// 构造测试消息
+	// 
 	testMessages := []chat.Message{
 		{
 			Role:    "user",
@@ -1601,80 +1601,80 @@ func (h *InitializationHandler) checkRemoteModelConnection(ctx context.Context,
 		},
 	}
 
-	// 构造测试选项
+	// 
 	testOptions := &chat.ChatOptions{
 		MaxTokens: 1,
 		Thinking:  &[]bool{false}[0], // for dashscope.aliyuncs qwen3-32b
 	}
 
-	// 使用聊天实例进行测试
+	// 
 	_, err = chatInstance.Chat(ctx, testMessages, testOptions)
 	if err != nil {
-		// 根据错误类型返回不同的错误信息
+		// 
 		if strings.Contains(err.Error(), "401") || strings.Contains(err.Error(), "unauthorized") {
-			return false, "认证失败，请检查API Key"
+			return false, "，API Key"
 		} else if strings.Contains(err.Error(), "403") || strings.Contains(err.Error(), "forbidden") {
-			return false, "权限不足，请检查API Key权限：" + err.Error()
+			return false, "，API Key：" + err.Error()
 		} else if strings.Contains(err.Error(), "404") || strings.Contains(err.Error(), "not found") {
-			return false, "API端点不存在，请检查Base URL"
+			return false, "API，Base URL"
 		} else if strings.Contains(err.Error(), "timeout") {
-			return false, "连接超时，请检查网络连接"
+			return false, "，"
 		} else {
-			return false, fmt.Sprintf("连接失败: %v", err)
+			return false, fmt.Sprintf(": %v", err)
 		}
 	}
 
-	// 连接成功，模型可用
-	return true, "连接正常，模型可用"
+	// ，
+	return true, "，"
 }
 
-// checkRerankModelConnection 检查Rerank模型连接和功能的内部方法
+// checkRerankModelConnection Rerank
 func (h *InitializationHandler) checkRerankModelConnection(ctx context.Context,
 	modelName, baseURL, apiKey string,
 ) (bool, string) {
-	// 创建Reranker配置
+	// Reranker
 	config := &rerank.RerankerConfig{
 		APIKey:    apiKey,
 		BaseURL:   baseURL,
 		ModelName: modelName,
-		Source:    types.ModelSourceRemote, // 默认值，实际会根据URL判断
+		Source:    types.ModelSourceRemote, // ，URL
 	}
 
-	// 创建Reranker实例
+	// Reranker
 	reranker, err := rerank.NewReranker(config)
 	if err != nil {
-		return false, fmt.Sprintf("创建Reranker失败: %v", err)
+		return false, fmt.Sprintf("Reranker: %v", err)
 	}
 
-	// 简化的测试数据
+	// 
 	testQuery := "ping"
 	testDocuments := []string{
 		"pong",
 	}
 
-	// 使用Reranker进行测试
+	// Reranker
 	results, err := reranker.Rerank(ctx, testQuery, testDocuments)
 	if err != nil {
-		return false, fmt.Sprintf("重排测试失败: %v", err)
+		return false, fmt.Sprintf(": %v", err)
 	}
 
-	// 检查结果
+	// 
 	if len(results) > 0 {
-		return true, fmt.Sprintf("重排功能正常，返回%d个结果", len(results))
+		return true, fmt.Sprintf("，%d", len(results))
 	} else {
-		return false, "重排接口连接成功，但未返回重排结果"
+		return false, "，"
 	}
 }
 
 // CheckRerankModel godoc
-// @Summary      检查Rerank模型
-// @Description  检查Rerank模型连接和功能是否正常
-// @Tags         初始化
+// @Summary      Rerank
+// @Description  Rerank
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      object  true  "Rerank检查请求"
-// @Success      200      {object}  map[string]interface{}  "检查结果"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        request  body      object  true  "Rerank"
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/models/rerank/check [post]
@@ -1695,14 +1695,14 @@ func (h *InitializationHandler) CheckRerankModel(c *gin.Context) {
 		return
 	}
 
-	// 验证请求参数
+	// 
 	if req.ModelName == "" || req.BaseURL == "" {
 		logger.Error(ctx, "Model name and base URL are required")
-		c.Error(errors.NewBadRequestError("模型名称和Base URL不能为空"))
+		c.Error(errors.NewBadRequestError("Base URL"))
 		return
 	}
 
-	// 检查Rerank模型连接和功能
+	// Rerank
 	available, message := h.checkRerankModelConnection(
 		ctx, req.ModelName, req.BaseURL, req.APIKey,
 	)
@@ -1718,7 +1718,7 @@ func (h *InitializationHandler) CheckRerankModel(c *gin.Context) {
 	})
 }
 
-// 使用结构体解析表单数据
+// 
 type testMultimodalForm struct {
 	VLMModel         string `form:"vlm_model"`
 	VLMBaseURL       string `form:"vlm_base_url"`
@@ -1727,7 +1727,7 @@ type testMultimodalForm struct {
 
 	StorageType string `form:"storage_type"`
 
-	// COS 配置
+	// COS 
 	COSSecretID   string `form:"cos_secret_id"`
 	COSSecretKey  string `form:"cos_secret_key"`
 	COSRegion     string `form:"cos_region"`
@@ -1735,30 +1735,30 @@ type testMultimodalForm struct {
 	COSAppID      string `form:"cos_app_id"`
 	COSPathPrefix string `form:"cos_path_prefix"`
 
-	// MinIO 配置（当存储为 minio 时）
+	// MinIO （ minio ）
 	MinioBucketName string `form:"minio_bucket_name"`
 	MinioPathPrefix string `form:"minio_path_prefix"`
 
-	// 文档切分配置（字符串后续自行解析，以避免类型绑定失败）
+	// （，）
 	ChunkSize     string `form:"chunk_size"`
 	ChunkOverlap  string `form:"chunk_overlap"`
 	SeparatorsRaw string `form:"separators"`
 }
 
 // TestMultimodalFunction godoc
-// @Summary      测试多模态功能
-// @Description  上传图片测试多模态处理功能
-// @Tags         初始化
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       multipart/form-data
 // @Produce      json
-// @Param        image             formData  file    true   "测试图片"
-// @Param        vlm_model         formData  string  true   "VLM模型名称"
+// @Param        image             formData  file    true   ""
+// @Param        vlm_model         formData  string  true   "VLM"
 // @Param        vlm_base_url      formData  string  true   "VLM Base URL"
 // @Param        vlm_api_key       formData  string  false  "VLM API Key"
-// @Param        vlm_interface_type formData string  false  "VLM接口类型"
-// @Param        storage_type      formData  string  true   "存储类型(cos/minio)"
-// @Success      200               {object}  map[string]interface{}  "测试结果"
-// @Failure      400               {object}  errors.AppError         "请求参数错误"
+// @Param        vlm_interface_type formData string  false  "VLM"
+// @Param        storage_type      formData  string  true   "(cos/minio)"
+// @Success      200               {object}  map[string]interface{}  ""
+// @Failure      400               {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/multimodal/test [post]
@@ -1770,10 +1770,10 @@ func (h *InitializationHandler) TestMultimodalFunction(c *gin.Context) {
 	var req testMultimodalForm
 	if err := c.ShouldBind(&req); err != nil {
 		logger.Error(ctx, "Failed to parse form data", err)
-		c.Error(errors.NewBadRequestError("表单参数解析失败"))
+		c.Error(errors.NewBadRequestError(""))
 		return
 	}
-	// ollama 场景自动拼接 base url
+	// ollama  base url
 	if req.VLMInterfaceType == "ollama" {
 		req.VLMBaseURL = os.Getenv("OLLAMA_BASE_URL") + "/v1"
 	}
@@ -1782,57 +1782,57 @@ func (h *InitializationHandler) TestMultimodalFunction(c *gin.Context) {
 
 	if req.VLMModel == "" || req.VLMBaseURL == "" {
 		logger.Error(ctx, "VLM model name and base URL are required")
-		c.Error(errors.NewBadRequestError("VLM模型名称和Base URL不能为空"))
+		c.Error(errors.NewBadRequestError("VLMBase URL"))
 		return
 	}
 	switch req.StorageType {
 	case "cos":
-		// 必填：SecretID/SecretKey/Region/BucketName/AppID；PathPrefix 可选
+		// ：SecretID/SecretKey/Region/BucketName/AppID；PathPrefix 
 		if req.COSSecretID == "" || req.COSSecretKey == "" ||
 			req.COSRegion == "" || req.COSBucketName == "" ||
 			req.COSAppID == "" {
 			logger.Error(ctx, "COS configuration is required")
-			c.Error(errors.NewBadRequestError("COS配置信息不能为空"))
+			c.Error(errors.NewBadRequestError("COS"))
 			return
 		}
 	case "minio":
 		if req.MinioBucketName == "" {
 			logger.Error(ctx, "MinIO configuration is required")
-			c.Error(errors.NewBadRequestError("MinIO配置信息不能为空"))
+			c.Error(errors.NewBadRequestError("MinIO"))
 			return
 		}
 	default:
 		logger.Error(ctx, "Invalid storage type")
-		c.Error(errors.NewBadRequestError("无效的存储类型"))
+		c.Error(errors.NewBadRequestError(""))
 		return
 	}
 
-	// 获取上传的图片文件
+	// 
 	file, header, err := c.Request.FormFile("image")
 	if err != nil {
 		logger.Error(ctx, "Failed to get uploaded image", err)
-		c.Error(errors.NewBadRequestError("获取上传图片失败"))
+		c.Error(errors.NewBadRequestError(""))
 		return
 	}
 	defer file.Close()
 
-	// 验证文件类型
+	// 
 	if !strings.HasPrefix(header.Header.Get("Content-Type"), "image/") {
 		logger.Error(ctx, "Invalid file type, only images are allowed")
-		c.Error(errors.NewBadRequestError("只允许上传图片文件"))
+		c.Error(errors.NewBadRequestError(""))
 		return
 	}
 
-	// 验证文件大小 (default 50MB, configurable via MAX_FILE_SIZE_MB)
+	//  (default 50MB, configurable via MAX_FILE_SIZE_MB)
 	maxSize := utils.GetMaxFileSize()
 	if header.Size > maxSize {
 		logger.Error(ctx, "File size too large")
-		c.Error(errors.NewBadRequestError(fmt.Sprintf("图片文件大小不能超过%dMB", utils.GetMaxFileSizeMB())))
+		c.Error(errors.NewBadRequestError(fmt.Sprintf("%dMB", utils.GetMaxFileSizeMB())))
 		return
 	}
 	logger.Infof(ctx, "Processing image: %s", utils.SanitizeForLog(header.Filename))
 
-	// 解析文档分割配置
+	// 
 	chunkSizeInt32, err := strconv.ParseInt(req.ChunkSize, 10, 32)
 	if err != nil {
 		logger.Error(ctx, "Failed to parse chunk size", err)
@@ -1864,15 +1864,15 @@ func (h *InitializationHandler) TestMultimodalFunction(c *gin.Context) {
 		separators = []string{"\n\n", "\n", "。", "！", "？", ";", "；"}
 	}
 
-	// 读取图片文件内容
+	// 
 	imageContent, err := io.ReadAll(file)
 	if err != nil {
 		logger.Error(ctx, "Failed to read image file", err)
-		c.Error(errors.NewBadRequestError("读取图片文件失败"))
+		c.Error(errors.NewBadRequestError(""))
 		return
 	}
 
-	// 调用多模态测试
+	// 
 	startTime := time.Now()
 	result, err := h.testMultimodalWithDocReader(
 		ctx,
@@ -1907,25 +1907,25 @@ func (h *InitializationHandler) TestMultimodalFunction(c *gin.Context) {
 	})
 }
 
-// testMultimodalWithDocReader 调用docreader服务进行多模态处理
+// testMultimodalWithDocReader docreader
 func (h *InitializationHandler) testMultimodalWithDocReader(
 	ctx context.Context,
 	imageContent []byte, filename string,
 	chunkSize, chunkOverlap int32, separators []string,
 	req *testMultimodalForm,
 ) (map[string]string, error) {
-	// 获取文件扩展名
+	// 
 	fileExt := ""
 	if idx := strings.LastIndex(filename, "."); idx != -1 {
 		fileExt = strings.ToLower(filename[idx+1:])
 	}
 
-	// 检查docreader服务配置
+	// docreader
 	if h.docReaderClient == nil {
 		return nil, fmt.Errorf("DocReader service not configured")
 	}
 
-	// 构造请求
+	// 
 	request := &proto.ReadFromFileRequest{
 		FileContent: imageContent,
 		FileName:    filename,
@@ -1934,7 +1934,7 @@ func (h *InitializationHandler) testMultimodalWithDocReader(
 			ChunkSize:        chunkSize,
 			ChunkOverlap:     chunkOverlap,
 			Separators:       separators,
-			EnableMultimodal: true, // 启用多模态处理
+			EnableMultimodal: true, // 
 			VlmConfig: &proto.VLMConfig{
 				ModelName:     req.VLMModel,
 				BaseUrl:       req.VLMBaseURL,
@@ -1945,7 +1945,7 @@ func (h *InitializationHandler) testMultimodalWithDocReader(
 		RequestId: ctx.Value(types.RequestIDContextKey).(string),
 	}
 
-	// 设置对象存储配置（通用）
+	// （）
 	switch strings.ToLower(req.StorageType) {
 	case "cos":
 		request.ReadConfig.StorageConfig = &proto.StorageConfig{
@@ -1967,17 +1967,17 @@ func (h *InitializationHandler) testMultimodalWithDocReader(
 		}
 	}
 
-	// 调用docreader服务
+	// docreader
 	response, err := h.docReaderClient.ReadFromFile(ctx, request)
 	if err != nil {
-		return nil, fmt.Errorf("调用DocReader服务失败: %v", err)
+		return nil, fmt.Errorf("DocReader: %v", err)
 	}
 
 	if response.Error != "" {
-		return nil, fmt.Errorf("DocReader服务返回错误: %s", response.Error)
+		return nil, fmt.Errorf("DocReader: %s", response.Error)
 	}
 
-	// 处理响应，提取Caption和OCR信息
+	// ，CaptionOCR
 	result := make(map[string]string)
 	var allCaptions, allOCRTexts []string
 
@@ -1994,14 +1994,14 @@ func (h *InitializationHandler) testMultimodalWithDocReader(
 		}
 	}
 
-	// 合并所有Caption和OCR结果
+	// CaptionOCR
 	result["caption"] = strings.Join(allCaptions, "; ")
 	result["ocr"] = strings.Join(allOCRTexts, "; ")
 
 	return result, nil
 }
 
-// TextRelationExtractionRequest 文本关系提取请求结构
+// TextRelationExtractionRequest 
 type TextRelationExtractionRequest struct {
 	Text      string    `json:"text"      binding:"required"`
 	Tags      []string  `json:"tags"      binding:"required"`
@@ -2015,21 +2015,21 @@ type LLMConfig struct {
 	ApiKey    string `json:"api_key"`
 }
 
-// TextRelationExtractionResponse 文本关系提取响应结构
+// TextRelationExtractionResponse 
 type TextRelationExtractionResponse struct {
 	Nodes     []*types.GraphNode     `json:"nodes"`
 	Relations []*types.GraphRelation `json:"relations"`
 }
 
 // ExtractTextRelations godoc
-// @Summary      提取文本关系
-// @Description  从文本中提取实体和关系
-// @Tags         初始化
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      TextRelationExtractionRequest  true  "提取请求"
-// @Success      200      {object}  map[string]interface{}         "提取结果"
-// @Failure      400      {object}  errors.AppError                "请求参数错误"
+// @Param        request  body      TextRelationExtractionRequest  true  ""
+// @Success      200      {object}  map[string]interface{}         ""
+// @Failure      400      {object}  errors.AppError                ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/extract/relations [post]
@@ -2038,33 +2038,33 @@ func (h *InitializationHandler) ExtractTextRelations(c *gin.Context) {
 
 	var req TextRelationExtractionRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		logger.Error(ctx, "文本关系提取请求参数错误")
-		c.Error(errors.NewBadRequestError("文本关系提取请求参数错误"))
+		logger.Error(ctx, "")
+		c.Error(errors.NewBadRequestError(""))
 		return
 	}
 
-	// 验证文本内容
+	// 
 	if len(req.Text) == 0 {
-		c.Error(errors.NewBadRequestError("文本内容不能为空"))
+		c.Error(errors.NewBadRequestError(""))
 		return
 	}
 
 	if len(req.Text) > 5000 {
-		c.Error(errors.NewBadRequestError("文本内容长度不能超过5000字符"))
+		c.Error(errors.NewBadRequestError("5000"))
 		return
 	}
 
-	// 验证标签
+	// 
 	if len(req.Tags) == 0 {
-		c.Error(errors.NewBadRequestError("至少需要选择一个关系标签"))
+		c.Error(errors.NewBadRequestError(""))
 		return
 	}
 
-	// 调用模型服务进行文本关系提取
+	// 
 	result, err := h.extractRelationsFromText(ctx, req.Text, req.Tags, req.LLMConfig)
 	if err != nil {
-		logger.Error(ctx, "文本关系提取失败", err)
-		c.Error(errors.NewInternalServerError("文本关系提取失败: " + err.Error()))
+		logger.Error(ctx, "", err)
+		c.Error(errors.NewInternalServerError(": " + err.Error()))
 		return
 	}
 
@@ -2074,7 +2074,7 @@ func (h *InitializationHandler) ExtractTextRelations(c *gin.Context) {
 	})
 }
 
-// extractRelationsFromText 从文本中提取关系
+// extractRelationsFromText 
 func (h *InitializationHandler) extractRelationsFromText(
 	ctx context.Context,
 	text string,
@@ -2089,7 +2089,7 @@ func (h *InitializationHandler) extractRelationsFromText(
 		Source:    types.ModelSource(llm.Source),
 	})
 	if err != nil {
-		logger.Error(ctx, "初始化模型服务失败", err)
+		logger.Error(ctx, "", err)
 		return nil, err
 	}
 
@@ -2102,7 +2102,7 @@ func (h *InitializationHandler) extractRelationsFromText(
 	extractor := chatpipline.NewExtractor(chatModel, template)
 	graph, err := extractor.Extract(ctx, text)
 	if err != nil {
-		logger.Error(ctx, "文本关系提取失败", err)
+		logger.Error(ctx, "", err)
 		return nil, err
 	}
 	extractor.RemoveUnknownRelation(ctx, graph)
@@ -2127,14 +2127,14 @@ type FabriTextResponse struct {
 }
 
 // FabriText godoc
-// @Summary      生成示例文本
-// @Description  根据标签生成示例文本
-// @Tags         初始化
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      FabriTextRequest  true  "生成请求"
-// @Success      200      {object}  map[string]interface{}  "生成的文本"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        request  body      FabriTextRequest  true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /initialization/fabri/text [post]
@@ -2143,15 +2143,15 @@ func (h *InitializationHandler) FabriText(c *gin.Context) {
 
 	var req FabriTextRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		logger.Error(ctx, "生成示例文本请求参数错误")
-		c.Error(errors.NewBadRequestError("生成示例文本请求参数错误"))
+		logger.Error(ctx, "")
+		c.Error(errors.NewBadRequestError(""))
 		return
 	}
 
 	result, err := h.fabriText(ctx, req.Tags, req.LLMConfig)
 	if err != nil {
-		logger.Error(ctx, "生成示例文本失败", err)
-		c.Error(errors.NewInternalServerError("生成示例文本失败: " + err.Error()))
+		logger.Error(ctx, "", err)
+		c.Error(errors.NewInternalServerError(": " + err.Error()))
 		return
 	}
 
@@ -2171,7 +2171,7 @@ func (h *InitializationHandler) fabriText(ctx context.Context, tags []string, ll
 		Source:    types.ModelSource(llm.Source),
 	})
 	if err != nil {
-		logger.Error(ctx, "初始化模型服务失败", err)
+		logger.Error(ctx, "", err)
 		return "", err
 	}
 
@@ -2190,7 +2190,7 @@ func (h *InitializationHandler) fabriText(ctx context.Context, tags []string, ll
 		Thinking:    &think,
 	})
 	if err != nil {
-		logger.Error(ctx, "生成示例文本失败", err)
+		logger.Error(ctx, "", err)
 		return "", err
 	}
 	return result.Content, nil
@@ -2207,16 +2207,16 @@ type FabriTagResponse struct {
 }
 
 var tagOptions = []string{
-	"内容", "文化", "人物", "事件", "时间", "地点", "作品", "作者", "关系", "属性",
+	"", "", "", "", "", "", "", "", "", "",
 }
 
 // FabriTag godoc
-// @Summary      生成随机标签
-// @Description  随机生成一组标签
-// @Tags         初始化
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Success      200  {object}  map[string]interface{}  "生成的标签"
+// @Success      200  {object}  map[string]interface{}  ""
 // @Router       /initialization/fabri/tag [get]
 func (h *InitializationHandler) FabriTag(c *gin.Context) {
 	tagRandom := RandomSelect(tagOptions, rand.Intn(len(tagOptions)-1)+1)

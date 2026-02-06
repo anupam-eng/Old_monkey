@@ -3,23 +3,23 @@
     <Transition name="modal">
       <div v-if="dialogVisible" class="model-editor-overlay" @click.self="handleCancel">
         <div class="model-editor-modal">
-          <!-- 关闭按钮 -->
+          <!--  -->
           <button class="close-btn" @click="handleCancel" :aria-label="$t('common.close')">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
               <path d="M15 5L5 15M5 5L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </button>
 
-          <!-- 标题区域 -->
+          <!--  -->
           <div class="modal-header">
             <h2 class="modal-title">{{ isEdit ? $t('model.editor.editTitle') : $t('model.editor.addTitle') }}</h2>
             <p class="modal-desc">{{ getModalDescription() }}</p>
           </div>
 
-          <!-- 表单内容区域 -->
+          <!--  -->
           <div class="modal-body">
             <t-form ref="formRef" :data="formData" :rules="rules" layout="vertical">
-        <!-- 模型来源 -->
+        <!--  -->
         <div class="form-item">
           <label class="form-label required">{{ $t('model.editor.sourceLabel') }}</label>
           <t-radio-group v-model="formData.source">
@@ -32,13 +32,13 @@
             <t-radio value="remote">{{ $t('model.editor.sourceRemote') }}</t-radio>
           </t-radio-group>
 
-          <!-- ReRank模型不支持Ollama的提示信息 -->
+          <!-- ReRankOllama -->
           <div v-if="modelType === 'rerank'" class="ollama-unavailable-tip rerank-tip">
             <t-icon name="info-circle-filled" class="tip-icon info" />
             <span class="tip-text">{{ $t('model.editor.ollamaNotSupportRerank') }}</span>
           </div>
 
-          <!-- Ollama不可用时的提示信息 -->
+          <!-- Ollama -->
           <div v-else-if="ollamaServiceStatus === false" class="ollama-unavailable-tip">
             <t-icon name="error-circle-filled" class="tip-icon" />
             <span class="tip-text">{{ $t('model.editor.ollamaUnavailable') }}</span>
@@ -54,7 +54,7 @@
           </div>
         </div>
 
-        <!-- Ollama 本地模型选择器 -->
+        <!-- Ollama  -->
         <div v-if="formData.source === 'local'" class="form-item">
           <label class="form-label required">{{ $t('model.modelName') }}</label>
           <div class="model-select-row">
@@ -69,7 +69,7 @@
               @focus="loadOllamaModels"
               @visible-change="handleDropdownVisibleChange"
             >
-              <!-- 已下载的模型 -->
+              <!--  -->
               <t-option
                 v-for="model in filteredOllamaModels"
                 :key="model.name"
@@ -83,7 +83,7 @@
                 </div>
               </t-option>
               
-              <!-- 下载新模型选项（仅当搜索词不在列表中时显示） -->
+              <!-- （） -->
               <t-option
                 v-if="showDownloadOption"
                 :value="`__download__${searchKeyword}`"
@@ -96,7 +96,7 @@
                 </div>
               </t-option>
               
-              <!-- 下载进度后缀 -->
+              <!--  -->
               <template v-if="downloading" #suffix>
                 <div class="download-suffix">
                   <t-icon name="loading" class="spinning" />
@@ -105,7 +105,7 @@
               </template>
             </t-select>
             
-            <!-- 刷新按钮 -->
+            <!--  -->
             <t-button
               variant="text"
               size="small"
@@ -119,9 +119,9 @@
           </div>
         </div>
 
-        <!-- Remote API 配置 -->
+        <!-- Remote API  -->
         <template v-if="formData.source === 'remote'">
-          <!-- 厂商选择器 -->
+          <!--  -->
           <div class="form-item">
             <label class="form-label">{{ $t('model.editor.providerLabel') }}</label>
             <t-select 
@@ -143,7 +143,7 @@
             </t-select>
           </div>
 
-          <!-- 模型名称 -->
+          <!--  -->
           <div class="form-item">
             <label class="form-label required">{{ $t('model.modelName') }}</label>
             <t-input 
@@ -169,7 +169,7 @@
             />
           </div>
 
-          <!-- Remote API 校验 -->
+          <!-- Remote API  -->
           <div class="form-item">
             <label class="form-label">{{ $t('model.editor.connectionTest') }}</label>
             <div class="api-test-section">
@@ -200,7 +200,7 @@
           </div>
         </template>
 
-        <!-- Embedding 专用：维度 -->
+        <!-- Embedding ： -->
         <div v-if="modelType === 'embedding'" class="form-item">
           <label class="form-label">{{ $t('model.editor.dimensionLabel') }}</label>
           <div class="dimension-control">
@@ -212,7 +212,7 @@
             :placeholder="$t('model.editor.dimensionPlaceholder')"
               :disabled="formData.source === 'local' && checking"
             />
-            <!-- Ollama 本地模型：自动检测维度按钮 -->
+            <!-- Ollama ： -->
             <t-button 
               v-if="formData.source === 'local' && formData.modelName"
               variant="outline"
@@ -233,7 +233,7 @@
       </t-form>
           </div>
 
-          <!-- 底部按钮区域 -->
+          <!--  -->
           <div class="modal-footer">
             <t-button theme="default" variant="outline" @click="handleCancel">
               {{ $t('common.cancel') }}
@@ -287,11 +287,11 @@ const emit = defineEmits<{
   'confirm': [data: ModelFormData]
 }>()
 
-// API 返回的 Provider 列表
+// API  Provider 
 const apiProviderOptions = ref<ModelProviderOption[]>([])
 const loadingProviders = ref(false)
 
-// 硬编码的后备 Provider 配置 (当 API 不可用时使用)
+//  Provider  ( API )
 const fallbackProviderOptions = computed(() => [
   { 
     value: 'openai', 
@@ -365,7 +365,7 @@ const fallbackProviderOptions = computed(() => [
   },
 ])
 
-// 从 API 获取 Provider 列表
+//  API  Provider 
 const loadProviders = async () => {
   loadingProviders.value = true
   try {
@@ -380,13 +380,13 @@ const loadProviders = async () => {
   }
 }
 
-// 根据当前模型类型过滤的 Provider 列表
+//  Provider 
 const providerOptions = computed(() => {
-  // 优先使用 API 返回的数据
+  //  API 
   if (apiProviderOptions.value.length > 0) {
     return apiProviderOptions.value
   }
-  // 回退到硬编码值，按 modelTypes 过滤
+  // ， modelTypes 
   return fallbackProviderOptions.value.filter(p => 
     p.modelTypes.includes(props.modelType)
   )
@@ -411,7 +411,7 @@ const dimensionChecked = ref(false)
 const dimensionSuccess = ref(false)
 const dimensionMessage = ref('')
 
-// Ollama 模型状态
+// Ollama 
 const ollamaModelList = ref<OllamaModelInfo[]>([])
 const loadingOllamaModels = ref(false)
 const searchKeyword = ref('')
@@ -420,7 +420,7 @@ const downloadProgress = ref(0)
 const currentDownloadModel = ref('')
 let downloadInterval: any = null
 
-// Ollama 服务状态
+// Ollama 
 const ollamaServiceStatus = ref<boolean | null>(null)
 const checkingOllamaStatus = ref(false)
 
@@ -464,7 +464,7 @@ const rules = computed(() => ({
         if (!val || !val.trim()) {
           return { result: false, message: t('model.editor.validation.baseUrlEmpty') }
         }
-        // 简单的 URL 格式校验
+        //  URL 
         try {
           new URL(val.trim())
           return { result: true }
@@ -477,13 +477,13 @@ const rules = computed(() => ({
   ]
 }))
 
-// 获取弹窗描述文字
+// 
 const getModalDescription = () => {
   const key = `model.editor.description.${props.modelType}` as const
   return t(key) || t('model.editor.description.default')
 }
 
-// 获取模型名称占位符
+// 
 const getModelNamePlaceholder = () => {
   if (props.modelType === 'vllm') {
     return formData.value.source === 'local'
@@ -501,51 +501,51 @@ const getBaseUrlPlaceholder = () => {
     : t('model.editor.baseUrlPlaceholder')
 }
 
-// 检查Ollama服务状态
+// Ollama
 const checkOllamaServiceStatus = async () => {
-  console.log('开始检查Ollama服务状态...')
+  console.log('Ollama...')
   checkingOllamaStatus.value = true
   try {
     const result = await checkOllamaStatus()
     ollamaServiceStatus.value = result.available
-    console.log('Ollama服务状态检查完成:', result.available)
+    console.log('Ollama:', result.available)
   } catch (error) {
-    console.error('检查Ollama服务状态失败:', error)
+    console.error('Ollama:', error)
     ollamaServiceStatus.value = false
   } finally {
     checkingOllamaStatus.value = false
   }
 }
 
-// 打开Ollama设置窗口
+// Ollama
 const goToOllamaSettings = async () => {
-  console.log('点击跳转到Ollama设置按钮')
-  // 关闭当前弹窗
+  console.log('Ollama')
+  // 
   emit('update:visible', false)
   
-  // 先关闭设置弹窗（如果已打开）
+  // （）
   if (uiStore.showSettingsModal) {
     uiStore.closeSettings()
-    // 等待 DOM 更新
+    //  DOM 
     await nextTick()
   }
   
-  // 打开设置窗口并直接跳转到Ollama设置
-  console.log('调用uiStore.openSettings')
+  // Ollama
+  console.log('uiStore.openSettings')
   uiStore.openSettings('ollama')
-  console.log('uiStore.openSettings调用完成')
+  console.log('uiStore.openSettings')
 }
 
-// 监听 visible 变化，初始化表单
+//  visible ，
 watch(() => props.visible, (val) => {
   if (val) {
-    // 锁定背景滚动
+    // 
     document.body.style.overflow = 'hidden'
 
-    // 检查Ollama服务状态
+    // Ollama
     checkOllamaServiceStatus()
 
-    // 从 API 加载 Model Provider 列表
+    //  API  Model Provider 
     loadProviders()
 
     if (props.modelData) {
@@ -554,27 +554,27 @@ watch(() => props.visible, (val) => {
       resetForm()
     }
 
-    // ReRank 模型强制使用 remote 来源（Ollama 不支持 ReRank）
+    // ReRank  remote （Ollama  ReRank）
     if (props.modelType === 'rerank') {
       formData.value.source = 'remote'
     }
   } else {
-    // 恢复背景滚动
+    // 
     document.body.style.overflow = ''
   }
 })
 
-// 重置表单
+// 
 const resetForm = () => {
   formData.value = {
     id: generateId(),
-    name: '', // 保留字段但不使用，保存时用 modelName
+    name: '', // ， modelName
     source: 'local',
     provider: 'generic',
     modelName: '',
     baseUrl: '',
     apiKey: '',
-    dimension: undefined, // 默认不填，让用户手动输入或通过检测按钮获取
+    dimension: undefined, // ，
     interfaceType: undefined,
     isDefault: false
   }
@@ -588,30 +588,30 @@ const resetForm = () => {
   dimensionMessage.value = ''
 }
 
-// 处理厂商选择变化 (自动填充默认 URL)
+//  ( URL)
 const handleProviderChange = (value: string) => {
   const provider = providerOptions.value.find(opt => opt.value === value)
   if (provider && provider.defaultUrls) {
-    // 根据当前模型类型获取对应的默认 URL
+    //  URL
     const defaultUrl = provider.defaultUrls[props.modelType]
     if (defaultUrl) {
       formData.value.baseUrl = defaultUrl
     }
-    // 重置校验状态
+    // 
     remoteChecked.value = false
     remoteAvailable.value = false
     remoteMessage.value = ''
   }
 }
 
-// 监听来源变化，重置校验状态（已合并到下面的 watch）
+// ，（ watch）
 
-// 生成唯一ID
+// ID
 const generateId = () => {
   return `model_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
 }
 
-// 过滤后的模型列表
+// 
 const filteredOllamaModels = computed(() => {
   if (!searchKeyword.value) return ollamaModelList.value
   return ollamaModelList.value.filter(model => 
@@ -619,25 +619,25 @@ const filteredOllamaModels = computed(() => {
   )
 })
 
-// 是否显示"下载模型"选项
+// ""
 const showDownloadOption = computed(() => {
   if (!searchKeyword.value.trim()) return false
-  // 检查搜索词是否已存在于模型列表中
+  // 
   const exists = ollamaModelList.value.some(model => 
     model.name.toLowerCase() === searchKeyword.value.toLowerCase()
   )
   return !exists
 })
 
-// 自定义过滤逻辑（捕获搜索关键词）
+// （）
 const handleModelFilter = (filterWords: string) => {
   searchKeyword.value = filterWords
-  return true // 让 TDesign 使用我们的 filteredOllamaModels
+  return true //  TDesign  filteredOllamaModels
 }
 
-// 加载 Ollama 模型列表
+//  Ollama 
 const loadOllamaModels = async () => {
-  // 只在选择 local 来源时加载
+  //  local 
   if (formData.value.source !== 'local') return
   
   loadingOllamaModels.value = true
@@ -652,46 +652,46 @@ const loadOllamaModels = async () => {
   }
 }
 
-// 刷新模型列表
+// 
 const refreshOllamaModels = async () => {
-  ollamaModelList.value = [] // 清空以强制重新加载
+  ollamaModelList.value = [] // 
   await loadOllamaModels()
   MessagePlugin.success(t('model.editor.listRefreshed'))
 }
 
-// 监听下拉框可见性变化
+// 
 const handleDropdownVisibleChange = (visible: boolean) => {
   if (!visible) {
     searchKeyword.value = ''
   }
 }
 
-// 格式化模型大小
+// 
 const formatModelSize = (bytes: number): string => {
   if (!bytes || bytes === 0) return ''
   const gb = bytes / (1024 * 1024 * 1024)
   return gb >= 1 ? `${gb.toFixed(1)} GB` : `${(bytes / (1024 * 1024)).toFixed(0)} MB`
 }
 
-// 检查模型状态（Ollama本地模型）
+// （Ollama）
 const checkModelStatus = async () => {
   if (!formData.value.modelName || formData.value.source !== 'local') {
     return
   }
   
   try {
-    // 调用真实 Ollama API 检查模型是否存在
+    //  Ollama API 
     const result = await checkOllamaModels([formData.value.modelName])
     modelChecked.value = true
     modelAvailable.value = result.models[formData.value.modelName] || false
   } catch (error) {
-    console.error('检查模型状态失败:', error)
+    console.error(':', error)
     modelChecked.value = false
     modelAvailable.value = false
   }
 }
 
-// 检查 Ollama 本地 Embedding 模型维度
+//  Ollama  Embedding 
 const checkOllamaDimension = async () => {
   if (!formData.value.modelName || formData.value.source !== 'local' || props.modelType !== 'embedding') {
     return
@@ -720,7 +720,7 @@ const checkOllamaDimension = async () => {
       MessagePlugin.warning(dimensionMessage.value)
     }
   } catch (error: any) {
-    console.error('检测 Ollama 模型维度失败:', error)
+    console.error(' Ollama :', error)
     dimensionChecked.value = true
     dimensionSuccess.value = false
     dimensionMessage.value = error.message || t('model.editor.dimensionFailed')
@@ -730,7 +730,7 @@ const checkOllamaDimension = async () => {
   }
 }
 
-// 检查 Remote API 连接（根据模型类型调用不同的接口）
+//  Remote API （）
 const checkRemoteAPI = async () => {
   if (!formData.value.modelName || !formData.value.baseUrl) {
     MessagePlugin.warning(t('model.editor.fillModelAndUrl'))
@@ -744,10 +744,10 @@ const checkRemoteAPI = async () => {
   try {
     let result: any
     
-    // 根据模型类型调用不同的校验接口
+    // 
     switch (props.modelType) {
       case 'chat':
-        // 对话模型（KnowledgeQA）
+        // （KnowledgeQA）
         result = await checkRemoteModel({
           modelName: formData.value.modelName,
           baseUrl: formData.value.baseUrl,
@@ -756,7 +756,7 @@ const checkRemoteAPI = async () => {
         break
         
       case 'embedding':
-        // Embedding 模型
+        // Embedding 
         result = await testEmbeddingModel({
           source: 'remote',
           modelName: formData.value.modelName,
@@ -765,7 +765,7 @@ const checkRemoteAPI = async () => {
           dimension: formData.value.dimension,
           provider: formData.value.provider
         })
-        // 如果测试成功且返回了维度，自动填充
+        // ，
         if (result.available && result.dimension) {
           formData.value.dimension = result.dimension
         MessagePlugin.info(t('model.editor.remoteDimensionDetected', { value: result.dimension }))
@@ -773,7 +773,7 @@ const checkRemoteAPI = async () => {
         break
         
       case 'rerank':
-        // Rerank 模型
+        // Rerank 
         result = await checkRerankModel({
           modelName: formData.value.modelName,
           baseUrl: formData.value.baseUrl,
@@ -782,8 +782,8 @@ const checkRemoteAPI = async () => {
         break
         
       case 'vllm':
-        // VLLM 模型（多模态）
-        // VLLM 使用 checkRemoteModel 进行基础连接测试
+        // VLLM （）
+        // VLLM  checkRemoteModel 
         result = await checkRemoteModel({
           modelName: formData.value.modelName,
           baseUrl: formData.value.baseUrl,
@@ -806,7 +806,7 @@ const checkRemoteAPI = async () => {
       MessagePlugin.error(remoteMessage.value)
     }
   } catch (error: any) {
-    console.error('Remote API 校验失败:', error)
+    console.error('Remote API :', error)
     remoteChecked.value = true
     remoteAvailable.value = false
     remoteMessage.value = error.message || t('model.editor.connectionConfigError')
@@ -816,10 +816,10 @@ const checkRemoteAPI = async () => {
   }
 }
 
-// 确认保存
+// 
 const handleConfirm = async () => {
   try {
-    // 手动校验必填字段
+    // 
     if (!formData.value.modelName || !formData.value.modelName.trim()) {
       MessagePlugin.warning(t('model.editor.validation.modelNameRequired'))
       return
@@ -830,14 +830,14 @@ const handleConfirm = async () => {
       return
     }
     
-    // 如果是 remote 类型，必须填写 baseUrl
+    //  remote ， baseUrl
     if (formData.value.source === 'remote') {
       if (!formData.value.baseUrl || !formData.value.baseUrl.trim()) {
         MessagePlugin.warning(t('model.editor.remoteBaseUrlRequired'))
         return
       }
       
-      // 校验 Base URL 格式
+      //  Base URL 
       try {
         new URL(formData.value.baseUrl.trim())
       } catch {
@@ -846,91 +846,91 @@ const handleConfirm = async () => {
       }
     }
     
-    // 执行表单验证
+    // 
     await formRef.value?.validate()
     saving.value = true
     
-    // 如果是新增且没有 id，生成一个
+    //  id，
     if (!formData.value.id) {
       formData.value.id = generateId()
     }
     
     emit('confirm', { ...formData.value })
     dialogVisible.value = false
-    // 移除此处的成功提示，由父组件统一处理
+    // ，
   } catch (error) {
-    console.error('表单验证失败:', error)
+    console.error(':', error)
   } finally {
     saving.value = false
   }
 }
 
-// 监听模型选择变化（处理下载逻辑和自动维度检测提示）
+// （）
 watch(() => formData.value.modelName, async (newValue, oldValue) => {
   if (!newValue) return
   
-  // 处理下载逻辑
+  // 
   if (newValue.startsWith('__download__')) {
-  // 提取模型名称
+  // 
   const modelName = newValue.replace('__download__', '')
   
-  // 重置选择（避免显示 __download__ 前缀）
+  // （ __download__ ）
   formData.value.modelName = ''
   
-  // 开始下载
+  // 
   await startDownload(modelName)
     return
   }
   
-  // 如果是 embedding 模型且选择的是 Ollama 本地模型，且模型名称发生了实际变化
+  //  embedding  Ollama ，
   if (props.modelType === 'embedding' && 
       formData.value.source === 'local' && 
       newValue !== oldValue && 
       oldValue !== '') {
-    // 提示用户可以检测维度
+    // 
     MessagePlugin.info(t('model.editor.dimensionHint'))
   }
 })
 
-// 开始下载模型
+// 
 const startDownload = async (modelName: string) => {
   downloading.value = true
   downloadProgress.value = 0
   currentDownloadModel.value = modelName
   
   try {
-    // 启动下载
+    // 
     const result = await downloadOllamaModel(modelName)
     const taskId = result.taskId
     
     MessagePlugin.success(t('model.editor.downloadStarted', { name: modelName }))
     
-    // 轮询下载进度
+    // 
     downloadInterval = setInterval(async () => {
       try {
         const progress = await getDownloadProgress(taskId)
         downloadProgress.value = progress.progress
         
         if (progress.status === 'completed') {
-          // 下载完成
+          // 
           clearInterval(downloadInterval)
           downloadInterval = null
           downloading.value = false
           
           MessagePlugin.success(t('model.editor.downloadCompleted', { name: modelName }))
           
-          // 刷新模型列表
+          // 
           await loadOllamaModels()
           
-          // 自动选中新下载的模型
+          // 
           formData.value.modelName = modelName
           
-          // 重置状态
+          // 
           downloadProgress.value = 0
           currentDownloadModel.value = ''
           
         } else if (progress.status === 'failed') {
-          // 下载失败
+          // 
           clearInterval(downloadInterval)
           downloadInterval = null
           downloading.value = false
@@ -939,9 +939,9 @@ const startDownload = async (modelName: string) => {
           currentDownloadModel.value = ''
         }
       } catch (error) {
-        console.error('获取下载进度失败:', error)
+        console.error(':', error)
       }
-    }, 1000) // 每秒查询一次
+    }, 1000) // 
     
   } catch (error: any) {
     downloading.value = false
@@ -951,16 +951,16 @@ const startDownload = async (modelName: string) => {
   }
 }
 
-// 组件卸载时清理定时器
+// 
 onUnmounted(() => {
   if (downloadInterval) {
     clearInterval(downloadInterval)
   }
 })
 
-// 监听来源变化，清理所有状态
+// ，
 watch(() => formData.value.source, () => {
-  // 重置校验状态
+  // 
   modelChecked.value = false
   modelAvailable.value = false
   remoteChecked.value = false
@@ -970,7 +970,7 @@ watch(() => formData.value.source, () => {
   dimensionSuccess.value = false
   dimensionMessage.value = ''
   
-  // 清理下载状态
+  // 
   searchKeyword.value = ''
   if (downloadInterval) {
     clearInterval(downloadInterval)
@@ -981,21 +981,21 @@ watch(() => formData.value.source, () => {
   currentDownloadModel.value = ''
 })
 
-// 监听模型名称变化，清理维度检测状态
+// ，
 watch(() => formData.value.modelName, () => {
   dimensionChecked.value = false
   dimensionSuccess.value = false
   dimensionMessage.value = ''
 })
 
-// 取消
+// 
 const handleCancel = () => {
   dialogVisible.value = false
 }
 </script>
 
 <style lang="less" scoped>
-// 遮罩层
+// 
 .model-editor-overlay {
   position: fixed;
   top: 0;
@@ -1012,7 +1012,7 @@ const handleCancel = () => {
   padding: 20px;
 }
 
-// 弹窗主体
+// 
 .model-editor-modal {
   position: relative;
   width: 100%;
@@ -1026,7 +1026,7 @@ const handleCancel = () => {
   overflow: hidden;
 }
 
-// 关闭按钮
+// 
 .close-btn {
   position: absolute;
   top: 16px;
@@ -1050,7 +1050,7 @@ const handleCancel = () => {
   }
 }
 
-// 标题区域
+// 
 .modal-header {
   padding: 24px 24px 16px;
   border-bottom: 1px solid #e5e7eb;
@@ -1071,14 +1071,14 @@ const handleCancel = () => {
   line-height: 1.5;
 }
 
-// 内容区域
+// 
 .modal-body {
   flex: 1;
   overflow-y: auto;
   padding: 24px;
   background: #ffffff;
 
-  // 自定义滚动条
+  // 
   &::-webkit-scrollbar {
     width: 6px;
   }
@@ -1105,7 +1105,7 @@ const handleCancel = () => {
   }
 }
 
-// 表单项样式
+// 
 .form-item {
   margin-bottom: 20px;
 
@@ -1129,7 +1129,7 @@ const handleCancel = () => {
   }
 }
 
-// 输入框样式
+// 
 :deep(.t-input),
 :deep(.t-select),
 :deep(.t-textarea),
@@ -1158,12 +1158,12 @@ const handleCancel = () => {
   &.t-is-focused .t-input__wrap,
   &.t-is-focused input,
   &.t-is-focused textarea {
-    border-color: #07C05F;
+    border-color: #6366f1;
     box-shadow: 0 0 0 2px rgba(7, 192, 95, 0.1);
   }
 }
 
-// 厂商选择器样式
+// 
 .provider-option {
   display: flex;
   flex-direction: column;
@@ -1182,7 +1182,7 @@ const handleCancel = () => {
   }
 }
 
-// 单选按钮组
+// 
 :deep(.t-radio-group) {
   display: flex;
   gap: 24px;
@@ -1193,7 +1193,7 @@ const handleCancel = () => {
 
     &:hover {
       .t-radio__label {
-        color: #07C05F;
+        color: #6366f1;
       }
     }
   }
@@ -1205,12 +1205,12 @@ const handleCancel = () => {
   }
 
   .t-radio__input:checked + .t-radio__label {
-    color: #07C05F;
+    color: #6366f1;
     font-weight: 500;
   }
 }
 
-// 复选框
+// 
 :deep(.t-checkbox) {
   font-size: 13px;
 
@@ -1220,7 +1220,7 @@ const handleCancel = () => {
   }
 }
 
-// 底部按钮区域
+// 
 .modal-footer {
   padding: 16px 24px;
   border-top: 1px solid #e5e7eb;
@@ -1239,8 +1239,8 @@ const handleCancel = () => {
     transition: all 0.15s ease;
 
     &.t-button--theme-primary {
-      background: #07C05F;
-      border-color: #07C05F;
+      background: #6366f1;
+      border-color: #6366f1;
 
       &:hover {
         background: #06b04d;
@@ -1258,15 +1258,15 @@ const handleCancel = () => {
       border-color: #d9d9d9;
 
       &:hover {
-        border-color: #07C05F;
-        color: #07C05F;
+        border-color: #6366f1;
+        color: #6366f1;
         background: rgba(7, 192, 95, 0.04);
       }
     }
   }
 }
 
-// 过渡动画
+// 
 .modal-enter-active,
 .modal-leave-active {
   transition: opacity 0.2s ease;
@@ -1286,7 +1286,7 @@ const handleCancel = () => {
   }
 }
 
-// API 测试区域
+// API 
 .api-test-section {
   display: flex;
   align-items: center;
@@ -1298,7 +1298,7 @@ const handleCancel = () => {
     flex: 1;
 
     &.success {
-      color: #059669;
+      color: #4f46e5;
     }
 
     &.error {
@@ -1319,7 +1319,7 @@ const handleCancel = () => {
     flex-shrink: 0;
 
     &.available {
-      color: #07C05F;
+      color: #6366f1;
     }
 
     &.unavailable {
@@ -1328,7 +1328,7 @@ const handleCancel = () => {
   }
 }
 
-// Ollama 模型选择器样式
+// Ollama 
 .model-option {
   display: flex;
   align-items: center;
@@ -1338,13 +1338,13 @@ const handleCancel = () => {
   
   .downloaded-icon {
     font-size: 14px;
-    color: #07C05F;
+    color: #6366f1;
     flex-shrink: 0;
   }
   
   .download-icon {
     font-size: 14px;
-    color: #07C05F;
+    color: #6366f1;
     flex-shrink: 0;
   }
   
@@ -1362,13 +1362,13 @@ const handleCancel = () => {
   
   &.download {
     .model-name {
-      color: #07C05F;
+      color: #6366f1;
       font-weight: 500;
     }
   }
 }
 
-// 下载进度后缀样式
+// 
 .download-suffix {
   display: flex;
   align-items: center;
@@ -1378,17 +1378,17 @@ const handleCancel = () => {
   .spinning {
     animation: spin 1s linear infinite;
     font-size: 14px;
-    color: #07C05F;
+    color: #6366f1;
   }
   
   .progress-text {
     font-size: 12px;
     font-weight: 500;
-    color: #07C05F;
+    color: #6366f1;
   }
 }
 
-// 下载中的选择框进度条效果
+// 
 :deep(.t-select.downloading) {
   .t-input {
     position: relative;
@@ -1440,7 +1440,7 @@ const handleCancel = () => {
   flex-shrink: 0;
 
   &:hover {
-    color: #07C05F;
+    color: #6366f1;
     background: rgba(7, 192, 95, 0.04);
   }
 }
@@ -1450,7 +1450,7 @@ const handleCancel = () => {
   to { transform: rotate(360deg); }
 }
 
-// 维度控制样式
+// 
 .dimension-control {
   display: flex;
   align-items: center;
@@ -1473,11 +1473,11 @@ const handleCancel = () => {
   color: #e34d59;
 
   &.success {
-    color: #07C05F;
+    color: #6366f1;
   }
 }
 
-// Ollama不可用提示样式
+// Ollama
 .ollama-unavailable-tip {
   display: flex;
   align-items: center;
@@ -1496,7 +1496,7 @@ const handleCancel = () => {
     margin-right: 2px;
 
     &.info {
-      color: #07C05F;
+      color: #6366f1;
     }
   }
 
@@ -1506,11 +1506,11 @@ const handleCancel = () => {
     line-height: 1.5;
   }
 
-  // ReRank提示使用主题绿色风格，与主页面保持一致
+  // ReRank，
   &.rerank-tip {
     background: #f0fdf6;
     border: 1px solid #d1fae5;
-    border-left: 3px solid #07C05F;
+    border-left: 3px solid #6366f1;
 
     .tip-text {
       color: #166534;
@@ -1518,7 +1518,7 @@ const handleCancel = () => {
   }
 
   :deep(.tip-link) {
-    color: #07C05F;
+    color: #6366f1;
     font-size: 13px;
     font-weight: 500;
     padding: 4px 6px 4px 10px !important;
@@ -1535,7 +1535,7 @@ const handleCancel = () => {
 
     &:hover {
       background: rgba(7, 192, 95, 0.08) !important;
-      color: #05a04f !important;
+      color: #4338ca !important;
     }
 
     &:active {

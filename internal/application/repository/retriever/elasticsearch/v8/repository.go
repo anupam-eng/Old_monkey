@@ -7,11 +7,11 @@ import (
 	"os"
 	"strings"
 
-	elasticsearchRetriever "github.com/Tencent/WeKnora/internal/application/repository/retriever/elasticsearch"
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/logger"
-	typesLocal "github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	elasticsearchRetriever "github.com/Tencent/OLD-MONKEY/internal/application/repository/retriever/elasticsearch"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	typesLocal "github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 	"github.com/elastic/go-elasticsearch/v8"
 	"github.com/elastic/go-elasticsearch/v8/typedapi/core/search"
 	"github.com/elastic/go-elasticsearch/v8/typedapi/types"
@@ -464,7 +464,7 @@ func (e *elasticsearchRepository) KeywordsRetrieve(ctx context.Context,
 	}, nil
 }
 
-// CopyIndices 复制索引数据
+// CopyIndices 
 func (e *elasticsearchRepository) CopyIndices(ctx context.Context,
 	sourceKnowledgeBaseID string,
 	sourceToTargetKBIDMap map[string]string,

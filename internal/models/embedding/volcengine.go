@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
 )
 
 const (
-	// VolcengineMultimodalEmbeddingPath 火山引擎 Ark 多模态 Embedding API 路径
+	// VolcengineMultimodalEmbeddingPath  Ark  Embedding API 
 	VolcengineMultimodalEmbeddingPath = "/api/v3/embeddings/multimodal"
 )
 

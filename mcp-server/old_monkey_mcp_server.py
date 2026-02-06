@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-WeKnora MCP Server
+OLD-MONKEY MCP Server
 
-A Model Context Protocol server that provides access to the WeKnora knowledge management API.
+A Model Context Protocol server that provides access to the OLD-MONKEY knowledge management API.
 """
 
 import json
@@ -22,15 +22,15 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Configuration - Load from environment variables with defaults
-WEKNORA_BASE_URL = os.getenv("WEKNORA_BASE_URL", "http://localhost:8080/api/v1")
-WEKNORA_API_KEY = os.getenv("WEKNORA_API_KEY", "")
+OLD_MONKEY_BASE_URL = os.getenv("OLD_MONKEY_BASE_URL", "http://localhost:8080/api/v1")
+OLD_MONKEY_API_KEY = os.getenv("OLD_MONKEY_API_KEY", "")
 
 
-class WeKnoraClient:
-    """Client for interacting with WeKnora API"""
+class OldMonkeyClient:
+    """Client for interacting with OLD-MONKEY API"""
 
     def __init__(self, base_url: str, api_key: str):
-        """Initialize the WeKnora API client with base URL and authentication"""
+        """Initialize the OLD-MONKEY API client with base URL and authentication"""
         self.base_url = base_url
         self.api_key = api_key
         # Create a persistent session for connection pooling and performance
@@ -44,7 +44,7 @@ class WeKnoraClient:
         )
 
     def _request(self, method: str, endpoint: str, **kwargs) -> Dict[str, Any]:
-        """Make a request to the WeKnora API
+        """Make a request to the OLD-MONKEY API
 
         Args:
             method: HTTP method (GET, POST, PUT, DELETE)
@@ -245,20 +245,20 @@ class WeKnoraClient:
 
 
 # Initialize MCP server instance
-app = Server("weknora-server")
-# Initialize WeKnora API client with configuration
-client = WeKnoraClient(WEKNORA_BASE_URL, WEKNORA_API_KEY)
+app = Server("old-monkey-server")
+# Initialize OLD-MONKEY API client with configuration
+client = OldMonkeyClient(OLD_MONKEY_BASE_URL, OLD_MONKEY_API_KEY)
 
 
 # Tool definitions - Register all available tools for the MCP protocol
 @app.list_tools()
 async def handle_list_tools() -> list[types.Tool]:
-    """List all available WeKnora tools with their schemas"""
+    """List all available OLD-MONKEY tools with their schemas"""
     return [
         # Tenant Management
         types.Tool(
             name="create_tenant",
-            description="Create a new tenant in WeKnora",
+            description="Create a new tenant in OLD-MONKEY",
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -824,7 +824,7 @@ async def run():
             read_stream,
             write_stream,
             InitializationOptions(
-                server_name="weknora-server",
+                server_name="old-monkey-server",
                 server_version="1.0.0",
                 capabilities=app.get_capabilities(
                     notification_options=NotificationOptions(),

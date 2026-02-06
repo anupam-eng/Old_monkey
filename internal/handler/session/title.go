@@ -3,21 +3,21 @@ package session
 import (
 	"net/http"
 
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
 	"github.com/gin-gonic/gin"
 )
 
 // GenerateTitle godoc
-// @Summary      生成会话标题
-// @Description  根据消息内容自动生成会话标题
-// @Tags         会话
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        session_id  path      string                true  "会话ID"
-// @Param        request     body      GenerateTitleRequest  true  "生成请求"
-// @Success      200         {object}  map[string]interface{}  "生成的标题"
-// @Failure      400         {object}  errors.AppError         "请求参数错误"
+// @Param        session_id  path      string                true  "ID"
+// @Param        request     body      GenerateTitleRequest  true  ""
+// @Success      200         {object}  map[string]interface{}  ""
+// @Failure      400         {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions/{session_id}/title [post]

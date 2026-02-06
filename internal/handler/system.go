@@ -6,8 +6,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
 	"github.com/gin-gonic/gin"
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
@@ -40,7 +40,7 @@ type GetSystemInfoResponse struct {
 	MinioEnabled        bool   `json:"minio_enabled,omitempty"`
 }
 
-// 编译时注入的版本信息
+// 
 var (
 	Version   = "unknown"
 	CommitID  = "unknown"
@@ -49,12 +49,12 @@ var (
 )
 
 // GetSystemInfo godoc
-// @Summary      获取系统信息
-// @Description  获取系统版本、构建信息和引擎配置
-// @Tags         系统
+// @Summary      
+// @Description  、
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Success      200  {object}  GetSystemInfoResponse  "系统信息"
+// @Success      200  {object}  GetSystemInfoResponse  ""
 // @Router       /system/info [get]
 func (h *SystemHandler) GetSystemInfo(c *gin.Context) {
 	ctx := logger.CloneContext(c.Request.Context())
@@ -90,11 +90,11 @@ func (h *SystemHandler) GetSystemInfo(c *gin.Context) {
 	})
 }
 
-// getKeywordIndexEngine returns the keyword index engine name
+	// getKeywordIndexEngine returns the keyword index engine name
 func (h *SystemHandler) getKeywordIndexEngine() string {
 	retrieveDriver := os.Getenv("RETRIEVE_DRIVER")
 	if retrieveDriver == "" {
-		return "未配置"
+		return "Not Configured"
 	}
 
 	drivers := strings.Split(retrieveDriver, ",")
@@ -108,7 +108,7 @@ func (h *SystemHandler) getKeywordIndexEngine() string {
 	}
 
 	if len(keywordEngines) == 0 {
-		return "未配置"
+		return "Not Configured"
 	}
 	return strings.Join(keywordEngines, ", ")
 }
@@ -123,7 +123,7 @@ func (h *SystemHandler) getVectorStoreEngine() string {
 	// Fallback to RETRIEVE_DRIVER for vector support
 	retrieveDriver := os.Getenv("RETRIEVE_DRIVER")
 	if retrieveDriver == "" {
-		return "未配置"
+		return "Not Configured"
 	}
 
 	drivers := strings.Split(retrieveDriver, ",")
@@ -137,7 +137,7 @@ func (h *SystemHandler) getVectorStoreEngine() string {
 	}
 
 	if len(vectorEngines) == 0 {
-		return "未配置"
+		return "Not Configured"
 	}
 	return strings.Join(vectorEngines, ", ")
 }
@@ -145,7 +145,7 @@ func (h *SystemHandler) getVectorStoreEngine() string {
 // getGraphDatabaseEngine returns the graph database engine name
 func (h *SystemHandler) getGraphDatabaseEngine() string {
 	if h.neo4jDriver == nil {
-		return "未启用"
+		return "Not Enabled"
 	}
 	return "Neo4j"
 }
@@ -173,14 +173,14 @@ type ListMinioBucketsResponse struct {
 }
 
 // ListMinioBuckets godoc
-// @Summary      列出 MinIO 存储桶
-// @Description  获取所有 MinIO 存储桶及其访问权限
-// @Tags         系统
+// @Summary       MinIO 
+// @Description   MinIO 
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Success      200  {object}  ListMinioBucketsResponse  "存储桶列表"
-// @Failure      400  {object}  map[string]interface{}    "MinIO 未启用"
-// @Failure      500  {object}  map[string]interface{}    "服务器错误"
+// @Success      200  {object}  ListMinioBucketsResponse  ""
+// @Failure      400  {object}  map[string]interface{}    "MinIO "
+// @Failure      500  {object}  map[string]interface{}    ""
 // @Router       /system/minio/buckets [get]
 func (h *SystemHandler) ListMinioBuckets(c *gin.Context) {
 	ctx := logger.CloneContext(c.Request.Context())

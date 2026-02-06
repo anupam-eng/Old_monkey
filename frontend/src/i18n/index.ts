@@ -11,14 +11,30 @@ const messages = {
   'ko-KR': koKR
 }
 
-// Получаем сохраненный язык из localStorage или используем китайский по умолчанию
-const savedLocale = localStorage.getItem('locale') || 'zh-CN'
-console.log('i18n инициализация с языком:', savedLocale)
+// Check URL parameters for locale override
+const urlParams = new URLSearchParams(window.location.search)
+const urlLocale = urlParams.get('locale')
+
+// Get saved language from localStorage, with English as default
+// Also handle migration from Chinese default to English
+let savedLocale = localStorage.getItem('locale')
+if (!savedLocale || savedLocale === 'zh-CN') {
+  savedLocale = 'en-US'
+  localStorage.setItem('locale', 'en-US')
+}
+
+// URL parameter takes precedence
+const finalLocale = urlLocale || savedLocale
+if (urlLocale) {
+  localStorage.setItem('locale', urlLocale)
+}
+
+console.log('i18n initialization with language:', finalLocale)
 
 const i18n = createI18n({
   legacy: false,
-  locale: savedLocale,
-  fallbackLocale: 'zh-CN',
+  locale: finalLocale,
+  fallbackLocale: 'en-US',
   globalInjection: true,
   messages
 })

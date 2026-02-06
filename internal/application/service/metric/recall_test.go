@@ -3,7 +3,7 @@ package metric
 import (
 	"testing"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 func TestRecallMetric_Compute(t *testing.T) {
@@ -26,8 +26,8 @@ func TestRecallMetric_Compute(t *testing.T) {
 				RetrievalGT:  [][]int{{1, 2, 3}, {4, 5}},
 				RetrievalIDs: []int{1, 4, 6},
 			},
-			// 命中2个ground truth集合中的元素(a和d)
-			expected: 0.41666666666666663, // (1/3 + 1/2) / 2 = 0.41666 (每个ground truth集合只要命中一个就算召回)
+			// 2ground truth(ad)
+			expected: 0.41666666666666663, // (1/3 + 1/2) / 2 = 0.41666 (ground truth)
 
 		},
 		{
@@ -52,7 +52,7 @@ func TestRecallMetric_Compute(t *testing.T) {
 				RetrievalGT:  [][]int{{1, 2}, {3, 4}, {5, 6}},
 				RetrievalIDs: []int{1, 3, 7},
 			},
-			// 命中了前两个ground truth集合(a和c)
+			// ground truth(ac)
 			expected: 0.3333333333333333, // 1/3≈0.333...
 		},
 	}

@@ -80,13 +80,13 @@ const router = createRouter({
   ],
 });
 
-// 路由守卫：检查认证状态和系统初始化状态
+// ：
 router.beforeEach(async (to, from, next) => {
   const authStore = useAuthStore()
   
-  // 如果访问的是登录页面或初始化页面，直接放行
+  // ，
   if (to.meta.requiresAuth === false || to.meta.requiresInit === false) {
-    // 如果已登录用户访问登录页面，重定向到知识库列表页面
+    // ，
     if (to.path === '/login' && authStore.isLoggedIn) {
       next('/platform/knowledge-bases')
       return
@@ -95,25 +95,25 @@ router.beforeEach(async (to, from, next) => {
     return
   }
 
-  // 检查用户认证状态
+  // 
   if (to.meta.requiresAuth !== false) {
     if (!authStore.isLoggedIn) {
-      // 未登录，跳转到登录页面
+      // ，
       next('/login')
       return
     }
 
-    // 验证Token有效性
+    // Token
     // try {
     //   const { valid } = await validateToken()
     //   if (!valid) {
-    //     // Token无效，清空认证信息并跳转到登录页面
+    //     // Token，
     //     authStore.logout()
     //     next('/login')
     //     return
     //   }
     // } catch (error) {
-    //   console.error('Token验证失败:', error)
+    //   console.error('Token:', error)
     //   authStore.logout()
     //   next('/login')
     //   return

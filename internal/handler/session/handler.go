@@ -3,12 +3,12 @@ package session
 import (
 	"net/http"
 
-	"github.com/Tencent/WeKnora/internal/config"
-	"github.com/Tencent/WeKnora/internal/errors"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
-	secutils "github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/config"
+	"github.com/Tencent/OLD-MONKEY/internal/errors"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
+	secutils "github.com/Tencent/OLD-MONKEY/internal/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -42,14 +42,14 @@ func NewHandler(
 }
 
 // CreateSession godoc
-// @Summary      创建会话
-// @Description  创建新的对话会话
-// @Tags         会话
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        request  body      CreateSessionRequest  true  "会话创建请求"
-// @Success      201      {object}  map[string]interface{}  "创建的会话"
-// @Failure      400      {object}  errors.AppError         "请求参数错误"
+// @Param        request  body      CreateSessionRequest  true  ""
+// @Success      201      {object}  map[string]interface{}  ""
+// @Failure      400      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions [post]
@@ -105,14 +105,14 @@ func (h *Handler) CreateSession(c *gin.Context) {
 }
 
 // GetSession godoc
-// @Summary      获取会话详情
-// @Description  根据ID获取会话详情
-// @Tags         会话
+// @Summary      
+// @Description  ID
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id   path      string  true  "会话ID"
-// @Success      200  {object}  map[string]interface{}  "会话详情"
-// @Failure      404  {object}  errors.AppError         "会话不存在"
+// @Param        id   path      string  true  "ID"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      404  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions/{id} [get]
@@ -152,15 +152,15 @@ func (h *Handler) GetSession(c *gin.Context) {
 }
 
 // GetSessionsByTenant godoc
-// @Summary      获取会话列表
-// @Description  获取当前租户的会话列表，支持分页
-// @Tags         会话
+// @Summary      
+// @Description  ，
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        page       query     int  false  "页码"
-// @Param        page_size  query     int  false  "每页数量"
-// @Success      200        {object}  map[string]interface{}  "会话列表"
-// @Failure      400        {object}  errors.AppError         "请求参数错误"
+// @Param        page       query     int  false  ""
+// @Param        page_size  query     int  false  ""
+// @Success      200        {object}  map[string]interface{}  ""
+// @Failure      400        {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions [get]
@@ -194,15 +194,15 @@ func (h *Handler) GetSessionsByTenant(c *gin.Context) {
 }
 
 // UpdateSession godoc
-// @Summary      更新会话
-// @Description  更新会话属性
-// @Tags         会话
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id       path      string         true  "会话ID"
-// @Param        request  body      types.Session  true  "会话信息"
-// @Success      200      {object}  map[string]interface{}  "更新后的会话"
-// @Failure      404      {object}  errors.AppError         "会话不存在"
+// @Param        id       path      string         true  "ID"
+// @Param        request  body      types.Session  true  ""
+// @Success      200      {object}  map[string]interface{}  ""
+// @Failure      404      {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions/{id} [put]
@@ -257,14 +257,14 @@ func (h *Handler) UpdateSession(c *gin.Context) {
 }
 
 // DeleteSession godoc
-// @Summary      删除会话
-// @Description  删除指定的会话
-// @Tags         会话
+// @Summary      
+// @Description  
+// @Tags         
 // @Accept       json
 // @Produce      json
-// @Param        id   path      string  true  "会话ID"
-// @Success      200  {object}  map[string]interface{}  "删除成功"
-// @Failure      404  {object}  errors.AppError         "会话不存在"
+// @Param        id   path      string  true  "ID"
+// @Success      200  {object}  map[string]interface{}  ""
+// @Failure      404  {object}  errors.AppError         ""
 // @Security     Bearer
 // @Security     ApiKeyAuth
 // @Router       /sessions/{id} [delete]

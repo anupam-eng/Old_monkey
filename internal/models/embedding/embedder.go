@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/Tencent/WeKnora/internal/models/provider"
-	"github.com/Tencent/WeKnora/internal/models/utils/ollama"
-	"github.com/Tencent/WeKnora/internal/runtime"
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/models/provider"
+	"github.com/Tencent/OLD-MONKEY/internal/models/utils/ollama"
+	"github.com/Tencent/OLD-MONKEY/internal/runtime"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 // Embedder defines the interface for text vectorization
@@ -71,20 +71,20 @@ func NewEmbedder(config Config) (Embedder, error) {
 		// Route to provider-specific embedders
 		switch providerName {
 		case provider.ProviderAliyun:
-			// 检查是否是多模态嵌入模型
-			// 多模态模型: tongyi-embedding-vision-*, multimodal-embedding-*
-			// tex-only模型: text-embedding-v1/v2/v3/v4 应该使用 OpenAI 兼容接口，否则响应格式不匹配、embedding 返回空数组
+			// 
+			// : tongyi-embedding-vision-*, multimodal-embedding-*
+			// tex-only: text-embedding-v1/v2/v3/v4  OpenAI ，、embedding 
 			isMultimodalModel := strings.Contains(strings.ToLower(config.ModelName), "vision") ||
 				strings.Contains(strings.ToLower(config.ModelName), "multimodal")
 
 			if isMultimodalModel {
-				// 多模态模型需要使用DashScope专用 API 端点
-				// 如果用户填写了 OpenAI 兼容模式的 URL，自动修正为多模态 API 的baseURL
+				// DashScope API 
+				//  OpenAI  URL， API baseURL
 				baseURL := config.BaseURL
 				if baseURL == "" {
 					baseURL = "https://dashscope.aliyuncs.com"
 				} else if strings.Contains(baseURL, "/compatible-mode/") {
-					// 移除 compatible-mode 路径，AliyunEmbedder 会自动添加多模态端点
+					//  compatible-mode ，AliyunEmbedder 
 					baseURL = strings.Replace(baseURL, "/compatible-mode/v1", "", 1)
 					baseURL = strings.Replace(baseURL, "/compatible-mode", "", 1)
 				}

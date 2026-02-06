@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/application/service/retriever"
-	"github.com/Tencent/WeKnora/internal/logger"
-	"github.com/Tencent/WeKnora/internal/models/embedding"
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/types/interfaces"
+	"github.com/Tencent/OLD-MONKEY/internal/application/service/retriever"
+	"github.com/Tencent/OLD-MONKEY/internal/logger"
+	"github.com/Tencent/OLD-MONKEY/internal/models/embedding"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types/interfaces"
 	"github.com/google/uuid"
 	"github.com/hibiken/asynq"
 )
@@ -78,6 +78,15 @@ func (s *knowledgeBaseService) CreateKnowledgeBase(ctx context.Context,
 	kb.CreatedAt = time.Now()
 	kb.TenantID = ctx.Value(types.TenantIDContextKey).(uint64)
 	kb.UpdatedAt = time.Now()
+
+	// Get tenant info to access default configuration
+	tenantInfo := ctx.Value(types.TenantInfoContextKey).(*types.Tenant)
+
+	// Apply tenant defaults if configured
+	if tenantInfo.DefaultKBConfig != nil {
+		applyTenantDefaults(kb, tenantInfo.DefaultKBConfig)
+	}
+
 	kb.EnsureDefaults()
 
 	logger.Infof(ctx, "Creating knowledge base, ID: %s, tenant ID: %d, name: %s", kb.ID, kb.TenantID, kb.Name)
@@ -92,6 +101,49 @@ func (s *knowledgeBaseService) CreateKnowledgeBase(ctx context.Context,
 
 	logger.Infof(ctx, "Knowledge base created successfully, ID: %s, name: %s", kb.ID, kb.Name)
 	return kb, nil
+}
+
+// applyTenantDefaults applies tenant default configuration to a knowledge base
+// Only applies defaults for fields that are not explicitly set
+func applyTenantDefaults(kb *types.KnowledgeBase, defaults *types.DefaultKBConfig) {
+	// Apply chunking config if not set (check if chunk size is 0, which is the zero value)
+	if kb.ChunkingConfig.ChunkSize == 0 {
+		kb.ChunkingConfig = defaults.ChunkingConfig
+	}
+
+	// Apply VLM config if not enabled
+	if !kb.VLMConfig.Enabled && kb.VLMConfig.ModelID == "" {
+		kb.VLMConfig = defaults.VLMConfig
+	}
+
+	// Apply storage config if provider not set
+	if kb.StorageConfig.Provider == "" {
+		kb.StorageConfig = defaults.StorageConfig
+	}
+
+	// Apply embedding model if not set
+	if kb.EmbeddingModelID == "" {
+		kb.EmbeddingModelID = defaults.EmbeddingModelID
+	}
+
+	// Apply summary model if not set
+	if kb.SummaryModelID == "" {
+		kb.SummaryModelID = defaults.SummaryModelID
+	}
+
+	// Apply extract config if not set
+	if kb.ExtractConfig == nil && defaults.ExtractConfig != nil {
+		// Deep copy to avoid sharing pointer
+		extractCopy := *defaults.ExtractConfig
+		kb.ExtractConfig = &extractCopy
+	}
+
+	// Apply question generation config if not set
+	if kb.QuestionGenerationConfig == nil && defaults.QuestionGenerationConfig != nil {
+		// Deep copy to avoid sharing pointer
+		qgCopy := *defaults.QuestionGenerationConfig
+		kb.QuestionGenerationConfig = &qgCopy
+	}
 }
 
 // GetKnowledgeBaseByID retrieves a knowledge base by its ID
@@ -438,7 +490,7 @@ func (s *knowledgeBaseService) SetEmbeddingModel(ctx context.Context, id string,
 }
 
 // CopyKnowledgeBase copies a knowledge base to a new knowledge base
-// 浅拷贝
+// 
 func (s *knowledgeBaseService) CopyKnowledgeBase(ctx context.Context,
 	srcKB string, dstKB string,
 ) (*types.KnowledgeBase, *types.KnowledgeBase, error) {

@@ -27,11 +27,11 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// 文档读取服务
+// 
 type DocReaderClient interface {
-	// 从文件读取文档
+	// 
 	ReadFromFile(ctx context.Context, in *ReadFromFileRequest, opts ...grpc.CallOption) (*ReadResponse, error)
-	// 从URL读取文档
+	// URL
 	ReadFromURL(ctx context.Context, in *ReadFromURLRequest, opts ...grpc.CallOption) (*ReadResponse, error)
 }
 
@@ -67,11 +67,11 @@ func (c *docReaderClient) ReadFromURL(ctx context.Context, in *ReadFromURLReques
 // All implementations must embed UnimplementedDocReaderServer
 // for forward compatibility.
 //
-// 文档读取服务
+// 
 type DocReaderServer interface {
-	// 从文件读取文档
+	// 
 	ReadFromFile(context.Context, *ReadFromFileRequest) (*ReadResponse, error)
-	// 从URL读取文档
+	// URL
 	ReadFromURL(context.Context, *ReadFromURLRequest) (*ReadResponse, error)
 	mustEmbedUnimplementedDocReaderServer()
 }

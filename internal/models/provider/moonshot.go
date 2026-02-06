@@ -3,25 +3,25 @@ package provider
 import (
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
 const (
 	MoonshotBaseURL = "https://api.moonshot.ai/v1"
 )
 
-// MoonshotProvider 实现 Moonshot AI (Kimi) 的 Provider 接口
+// MoonshotProvider  Moonshot AI (Kimi)  Provider 
 type MoonshotProvider struct{}
 
 func init() {
 	Register(&MoonshotProvider{})
 }
 
-// Info 返回 Moonshot provider 的元数据
+// Info  Moonshot provider 
 func (p *MoonshotProvider) Info() ProviderInfo {
 	return ProviderInfo{
 		Name:        ProviderMoonshot,
-		DisplayName: "月之暗面 Moonshot",
+		DisplayName: "Moonshot AI",
 		Description: "kimi-k2-turbo-preview, moonshot-v1-8k-vision-preview, etc.",
 		DefaultURLs: map[types.ModelType]string{
 			types.ModelTypeKnowledgeQA: MoonshotBaseURL,
@@ -35,7 +35,7 @@ func (p *MoonshotProvider) Info() ProviderInfo {
 	}
 }
 
-// ValidateConfig 验证 Moonshot provider 配置
+// ValidateConfig  Moonshot provider 
 func (p *MoonshotProvider) ValidateConfig(config *Config) error {
 	if config.BaseURL == "" {
 		return fmt.Errorf("base URL is required for Moonshot provider")

@@ -6,7 +6,7 @@
         :style="dropdownStyle"
         @click.stop
       >
-        <!-- 头部 -->
+        <!--  -->
         <div class="agent-selector-header">
           <span>{{ $t('agent.selectAgent') }}</span>
           <router-link to="/platform/agents" class="agent-selector-add" @click="$emit('close')">
@@ -15,9 +15,9 @@
           </router-link>
         </div>
         
-        <!-- 内容区域 -->
+        <!--  -->
         <div class="agent-selector-content">
-          <!-- 内置智能体分组 -->
+          <!--  -->
           <div class="agent-group">
             <div class="agent-group-title">{{ $t('agent.builtinAgents') }}</div>
             <t-popup 
@@ -33,7 +33,7 @@
                 :class="{ 'selected': currentAgentId === agent.id }"
                 @click="selectAgent(agent)"
               >
-                <!-- 快速回答和智能推理使用图标，其他内置智能体使用 avatar -->
+                <!-- ， avatar -->
                 <div v-if="agent.id === BUILTIN_QUICK_ANSWER_ID || agent.id === BUILTIN_SMART_REASONING_ID" 
                      class="builtin-icon" 
                      :class="agent.config?.agent_mode === 'smart-reasoning' ? 'agent' : 'normal'">
@@ -58,7 +58,7 @@
               <template #content>
                 <div class="agent-tooltip-content">
                   <div class="agent-tooltip-header">
-                    <!-- 快速回答和智能推理使用图标，其他内置智能体使用 avatar -->
+                    <!-- ， avatar -->
                     <div v-if="agent.id === BUILTIN_QUICK_ANSWER_ID || agent.id === BUILTIN_SMART_REASONING_ID" 
                          class="builtin-icon" 
                          :class="agent.config?.agent_mode === 'smart-reasoning' ? 'agent' : 'normal'">
@@ -85,7 +85,7 @@
             </t-popup>
           </div>
 
-          <!-- 自定义智能体分组 -->
+          <!--  -->
           <div v-if="customAgents.length > 0" class="agent-group">
             <div class="agent-group-title">{{ $t('agent.customAgents') }}</div>
             <t-popup 
@@ -151,7 +151,7 @@
             </t-popup>
           </div>
 
-          <!-- 空状态 -->
+          <!--  -->
           <div v-if="builtinAgents.length === 0 && customAgents.length === 0" class="agent-option empty">
             {{ $t('agent.noAgents') }}
           </div>
@@ -184,12 +184,12 @@ const emit = defineEmits<{
 const agents = ref<CustomAgent[]>([]);
 const dropdownStyle = ref<Record<string, string>>({});
 
-// 内置智能体（从 API 获取，对特定 ID 使用本地化名称）
+// （ API ， ID ）
 const builtinAgents = computed(() => {
-  // 从 API 获取的内置智能体
+  //  API 
   const apiBuiltins = agents.value.filter(a => a.is_builtin);
   
-  // 对特定内置智能体使用本地化名称和描述
+  // 
   return apiBuiltins.map(agent => {
     if (agent.id === BUILTIN_QUICK_ANSWER_ID) {
       return {
@@ -204,17 +204,17 @@ const builtinAgents = computed(() => {
         description: t('input.agentModeDesc'),
       };
     }
-    // 其他内置智能体使用 API 返回的名称和描述
+    //  API 
     return agent;
   });
 });
 
-// 自定义智能体
+// 
 const customAgents = computed(() => {
   return agents.value.filter(a => !a.is_builtin);
 });
 
-// 获取知识库能力描述
+// 
 const getKbCapability = (agent: CustomAgent): string => {
   const config = agent.config || {};
   if (config.kb_selection_mode === 'none') {
@@ -227,7 +227,7 @@ const getKbCapability = (agent: CustomAgent): string => {
   return '';
 };
 
-// 加载智能体列表
+// 
 const loadAgents = async () => {
   try {
     const response = await listAgents();
@@ -237,12 +237,12 @@ const loadAgents = async () => {
   }
 };
 
-// 选择智能体
+// 
 const selectAgent = (agent: CustomAgent) => {
   emit('select', agent);
 };
 
-// 更新下拉框位置（与模型选择器一致）
+// （）
 const updateDropdownPosition = () => {
   if (!props.anchorEl) return;
   
@@ -252,13 +252,13 @@ const updateDropdownPosition = () => {
   const vh = window.innerHeight;
   const vw = window.innerWidth;
   
-  // 水平位置：左对齐
+  // ：
   let left = Math.floor(rect.left);
   const minLeft = 16;
   const maxLeft = Math.max(16, vw - dropdownWidth - 16);
   left = Math.max(minLeft, Math.min(maxLeft, left));
   
-  // 垂直位置
+  // 
   const preferredDropdownHeight = 320;
   const minDropdownHeight = 100;
   const topMargin = 20;
@@ -268,7 +268,7 @@ const updateDropdownPosition = () => {
   let actualHeight: number;
   
   if (spaceBelow >= minDropdownHeight + offsetY) {
-    // 向下弹出
+    // 
     actualHeight = Math.min(preferredDropdownHeight, spaceBelow - offsetY - 16);
     const top = Math.floor(rect.bottom + offsetY);
     
@@ -281,7 +281,7 @@ const updateDropdownPosition = () => {
       zIndex: '9999'
     };
   } else {
-    // 向上弹出
+    // 
     const availableHeight = spaceAbove - offsetY - topMargin;
     actualHeight = availableHeight >= preferredDropdownHeight 
       ? preferredDropdownHeight 
@@ -300,7 +300,7 @@ const updateDropdownPosition = () => {
   }
 };
 
-// 监听显示状态
+// 
 watch(() => props.visible, (newVal) => {
   if (newVal) {
     loadAgents();
@@ -357,7 +357,7 @@ onMounted(() => {
   border-radius: 4px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--td-brand-color, #07c05f);
+  color: var(--td-brand-color, #6366f1);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -371,7 +371,7 @@ onMounted(() => {
   }
   
   &:hover {
-    color: var(--td-brand-color-hover, #05a04f);
+    color: var(--td-brand-color-hover, #4338ca);
     background: var(--td-bg-color-secondarycontainer, #f3f3f3);
   }
 }
@@ -422,7 +422,7 @@ onMounted(() => {
     background: var(--td-brand-color-light, #eefdf5);
     
     .agent-option-name {
-      color: #10b981;
+      color: #818cf8;
       font-weight: 600;
     }
   }
@@ -460,7 +460,7 @@ onMounted(() => {
   
   &.normal {
     background: rgba(7, 192, 95, 0.1);
-    color: #059669;
+    color: #4f46e5;
   }
   
   &.agent {
@@ -484,12 +484,12 @@ onMounted(() => {
 .check-icon {
   width: 14px;
   height: 14px;
-  color: #10b981;
+  color: #818cf8;
   flex-shrink: 0;
   margin-left: 6px;
 }
 
-// Tooltip 内容样式
+// Tooltip 
 .agent-tooltip-content {
   padding: 4px 0;
   min-width: 200px;
@@ -533,7 +533,7 @@ onMounted(() => {
 
 .agent-tooltip-selected {
   font-size: 10px;
-  color: #10b981;
+  color: #818cf8;
   font-weight: 500;
 }
 
@@ -572,7 +572,7 @@ onMounted(() => {
 }
 </style>
 
-<!-- 全局样式覆盖 TDesign Popup -->
+<!--  TDesign Popup -->
 <style lang="less">
 .agent-tooltip-popup {
   &.t-popup__content {

@@ -3,34 +3,34 @@ package provider
 import (
 	"fmt"
 
-	"github.com/Tencent/WeKnora/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
 )
 
-// GenericProvider 实现通用 OpenAI 兼容的 Provider 接口
+// GenericProvider  OpenAI  Provider 
 type GenericProvider struct{}
 
 func init() {
 	Register(&GenericProvider{})
 }
 
-// Info 返回通用 provider 的元数据
+// Info  provider 
 func (p *GenericProvider) Info() ProviderInfo {
 	return ProviderInfo{
 		Name:        ProviderGeneric,
-		DisplayName: "自定义 (OpenAI兼容接口)",
+		DisplayName: "Custom (OpenAI Compatible)",
 		Description: "Generic API endpoint (OpenAI-compatible)",
-		DefaultURLs: map[types.ModelType]string{}, // 需要用户自行配置填写
+		DefaultURLs: map[types.ModelType]string{}, // 
 		ModelTypes: []types.ModelType{
 			types.ModelTypeKnowledgeQA,
 			types.ModelTypeEmbedding,
 			types.ModelTypeRerank,
 			types.ModelTypeVLLM,
 		},
-		RequiresAuth: false, // 可能需要也可能不需要
+		RequiresAuth: false, // 
 	}
 }
 
-// ValidateConfig 验证通用 provider 配置
+// ValidateConfig  provider 
 func (p *GenericProvider) ValidateConfig(config *Config) error {
 	if config.BaseURL == "" {
 		return fmt.Errorf("base URL is required for generic provider")

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Tencent/WeKnora/internal/types"
-	"github.com/Tencent/WeKnora/internal/utils"
+	"github.com/Tencent/OLD-MONKEY/internal/types"
+	"github.com/Tencent/OLD-MONKEY/internal/utils"
 )
 
 // PluginIntoChatMessage handles the transformation of search results into chat messages
@@ -65,37 +65,37 @@ func (p *PluginIntoChatMessage) OnEvent(ctx context.Context,
 		})
 	}
 
-	// 验证用户查询的安全性
+	// 
 	safeQuery, isValid := utils.ValidateInput(chatManage.Query)
 	if !isValid {
 		pipelineWarn(ctx, "IntoChatMessage", "invalid_query", map[string]interface{}{
 			"session_id": chatManage.SessionID,
 		})
-		return ErrTemplateExecute.WithError(fmt.Errorf("用户查询包含非法内容"))
+		return ErrTemplateExecute.WithError(fmt.Errorf(""))
 	}
 
 	// Prepare weekday names
-	weekdayName := []string{"星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"}
+	weekdayName := []string{"", "", "", "", "", "", ""}
 
 	var contextsBuilder strings.Builder
 
 	// Build contexts string based on FAQ priority strategy
 	if chatManage.FAQPriorityEnabled && len(faqResults) > 0 {
 		// Build structured context with FAQ prioritization
-		contextsBuilder.WriteString("### 资料来源 1：标准问答库 (FAQ)\n")
-		contextsBuilder.WriteString("【高置信度 - 请优先参考】\n")
+		contextsBuilder.WriteString("###  1： (FAQ)\n")
+		contextsBuilder.WriteString("【 - 】\n")
 		for i, result := range faqResults {
 			passage := getEnrichedPassageForChat(ctx, result)
 			if hasHighConfidenceFAQ && i == 0 {
-				contextsBuilder.WriteString(fmt.Sprintf("[FAQ-%d] ⭐ 精准匹配: %s\n", i+1, passage))
+				contextsBuilder.WriteString(fmt.Sprintf("[FAQ-%d] ⭐ : %s\n", i+1, passage))
 			} else {
 				contextsBuilder.WriteString(fmt.Sprintf("[FAQ-%d] %s\n", i+1, passage))
 			}
 		}
 
 		if len(docResults) > 0 {
-			contextsBuilder.WriteString("\n### 资料来源 2：参考文档\n")
-			contextsBuilder.WriteString("【补充资料 - 仅在FAQ无法解答时参考】\n")
+			contextsBuilder.WriteString("\n###  2：\n")
+			contextsBuilder.WriteString("【 - FAQ】\n")
 			for i, result := range docResults {
 				passage := getEnrichedPassageForChat(ctx, result)
 				contextsBuilder.WriteString(fmt.Sprintf("[DOC-%d] %s\n", i+1, passage))
@@ -132,28 +132,28 @@ func (p *PluginIntoChatMessage) OnEvent(ctx context.Context,
 	return next()
 }
 
-// getEnrichedPassageForChat 合并Content和ImageInfo的文本内容，为聊天消息准备
+// getEnrichedPassageForChat ContentImageInfo，
 func getEnrichedPassageForChat(ctx context.Context, result *types.SearchResult) string {
-	// 如果没有图片信息，直接返回内容
+	// ，
 	if result.Content == "" && result.ImageInfo == "" {
 		return ""
 	}
 
-	// 如果只有内容，没有图片信息
+	// ，
 	if result.ImageInfo == "" {
 		return result.Content
 	}
 
-	// 处理图片信息并与内容合并
+	// 
 	return enrichContentWithImageInfo(ctx, result.Content, result.ImageInfo)
 }
 
-// 正则表达式用于匹配Markdown图片链接
+// Markdown
 var markdownImageRegex = regexp.MustCompile(`!\[([^\]]*)\]\(([^)]+)\)`)
 
-// enrichContentWithImageInfo 将图片信息与文本内容合并
+// enrichContentWithImageInfo 
 func enrichContentWithImageInfo(ctx context.Context, content string, imageInfoJSON string) string {
-	// 解析ImageInfo
+	// ImageInfo
 	var imageInfos []types.ImageInfo
 	err := json.Unmarshal([]byte(imageInfoJSON), &imageInfos)
 	if err != nil {
@@ -167,70 +167,70 @@ func enrichContentWithImageInfo(ctx context.Context, content string, imageInfoJS
 		return content
 	}
 
-	// 创建图片URL到信息的映射
+	// URL
 	imageInfoMap := make(map[string]*types.ImageInfo)
 	for i := range imageInfos {
 		if imageInfos[i].URL != "" {
 			imageInfoMap[imageInfos[i].URL] = &imageInfos[i]
 		}
-		// 同时检查原始URL
+		// URL
 		if imageInfos[i].OriginalURL != "" {
 			imageInfoMap[imageInfos[i].OriginalURL] = &imageInfos[i]
 		}
 	}
 
-	// 查找内容中的所有Markdown图片链接
+	// Markdown
 	matches := markdownImageRegex.FindAllStringSubmatch(content, -1)
 
-	// 用于存储已处理的图片URL
+	// URL
 	processedURLs := make(map[string]bool)
 
 	pipelineInfo(ctx, "IntoChatMessage", "image_markdown_links", map[string]interface{}{
 		"match_count": len(matches),
 	})
 
-	// 替换每个图片链接，添加描述和OCR文本
+	// ，OCR
 	for _, match := range matches {
 		if len(match) < 3 {
 			continue
 		}
 
-		// 提取图片URL，忽略alt文本
+		// URL，alt
 		imgURL := match[2]
 
-		// 标记该URL已处理
+		// URL
 		processedURLs[imgURL] = true
 
-		// 查找匹配的图片信息
+		// 
 		imgInfo, found := imageInfoMap[imgURL]
 
-		// 如果找到匹配的图片信息，添加描述和OCR文本
+		// ，OCR
 		if found && imgInfo != nil {
 			replacement := match[0] + "\n"
 			if imgInfo.Caption != "" {
-				replacement += fmt.Sprintf("图片描述: %s\n", imgInfo.Caption)
+				replacement += fmt.Sprintf(": %s\n", imgInfo.Caption)
 			}
 			if imgInfo.OCRText != "" {
-				replacement += fmt.Sprintf("图片文本: %s\n", imgInfo.OCRText)
+				replacement += fmt.Sprintf(": %s\n", imgInfo.OCRText)
 			}
 			content = strings.Replace(content, match[0], replacement, 1)
 		}
 	}
 
-	// 处理未在内容中找到但存在于ImageInfo中的图片
+	// ImageInfo
 	var additionalImageTexts []string
 	for _, imgInfo := range imageInfos {
-		// 如果图片URL已经处理过，跳过
+		// URL，
 		if processedURLs[imgInfo.URL] || processedURLs[imgInfo.OriginalURL] {
 			continue
 		}
 
 		var imgTexts []string
 		if imgInfo.Caption != "" {
-			imgTexts = append(imgTexts, fmt.Sprintf("图片 %s 的描述信息: %s", imgInfo.URL, imgInfo.Caption))
+			imgTexts = append(imgTexts, fmt.Sprintf(" %s : %s", imgInfo.URL, imgInfo.Caption))
 		}
 		if imgInfo.OCRText != "" {
-			imgTexts = append(imgTexts, fmt.Sprintf("图片 %s 的文本: %s", imgInfo.URL, imgInfo.OCRText))
+			imgTexts = append(imgTexts, fmt.Sprintf(" %s : %s", imgInfo.URL, imgInfo.OCRText))
 		}
 
 		if len(imgTexts) > 0 {
@@ -238,12 +238,12 @@ func enrichContentWithImageInfo(ctx context.Context, content string, imageInfoJS
 		}
 	}
 
-	// 如果有额外的图片信息，添加到内容末尾
+	// ，
 	if len(additionalImageTexts) > 0 {
 		if content != "" {
 			content += "\n\n"
 		}
-		content += "附加图片信息:\n" + strings.Join(additionalImageTexts, "\n")
+		content += ":\n" + strings.Join(additionalImageTexts, "\n")
 	}
 
 	pipelineInfo(ctx, "IntoChatMessage", "image_enrich_summary", map[string]interface{}{

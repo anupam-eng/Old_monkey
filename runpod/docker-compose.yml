@@ -1,0 +1,178 @@
+services:
+  # Frontend Service
+  frontend:
+    build:
+      context: ../frontend
+    image: old-monkeyey-frontend:runpod
+    container_name: old-monkeyey-frontend
+    ports:
+      - "3000:80" # Maps container port 80 to host port 3000 (Avoid 8000 which is VLM)
+    environment:
+      - MAX_FILE_SIZE_MB=200
+      - CLIENT_MAX_BODY_SIZE=200M
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - old-monkeyey-network
+    restart: unless-stopped
+
+  # Backend API Service
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.app
+    image: old-monkeyey-app:runpod
+    container_name: old-monkeyey-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - data-files:/data/files
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    environment:
+      - GIN_MODE=release
+      - DB_DRIVER=postgres
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=oldmonk
+      - DB_PASSWORD=oldmonk123
+      - DB_NAME=oldmonk
+      - TZ=Asia/Shanghai
+      - DOCREADER_ADDR=docreader:50051
+      - STORAGE_TYPE=minio
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY_ID=minioadmin
+      - MINIO_SECRET_ACCESS_KEY=minioadmin
+      - MINIO_BUCKET_NAME=old-monk
+      # Point to Local Ollama on host for Embeddings
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      # Point to RunPod VLM on host for Chat
+      - INIT_LLM_MODEL_BASE_URL=http://host.docker.internal:8000
+      - INIT_LLM_MODEL_NAME=Qwen/Qwen3-VL-30B-A3B-Instruct-FP8
+      - REDIS_ADDR=redis:6379
+      - REDIS_PASSWORD=oldmonk123
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6334
+      - QDRANT_COLLECTION=old-monkey_embeddings
+      # Keys (Set these to something secure in prod, or use env vars)
+      - TENANT_AES_KEY=old-monkeyrag-api-key-secret-secret
+      - JWT_SECRET=old-monkey-jwt-secret
+      - CONCURRENCY_POOL_SIZE=5
+    depends_on:
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      docreader:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    networks:
+      - old-monkeyey-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # Document Reader Service
+  docreader:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.docreader
+    image: old-monkeyey-docreader:runpod
+    container_name: old-monkeyey-docreader
+    ports:
+      - "50051:50051"
+    environment:
+      # Point VLM to host
+      - VLM_MODEL_BASE_URL=http://host.docker.internal:8000
+      - STORAGE_TYPE=minio
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY_ID=minioadmin
+      - MINIO_SECRET_ACCESS_KEY=minioadmin
+      - MINIO_BUCKET_NAME=old-monk
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=:50051"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - old-monkeyey-network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # Core Dependencies
+  postgres:
+    image: paradedb/paradedb:v0.18.9-pg17
+    container_name: old-monkeyey-postgres
+    environment:
+      - POSTGRES_USER=oldmonk
+      - POSTGRES_PASSWORD=oldmonk123
+      - POSTGRES_DB=oldmonk
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - old-monkeyey-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oldmonk"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.0-alpine
+    container_name: old-monkeyey-redis
+    command: redis-server --appendonly yes --requirepass oldmonk123
+    restart: always
+    networks:
+      - old-monkeyey-network
+
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    container_name: old-monkeyey-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      - MINIO_ROOT_USER=minioadmin
+      - MINIO_ROOT_PASSWORD=minioadmin
+    command: server --console-address ":9001" /data
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - old-monkeyey-network
+
+  qdrant:
+    image: qdrant/qdrant:v1.16.2
+    container_name: old-monkeyey-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - old-monkeyey-network
+    restart: unless-stopped
+
+networks:
+  old-monkeyey-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  data-files:
+  minio_data:
+  qdrant_data:
